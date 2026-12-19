@@ -9,9 +9,10 @@
     :root {
       --bg: #07070b;
       --glass: rgba(18, 18, 28, 0.78);
-      --glass-strong: rgba(20, 20, 32, 0.92);
+      --glass-strong: rgba(20, 20, 32, 0.94);
       --border: rgba(255, 255, 255, 0.08);
       --border-gold: rgba(255, 183, 3, 0.34);
+      --border-green: rgba(34, 197, 94, 0.42);
       --text: #f7f7fb;
       --muted: #9898b0;
       --gold: #ffb703;
@@ -38,9 +39,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body.modal-open {
-      overflow: hidden;
-    }
+    body.modal-open { overflow: hidden; }
 
     /* SCENOGRAFIA 3D CALIFORNIA SUNSET */
     #cali-3d {
@@ -57,7 +56,7 @@
       z-index: 1;
       max-width: 560px;
       margin: 0 auto;
-      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 28px);
+      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 32px);
     }
 
     /* HEADER COMPATTO STILE APP NATIVA */
@@ -69,17 +68,13 @@
       align-items: center;
       justify-content: space-between;
       padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
-      background: rgba(7, 7, 11, 0.82);
+      background: rgba(7, 7, 11, 0.84);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; }
 
     .brand-logo {
       width: 34px;
@@ -132,7 +127,7 @@
       cursor: pointer;
     }
 
-    /* VISTE PRINCIPALI */
+    /* VISTE */
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
 
@@ -141,7 +136,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* BANNER TRUST COMPATTO */
+    /* BANNER TRUST & ESCROW */
     .trust-strip {
       margin: 12px 16px 0;
       padding: 11px 13px;
@@ -151,9 +146,8 @@
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .trust-stats {
@@ -165,15 +159,35 @@
       color: #ececf5;
     }
 
-    .trust-stats span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
     .trust-stats b { color: var(--gold); }
 
-    /* SELETTORE SEZIONI (CHIARO E LEGGIBILE) */
+    .escrow-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11.5px;
+      color: #d6fbe3;
+      font-weight: 700;
+    }
+
+    .escrow-pill-bar strong { color: #4ade80; }
+
+    .escrow-mini-btn {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid var(--border-green);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* SELETTORE SEZIONI */
     .block-label {
       padding: 14px 16px 8px;
       font-size: 11px;
@@ -205,7 +219,6 @@
     }
 
     .sec-tile:active { transform: scale(0.97); }
-
     .sec-tile.wide { grid-column: 1 / -1; }
 
     .sec-tile.active {
@@ -221,19 +234,8 @@
       gap: 6px;
     }
 
-    .sec-tile-title {
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .sec-tile-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 3px;
-      font-weight: 500;
-    }
-
+    .sec-tile-title { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .sec-tile-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 500; }
     .sec-tile.active .sec-tile-sub { color: #ffd98a; }
 
     .sec-tag {
@@ -249,7 +251,6 @@
     .sec-tag.gold { background: rgba(255, 183, 3, 0.2); color: #ffd166; }
     .sec-tag.red { background: rgba(255, 78, 106, 0.24); color: #ff94a8; }
 
-    /* BANNER CONTESTUALE SEZIONE */
     .context-bar {
       margin: 10px 16px 0;
       padding: 9px 12px;
@@ -258,12 +259,12 @@
       border: 1px solid var(--border);
       font-size: 11.5px;
       color: #d6d6e8;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .context-bar strong { color: var(--gold); }
 
-    /* SOTTOCATEGORIE + ORDINAMENTO */
+    /* FILTRI */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -272,10 +273,7 @@
       padding: 12px 16px 4px;
     }
 
-    .filter-title {
-      font-size: 15px;
-      font-weight: 900;
-    }
+    .filter-title { font-size: 15px; font-weight: 900; }
 
     .sort-chip {
       background: var(--glass);
@@ -323,7 +321,7 @@
       font-weight: 800;
     }
 
-    /* GRIGLIA PRODOTTI PULITA */
+    /* GRIGLIA PRODOTTI */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -345,10 +343,7 @@
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .card:active {
-      transform: scale(0.97);
-      border-color: var(--gold);
-    }
+    .card:active { transform: scale(0.97); border-color: var(--gold); }
 
     .card-media {
       position: relative;
@@ -369,14 +364,10 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    .cover-icon {
-      font-size: 30px;
-      filter: drop-shadow(0 4px 12px rgba(255, 150, 70, 0.35));
-    }
-
+    .cover-icon { font-size: 30px; filter: drop-shadow(0 4px 12px rgba(255, 150, 70, 0.35)); }
     .cover-cat {
       font-size: 9.5px;
       font-weight: 800;
@@ -441,19 +432,8 @@
       gap: 6px;
     }
 
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--text);
-    }
-
-    .card-meta {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.25;
-      flex: 1;
-    }
+    .card-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; color: var(--text); }
+    .card-meta { font-size: 11px; color: var(--muted); line-height: 1.25; flex: 1; }
 
     .card-footer {
       display: flex;
@@ -465,31 +445,10 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .price-box {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .price-label {
-      font-size: 9.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .price-val {
-      font-size: 15.5px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .price-old {
-      font-size: 10.5px;
-      color: #6f6f88;
-      text-decoration: line-through;
-      margin-left: 4px;
-      font-weight: 600;
-    }
+    .price-box { display: flex; flex-direction: column; line-height: 1.1; }
+    .price-label { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+    .price-val { font-size: 15.5px; font-weight: 900; color: var(--gold); }
+    .price-old { font-size: 10.5px; color: #6f6f88; text-decoration: line-through; margin-left: 4px; font-weight: 600; }
 
     .mini-cta {
       width: 30px;
@@ -514,7 +473,6 @@
       font-weight: 800;
     }
 
-    /* STATI VUOTI / SOLD OUT */
     .state-card {
       grid-column: 1 / -1;
       text-align: center;
@@ -524,41 +482,26 @@
       border-radius: 18px;
     }
 
-    .state-card h3 {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--coral);
-      margin-bottom: 6px;
-    }
-
-    .state-card p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .state-card h3 { font-size: 17px; font-weight: 900; color: var(--coral); margin-bottom: 6px; }
+    .state-card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
     /* VISTA CERCA */
-    .search-panel {
-      padding: 14px 16px 8px;
-    }
+    .search-panel { padding: 14px 16px 8px; }
+    .search-box { display: flex; gap: 8px; }
 
-    .search-box {
-      display: flex;
-      gap: 8px;
-    }
-
-    .search-input {
-      flex: 1;
+    .search-input, .form-input, .form-textarea {
+      width: 100%;
       background: var(--glass-strong);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 13px;
+      padding: 11px 13px;
       color: #ffffff;
-      font-size: 16px; /* Previene lo zoom automatico su Safari iOS */
+      font-size: 16px; /* Previene zoom automatico su Safari iOS */
       outline: none;
     }
 
-    .search-input:focus { border-color: var(--gold); }
+    .search-input:focus, .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea { min-height: 70px; resize: vertical; }
 
     .quick-tags {
       display: flex;
@@ -581,10 +524,8 @@
       cursor: pointer;
     }
 
-    /* VISTA CARRELLO */
-    .cart-wrap {
-      padding: 14px 16px;
-    }
+    /* VISTA CARRELLO + CHECKOUT + CRYPTO */
+    .cart-wrap { padding: 12px 16px; }
 
     .cart-item {
       background: var(--glass);
@@ -599,44 +540,150 @@
     }
 
     .cart-item-info { min-width: 0; flex: 1; }
-    .cart-item-sec {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--orange);
-      text-transform: uppercase;
-    }
-    .cart-item-name {
-      font-size: 14px;
-      font-weight: 800;
-      margin: 2px 0;
-    }
-    .cart-item-var {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .cart-item-sub {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-top: 4px;
-    }
+    .cart-item-sec { font-size: 10px; font-weight: 800; color: var(--orange); text-transform: uppercase; }
+    .cart-item-name { font-size: 14px; font-weight: 800; margin: 2px 0; }
+    .cart-item-var { font-size: 12px; color: var(--muted); }
+    .cart-item-sub { font-size: 14px; font-weight: 900; color: var(--gold); margin-top: 4px; }
 
-    .cart-summary {
+    .checkout-card {
       background: var(--glass-strong);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px;
       margin-top: 14px;
     }
+
+    .checkout-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-group { margin-bottom: 10px; }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #d0d0e4;
+      margin-bottom: 5px;
+    }
+
+    .pay-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-opt {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: #cfcfe4;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .pay-opt.active {
+      background: rgba(255, 183, 3, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .coin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .coin-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      color: #d8d8ec;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .coin-btn.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+    }
+
+    .wallet-box {
+      background: rgba(7, 7, 11, 0.78);
+      border: 1px solid rgba(255, 183, 3, 0.3);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .wallet-net {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #ffffff;
+      word-break: break-all;
+      line-height: 1.4;
+      margin-bottom: 9px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffd166;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .escrow-box {
+      background: rgba(20, 42, 30, 0.55);
+      border: 1px solid var(--border-green);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #dcfce7;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .escrow-box strong { color: #4ade80; }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin: 12px 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .summary-row span { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .summary-row span { font-size: 13.5px; color: var(--muted); font-weight: 600; }
     .summary-row strong { font-size: 22px; font-weight: 900; color: var(--gold); }
 
     .primary-btn {
@@ -665,9 +712,17 @@
       cursor: pointer;
     }
 
+    .helper-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 8px;
+      text-align: center;
+    }
+
     /* VISTA REGOLE */
     .rules-wrap {
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -682,8 +737,9 @@
       padding: 14px;
     }
 
-    .rule-card.green { border-color: rgba(34, 197, 94, 0.45); background: rgba(20, 42, 30, 0.55); }
+    .rule-card.green { border-color: var(--border-green); background: rgba(20, 42, 30, 0.55); }
     .rule-card.gold { border-color: var(--border-gold); background: rgba(42, 30, 14, 0.55); }
+    .rule-card.red { border-color: rgba(255, 78, 106, 0.45); background: rgba(46, 16, 26, 0.55); }
 
     .rule-card h3 {
       font-size: 13.5px;
@@ -694,7 +750,8 @@
       letter-spacing: 0.3px;
     }
     .rule-card.green h3 { color: #4ade80; }
-    .rule-card p { font-size: 13px; color: #e2e2f0; line-height: 1.5; }
+    .rule-card.red h3 { color: #ff8fa3; }
+    .rule-card p { font-size: 13px; color: #e2e2f0; line-height: 1.52; }
 
     .hl { background: rgba(255, 183, 3, 0.22); color: #ffd166; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
     .hl-g { background: rgba(34, 197, 94, 0.22); color: #86efac; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
@@ -750,12 +807,7 @@
       letter-spacing: 0.4px;
     }
 
-    .sheet-head h2 {
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1.2;
-      margin-top: 2px;
-    }
+    .sheet-head h2 { font-size: 19px; font-weight: 900; line-height: 1.2; margin-top: 2px; }
 
     .close-btn {
       width: 32px;
@@ -795,10 +847,16 @@
       line-height: 1.45;
     }
 
+    .sheet-callout.danger {
+      background: rgba(255, 78, 106, 0.14);
+      border-color: rgba(255, 78, 106, 0.5);
+      color: #ffc2cd;
+    }
+
     .sheet-desc {
       font-size: 13px;
       color: #d8d8ec;
-      line-height: 1.5;
+      line-height: 1.52;
       white-space: pre-line;
       margin-bottom: 14px;
       background: rgba(255, 255, 255, 0.04);
@@ -831,11 +889,7 @@
     .var-label { font-size: 13.5px; font-weight: 700; }
     .var-price { font-size: 14.5px; font-weight: 900; color: var(--gold); margin-top: 1px; }
 
-    .qty-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
 
     .qty-btn {
       width: 32px;
@@ -849,21 +903,16 @@
       cursor: pointer;
     }
 
-    .qty-num {
-      min-width: 18px;
-      text-align: center;
-      font-size: 14.5px;
-      font-weight: 800;
-    }
+    .qty-num { min-width: 18px; text-align: center; font-size: 14.5px; font-weight: 800; }
 
-    /* BOTTOM DOCK NATIVA iOS */
+    /* BOTTOM DOCK */
     .dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 50;
-      background: rgba(11, 11, 18, 0.92);
+      background: rgba(11, 11, 18, 0.94);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
@@ -894,11 +943,7 @@
 
     .dock-btn .ico { font-size: 19px; line-height: 1; }
     .dock-btn .lbl { font-size: 10.5px; font-weight: 700; }
-
-    .dock-btn.active {
-      color: var(--gold);
-      background: rgba(255, 183, 3, 0.1);
-    }
+    .dock-btn.active { color: var(--gold); background: rgba(255, 183, 3, 0.1); }
 
     .dock-badge {
       position: absolute;
@@ -919,7 +964,7 @@
 
     .dock-badge.show { display: flex; }
 
-    /* TOAST CONFERMA */
+    /* TOAST */
     .toast {
       position: fixed;
       top: calc(70px + env(safe-area-inset-top));
@@ -968,6 +1013,10 @@
           <span>🇺🇸 <b>99%</b> Touchdown</span>
           <span>🛡️ <b>100%</b> Assicurato ITA/GER</span>
         </div>
+        <div class="escrow-pill-bar">
+          <span>🤝 Escrow accettato: <strong>@bazarservices</strong> + verificati</span>
+          <button type="button" class="escrow-mini-btn" data-nav="rules">Info</button>
+        </div>
       </div>
 
       <div class="block-label">1. Scegli la modalità</div>
@@ -989,7 +1038,7 @@
         <div class="search-box">
           <input type="search" id="search-input" class="search-input" placeholder="Cerca prodotto, genetica, Dyson...">
         </div>
-        <div class="quick-tags" id="quick-tags">
+        <div class="quick-tags">
           <button type="button" class="qtag" data-q="Hash">Hash</button>
           <button type="button" class="qtag" data-q="Cali">Cali</button>
           <button type="button" class="qtag" data-q="Vape">Vape</button>
@@ -997,6 +1046,7 @@
           <button type="button" class="qtag" data-q="Wax">Wax</button>
           <button type="button" class="qtag" data-q="Dyson">Dyson -60%</button>
           <button type="button" class="qtag" data-q="Taser">Autodifesa</button>
+          <button type="button" class="qtag" data-q="Banconote">Banconote</button>
         </div>
       </div>
       <div class="filter-bar">
@@ -1006,48 +1056,66 @@
       <div class="grid" id="search-grid"></div>
     </section>
 
-    <!-- TAB 3: CARRELLO -->
+    <!-- TAB 3: CARRELLO & CHECKOUT -->
     <section class="view" id="view-cart">
-      <div class="block-label">Il tuo ordine per @PYREX_K1</div>
+      <div class="block-label">Riepilogo, Dati & Pagamento • @PYREX_K1</div>
       <div class="cart-wrap" id="cart-container"></div>
     </section>
 
-    <!-- TAB 4: REGOLE & GARANZIE -->
+    <!-- TAB 4: REGOLE, TOS & GARANZIE -->
     <section class="view" id="view-rules">
-      <div class="block-label">Regolamento, Garanzie e Verifica</div>
+      <div class="block-label">Regolamento, TOS, Escrow e Verifica</div>
       <div class="rules-wrap">
         <div class="rule-card green">
-          <h3>Spedizioni Italia & Germania — Assicurate 100%</h3>
+          <h3>🤝 Escrow Ufficiale Accettato</h3>
           <p>
-            Tutti gli ordini spediti da <span class="hl-g">ITALIA</span> e <span class="hl-g">GERMANIA</span> sono <span class="hl-g">ASSICURATI AL 100%</span>. Massima tutela e sicurezza garantita su ogni pacco europeo.
+            Accettiamo come escrow ufficiale <span class="hl-g">@bazarservices</span>. È inoltre possibile utilizzare <span class="hl-g">altri escrow verificati</span>, previa nostra conoscenza diretta oppure a fronte di solide testimonianze e referenze verificabili di legittimità da parte degli utenti nelle community.
+          </p>
+        </div>
+
+        <div class="rule-card green">
+          <h3>🛡️ Spedizioni Italia & Germania — Assicurate 100%</h3>
+          <p>
+            Tutti gli ordini spediti da <span class="hl-g">ITALIA</span> e <span class="hl-g">GERMANIA</span> sono <span class="hl-g">ASSICURATI AL 100%</span>. Massima tutela e sicurezza garantita su ogni spedizione europea.
+          </p>
+        </div>
+
+        <div class="rule-card red">
+          <h3>📹 TOS Obbligatori — Contestazioni & Rimborsi (Spedizioni Assicurate)</h3>
+          <p>
+            Per aprire qualsiasi contestazione o richiesta di rimborso sulle spedizioni assicurate, il cliente deve obbligatoriamente registrare un <span class="hl-r">VIDEO CONTINUO E ININTERROTTO</span> dal <span class="hl-r">MOMENTO ESATTO DEL RITIRO DEL PACCO</span> fino alla sua apertura completa e verifica del contenuto.<br><br>
+            • Il pacco deve rimanere <span class="hl-r">SEMPRE FISSO NELL'INQUADRATURA</span> per tutta la durata del filmato.<br>
+            • <span class="hl-r">ZERO SPEZZONI, TAGLI O PAUSE</span>.<br>
+            • <span class="hl-r">NESSUN CAMBIO DI VISUALE</span> al di fuori del pacco.<br>
+            Video incompleti, montati o interrotti non saranno ritenuti validi ai fini assicurativi.
           </p>
         </div>
 
         <div class="rule-card gold">
-          <h3>Spedizioni USA → ITA — Standard Professionale</h3>
+          <h3>🇺🇸 Spedizioni USA → ITA — Standard Professionale</h3>
           <p>
-            Le spedizioni dagli <span class="hl">USA</span> non sono assicurate, ma curiamo e prepariamo ogni pacco come se fosse destinato a noi stessi o a un nostro familiare. Operiamo con <span class="hl">7 ANNI DI STORICO DIMOSTRABILE</span> e un <span class="hl">TASSO DI TOUCHDOWN DEL 99%</span>.
+            Le spedizioni dagli <span class="hl">USA</span> non sono assicurate, ma prepariamo e curiamo ogni singolo pacco come se fosse destinato a noi stessi o a un nostro familiare. Operiamo con <span class="hl">7 ANNI DI STORICO DIMOSTRABILE</span> e un <span class="hl">TASSO DI TOUCHDOWN DEL 99%</span>.
           </p>
         </div>
 
         <div class="rule-card">
-          <h3>Regola Quantità "TEST RUN" (USA)</h3>
+          <h3>⚡ Regola Quantità "TEST RUN" (USA)</h3>
           <p>
             I tagli con dicitura <span class="hl-r">TEST RUN</span> sono validi <span class="hl-r">ESCLUSIVAMENTE PER IL PRIMO ORDINE DA USA</span>. Dal secondo ordine in poi non saranno più disponibili.
           </p>
         </div>
 
         <div class="rule-card">
-          <h3>Verifica Obbligatoria (Tutti gli Ordini)</h3>
+          <h3>🎥 Verifica Obbligatoria (Tutti gli Ordini)</h3>
           <p>
             Per poter ordinare è necessaria una verifica preliminare in chat: invia un breve video pronunciando chiaramente <span class="hl">giorno e orario correnti</span>, mostrando il tuo materiale e fumandolo in diretta.
           </p>
         </div>
 
         <div class="rule-card">
-          <h3>Requisiti Aggiuntivi — Meet up & Delivery</h3>
+          <h3>🪪 Requisiti Aggiuntivi — Meet up & Delivery</h3>
           <p>
-            Per <span class="hl">Meet up & Delivery</span>, oltre alla verifica standard, è obbligatorio inviare le <span class="hl-r">foto fronte e retro del documento d'identità</span> insieme a un breve <span class="hl-r">video selfie</span> di conferma.
+            Per <span class="hl">Meet up & Delivery</span>, oltre alla verifica standard, è obbligatorio inviare le <span class="hl-r">foto fronte e retro di un documento d'identità valido</span> insieme a un breve <span class="hl-r">video selfie</span> di conferma.
           </p>
         </div>
 
@@ -1082,12 +1150,26 @@
 
   <script>
     // ====================================================
-    // CONFIGURAZIONE K1 MENÙ
+    // CONFIGURAZIONE K1 MENÙ + CRYPTO WALLETS
     // ====================================================
     const CONFIG = {
       shopName: "K1 MENÙ",
       telegramUsername: "PYREX_K1",
       currency: "€",
+      wallets: {
+        BTC: {
+          name: "Bitcoin (BTC — SegWit)",
+          address: "bc1qy0p567rfd8yztnd37cwsfq998efzq9pjymus7j"
+        },
+        ETH: {
+          name: "Ethereum (ETH — ERC20)",
+          address: "0x16b3A90f65e4F6b928b68aA55064B11A1b39f9a1"
+        },
+        SOL: {
+          name: "Solana (SOL)",
+          address: "FiDh9JodUyUBza9p8ecUYHGP8Jx5Qn8vsR3oFHFaPUFp"
+        }
+      },
       sections: [
         {
           id: "meetup",
@@ -1095,7 +1177,7 @@
           short: "Consegna diretta",
           tag: "Live",
           tagStyle: "gold",
-          info: "🤝 <strong>Meet up & Delivery:</strong> richiesta verifica video + documento fronte/retro e video selfie.",
+          info: "🤝 <strong>Meet up & Delivery:</strong> richiesta verifica video + documento fronte/retro e video selfie. Escrow <strong>@bazarservices</strong> accettato.",
           subcategories: ["Hash", "Flowers", "Ice Baby"]
         },
         {
@@ -1104,7 +1186,7 @@
           short: "Assicurata 100%",
           tag: "100% Safe",
           tagStyle: "green",
-          info: "🇮🇹 <strong>Ship ITA → ITA:</strong> spedizione nazionale <strong>assicurata al 100%</strong>.",
+          info: "🇮🇹 <strong>Ship ITA → ITA:</strong> spedizione nazionale <strong>assicurata al 100%</strong> (vedi TOS video unboxing continuo). Escrow <strong>@bazarservices</strong> accettato.",
           subcategories: ["Hash", "Flowers", "Vape Live Resin", "Ice Baby"]
         },
         {
@@ -1136,12 +1218,11 @@
           tag: "Extra",
           tagStyle: "gold",
           wide: true,
-          info: "⚡ <strong>FUORI MENÙ:</strong> seleziona gli articoli disponibili oppure chiedi info in privato a @PYREX_K1.",
+          info: "⚡ <strong>FUORI MENÙ:</strong> seleziona gli articoli disponibili oppure richiedi listino in privato. Escrow <strong>@bazarservices</strong> accettato.",
           subcategories: ["Autodifesa", "Dyson al 60%", "Carding", "Conti Presta", "Banconote"]
         }
       ],
 
-      // ICONA DI COPERTINA AUTOMATICA QUANDO LA FOTO NON È ANCORA CARICATA
       catIcons: {
         "Hash": "🍫", "Flowers": "🌿", "Ice Baby": "❄️", "Wax": "🍯",
         "Moonrocks": "🌙", "Snowball": "☄️", "Vape live resin": "💨",
@@ -1151,7 +1232,7 @@
       },
 
       // ====================================================
-      // LISTINO PRODOTTI (CAMBIA SOLO "img" CON I TUOI FILE)
+      // LISTINO PRODOTTI COMPLETO
       // ====================================================
       products: [
         // --- MEET UP & DELIVERY ---
@@ -1159,7 +1240,7 @@
           id: 101, sectionId: "meetup", subcategory: "Hash",
           name: "Dry Premium", badge: "Top", img: "meetup_dry.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Dry Premium selezionato, disponibile per Meet up & Delivery.",
+          desc: "Estrazione a secco selezionata di fascia alta, dalla consistenza sabbiosa e oleosa al punto giusto. Profilo terpenico intenso, pulito e persistente, con lavorazione curata per garantire la massima resa sia su piccoli tagli sia su grandi volumi.",
           variants: [
             { label: "10g", price: 80 }, { label: "20g", price: 150 },
             { label: "50g", price: 250 }, { label: "100g", price: 400 },
@@ -1170,7 +1251,7 @@
           id: 102, sectionId: "meetup", subcategory: "Hash",
           name: "Frozen", badge: "Frozen", img: "meetup_frozen.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Qualità Frozen top shelf per Meet up & Delivery.",
+          desc: "Frozen Sift di altissima fascia ottenuto da materia fresca congelata all'origine per preservare integralmente i terpeni. Pasta chiara, ultra-resinosa e aromatica, pensata per chi cerca un prodotto superiore con effetto pieno e gusto cristallino.",
           variants: [
             { label: "10g", price: 130 }, { label: "20g", price: 220 },
             { label: "50g", price: 350 }, { label: "100g", price: 600 },
@@ -1181,18 +1262,18 @@
           id: 103, sectionId: "meetup", subcategory: "Flowers",
           name: "Outdoor", badge: "Outdoor", img: "meetup_outdoor.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Flowers Outdoor selezionati per Meet up & Delivery.",
+          desc: "Infiorescenze cresciute al sole con concia equilibrata e trimming curato. Ottimo rapporto qualità-prezzo, aroma naturale ricco e cime ben asciugate, ideali per chi cerca continuità e convenienza senza rinunciare alla qualità.",
           variants: [
             { label: "10g", price: 85 }, { label: "20g", price: 160 },
-            { label: "50g", price: 270 }, { label: "100g", price: 500 },
-            { label: "1000g", price: 3500 }
+            { label: "50g", price: 230 }, { label: "100g", price: 450 },
+            { label: "1000g", price: 2700 }
           ]
         },
         {
           id: 104, sectionId: "meetup", subcategory: "Flowers",
           name: "Cali Indoor", badge: "Cali", img: "meetup_indoor.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Cali Indoor di prima scelta per Meet up & Delivery.",
+          desc: "Coltivazione indoor stile California con cime compatte, ricoperte di tricomi brillanti e trimming manuale di precisione. Profumo esplosivo all'apertura e combustione pulita con cenere chiara.",
           variants: [
             { label: "10g", price: 120 }, { label: "20g", price: 200 },
             { label: "50g", price: 350 }, { label: "100g", price: 600 },
@@ -1203,7 +1284,7 @@
           id: 105, sectionId: "meetup", subcategory: "Ice Baby",
           name: "Ice Baby", badge: "Top", img: "meetup_icebaby.jpg",
           meta: "Tagli da 1g a 1000g",
-          desc: "Ice Baby disponibile in tagli da 1g fino a 1000g.",
+          desc: "Selezione esclusiva Ice Baby di purezza elevatissima, lavorata con standard rigorosi per offrire la massima qualità sul mercato. Disponibile dal grammo singolo fino ai grandi quantitativi wholesale.",
           variants: [
             { label: "1g", price: 100 }, { label: "2g", price: 180 },
             { label: "5g", price: 350 }, { label: "10g", price: 600 },
@@ -1217,7 +1298,7 @@
           name: "Mousse Premium (HashMès CA)", badge: "USA", img: "usa_mousse.jpg",
           meta: "500g Test Run • 1000g",
           callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
-          desc: "HashMès California import diretto.",
+          desc: "Mousse Premium firmata HashMès direttamente dalla California. Panette soffici, chiare e facili da lavorare, dall'aroma dolce e rotondo, ideali per volumi importanti ad altissima rotazione.",
           variants: [
             { label: "500g (TEST RUN)", price: 750 },
             { label: "1000g", price: 1400 }
@@ -1228,7 +1309,7 @@
           name: "Dry Sift 90u", badge: "90u", img: "usa_drysift.jpg",
           meta: "500g Test Run • 1000g",
           callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
-          desc: "Dry Sift 90u California import diretto.",
+          desc: "Filtrazione selezionata 90 micron direttamente dalla West Coast. Massima concentrazione di teste di tricomi mature, texture burrosa al calore della mano e profilo aromatico da vera top shelf californiana.",
           variants: [
             { label: "500g (TEST RUN)", price: 2000 },
             { label: "1000g", price: 3900 }
@@ -1239,7 +1320,7 @@
           name: "Cali Outdoor", badge: "5 Genetiche", img: "usa_outdoor.jpg",
           meta: "Zombie Kush, GSC, Mimosa...",
           callout: "Il taglio 450g (TEST RUN) è valido solo per il 1° ordine da USA.",
-          desc: "Genetiche disponibili:\n• Zombie Kush\n• Girl Scout Cookies\n• Tiramisu Gold Line\n• Gorilla Zkittlez\n• Mimosa Evo",
+          desc: "Lotti californiani sun-grown confezionati sottovuoto a doppia barriera per mantenere freschezza e fragranza.\n\nGenetiche disponibili:\n• Zombie Kush\n• Girl Scout Cookies\n• Tiramisu Gold Line\n• Gorilla Zkittlez\n• Mimosa Evo",
           variants: [
             { label: "450g (TEST RUN)", price: 900 },
             { label: "900g", price: 1800 }
@@ -1249,8 +1330,8 @@
           id: 204, sectionId: "ship-usa", subcategory: "Flowers",
           name: "Cali Indoor & Smalls", badge: "Smalls / Big", img: "usa_indoor.jpg",
           meta: "Stesse genetiche • 2 formati",
-          callout: "STESSE GENETICHE, 2 FORMATI:\n• SMALLS (cime più piccole, prezzo ridotto): 450g 1100€ • 900g 2000€\n• CALI INDOOR (cime grandi): 450g 1300€ • 900g 2400€",
-          desc: "Genetiche disponibili (sia Smalls sia Cime Grandi):\n• Cherry Cola\n• Tropicana Cherry\n• Lemon Cherry Gelato\n• Dos Si Dos 33\n• Papaya Frosting",
+          callout: "STESSE GENETICHE TOP, 2 FORMATI DI CIMA:\n• SMALLS (cime più piccole, prezzo ridotto): 450g 1100€ • 900g 2000€\n• CALI INDOOR (cime grandi): 450g 1300€ • 900g 2400€",
+          desc: "Top Indoor California con densità estrema, resina cristallina e terpeni fruttati/gassy.\n\nGenetiche disponibili (sia Smalls sia Cime Grandi):\n• Cherry Cola\n• Tropicana Cherry\n• Lemon Cherry Gelato\n• Dos Si Dos 33\n• Papaya Frosting",
           variants: [
             { label: "Smalls 450g (Cime piccole)", price: 1100 },
             { label: "Smalls 900g (Cime piccole)", price: 2000 },
@@ -1262,7 +1343,7 @@
           id: 205, sectionId: "ship-usa", subcategory: "Flowers",
           name: "Cali Exotics for Bags", badge: "Exotics", img: "usa_exotics.jpg",
           meta: "GDP, White Fire OG, Zoap",
-          desc: "Genetiche Exotics top per bags:\n• Granddaddy Purple\n• White Fire OG\n• Zoap",
+          desc: "La fascia più esclusiva del catalogo USA: cime scultoree, colori vivaci e profumi complessi progettati per il confezionamento in mylar bags da vetrina.\n\nGenetiche disponibili:\n• Granddaddy Purple\n• White Fire OG\n• Zoap",
           variants: [
             { label: "450g", price: 1800 },
             { label: "900g", price: 3400 }
@@ -1272,7 +1353,7 @@
           id: 206, sectionId: "ship-usa", subcategory: "Wax",
           name: "Wax California", badge: "4 Tipi", img: "usa_wax.jpg",
           meta: "Crumble, Sugar, Badder, Diamonds",
-          desc: "Scegli la consistenza preferita: Crumble, Sugar, Badder o Micro Diamonds.",
+          desc: "Concentrati di laboratorio californiani ad altissima purezza e potenza, disponibili in 4 consistenze diverse (Crumble, Sugar, Badder, Micro Diamonds) con profili terpenici ricchi e puliti.",
           variants: [
             { label: "Crumble 900g", price: 2000 },
             { label: "Sugar 900g", price: 2000 },
@@ -1284,14 +1365,14 @@
           id: 207, sectionId: "ship-usa", subcategory: "Wax",
           name: "Live Resin per Vape", badge: "1 Litro", img: "usa_liveresin_litro.jpg",
           meta: "Formato 1 Litro puro",
-          desc: "Live Resin puro per riempimento Vape, formato 1 Litro.",
+          desc: "Olio Live Resin puro pronto per il caricamento di cartucce e dispositivi disposable. Viscosità calibrata, colore ambrato limpido e resa aromatica da laboratorio USA.",
           variants: [{ label: "1 Litro", price: 2250 }]
         },
         {
           id: 208, sectionId: "ship-usa", subcategory: "Moonrocks",
           name: "Moonrocks", badge: "USA", img: "usa_moonrocks.jpg",
           meta: "450g • 900g",
-          desc: "Moonrocks import California.",
+          desc: "Cime indoor selezionate infuse in concentrato puro e rivestite con uno strato generoso di kief dorato. Potenza estrema e combustione lenta per veri intenditori.",
           variants: [
             { label: "450g", price: 1400 },
             { label: "900g", price: 2600 }
@@ -1301,7 +1382,7 @@
           id: 209, sectionId: "ship-usa", subcategory: "Snowball",
           name: "Snowball", badge: "USA", img: "usa_snowball.jpg",
           meta: "450g • 900g",
-          desc: "Snowball import California.",
+          desc: "Fiori Cali premium interamente ricoperti di isolato cristallino bianco neve (THCA diamonds dust). Aspetto scenografico d'impatto immediato e potenza fuori scala.",
           variants: [
             { label: "450g", price: 1700 },
             { label: "900g", price: 3200 }
@@ -1311,7 +1392,7 @@
           id: 210, sectionId: "ship-usa", subcategory: "Vape live resin",
           name: "Authentic CA Vape (2g)", badge: "Authentic", img: "usa_vape2g.jpg",
           meta: "Muha Meds, Whole Melt, Splitz",
-          desc: "Brand disponibili (2g):\n• Muha Meds\n• Whole Melt\n• Splitz",
+          desc: "Dispositivi disposable da 2 grammi originali California, sigillati con codice di verifica e hardware ricaricabile anti-intasamento.\n\nBrand disponibili:\n• Muha Meds (2g)\n• Whole Melt (2g)\n• Splitz (2g)",
           variants: [
             { label: "50 pz", price: 1900 },
             { label: "100 pz", price: 3300 }
@@ -1321,7 +1402,7 @@
           id: 211, sectionId: "ship-usa", subcategory: "Vape live resin",
           name: "Versus (4g)", badge: "PROMO", img: "usa_versus.jpg",
           meta: "Live Resin 4g in promo",
-          desc: "PROMO attiva su Versus 4g Live Resin.",
+          desc: "PROMO attiva su dispositivi Versus da ben 4 grammi di Live Resin. Doppia durata rispetto allo standard, tiro fluido e sapori californiani intensi a prezzo promozionale.",
           variants: [
             { label: "50 pz (PROMO)", price: 2200 },
             { label: "100 pz (PROMO)", price: 3500 }
@@ -1331,7 +1412,7 @@
           id: 212, sectionId: "ship-usa", subcategory: "Vape live resin",
           name: "Triple Threat Pack", badge: "PROMO", img: "usa_triple.jpg",
           meta: "Vape 2g + PreRoll + Gummies",
-          desc: "PROMO Pack completo: Vape 2g + PreRoll + Gummies.",
+          desc: "PROMO Combo Box 3-in-1 ad altissimo appeal commerciale: ogni pack include 1 Vape da 2g + 1 PreRoll + 1 confezione di Gummies. Perfetto per chi cerca un prodotto completo e facile da vendere.",
           variants: [
             { label: "50 pz (PROMO)", price: 2200 },
             { label: "100 pz (PROMO)", price: 3500 }
@@ -1341,7 +1422,7 @@
           id: 213, sectionId: "ship-usa", subcategory: "Syrup",
           name: "Syrup", badge: "USA", img: "usa_syrup.jpg",
           meta: "50 pz • 100 pz",
-          desc: "Syrup import California.",
+          desc: "Sciroppi infusi importati direttamente dagli USA, facili da dosare e miscelare in qualsiasi bevanda. Gusti fruttati intensi e flaconi sigillati con dosatore.",
           variants: [
             { label: "50 pz", price: 1700 },
             { label: "100 pz", price: 3200 }
@@ -1351,7 +1432,7 @@
           id: 214, sectionId: "ship-usa", subcategory: "Edibles",
           name: "Edibles", badge: "USA", img: "usa_edibles.jpg",
           meta: "50 pz • 100 pz",
-          desc: "Edibles import California.",
+          desc: "Caramelle gommose e snack infusi importati dalla California, in bustine sigillate multicolor ad alta conservazione. Gusti assortiti ed effetto prolungato.",
           variants: [
             { label: "50 pz", price: 1500 },
             { label: "100 pz", price: 2800 }
@@ -1361,7 +1442,7 @@
           id: 215, sectionId: "ship-usa", subcategory: "PreRolls",
           name: "PreRolls Classic CA", badge: "5 Brand", img: "usa_prerolls.jpg",
           meta: "Jeeter, Devour, Puff LA, Stiizy",
-          desc: "Brand disponibili:\n• Baby Jeeter\n• Devour 2-IN-1\n• Devour Icy\n• Puff LA\n• Stiizy",
+          desc: "Pre-roll infusi californiani in vasetti/tubi ermetici di design, ricoperti di kief e oli essenziali.\n\nBrand disponibili:\n• Baby Jeeter\n• Devour 2-IN-1\n• Devour Icy\n• Puff LA\n• Stiizy",
           variants: [
             { label: "50 pz", price: 1800 },
             { label: "100 pz", price: 3400 }
@@ -1371,7 +1452,7 @@
           id: 216, sectionId: "ship-usa", subcategory: "PreRolls",
           name: "Packwood Blunt / Uni Sushi", badge: "Premium", img: "usa_packwood.jpg",
           meta: "50 pz • 100 pz",
-          desc: "Selezione premium: Packwood Blunt e Uni Sushi Donuts.",
+          desc: "Linea top di gamma per pre-roll di lusso: Packwood Blunt infusi e Uni Sushi Donuts con cuore centrale di concentrato (hash hole) per una fumata d'élite.",
           variants: [
             { label: "50 pz", price: 2000 },
             { label: "100 pz", price: 3900 }
@@ -1381,16 +1462,16 @@
           id: 217, sectionId: "ship-usa", subcategory: "Magic Bars",
           name: "Magic Bars", badge: "PVT", img: "usa_magicbars.jpg",
           meta: "Boom Bars • Polkadot",
-          desc: "Disponibili Boom Bars e Polkadot. Scrivici in privato per listino e disponibilità.",
+          desc: "Tavolette di cioccolato gourmet import USA dei brand più richiesti (Boom Bars e Polkadot), suddivise in quadratini precisi per un dosaggio controllato. Scrivici in privato per gusti e listino.",
           variants: []
         },
 
-        // --- SHIP ITA -> ITA ---
+        // --- SHIP ITA -> ITA (SENZA "(ITA)" NEI NOMI PRODOTTI) ---
         {
           id: 401, sectionId: "ship-ita", subcategory: "Hash",
-          name: "Dry Premium (ITA)", badge: "100% Safe", img: "ita_dry.jpg",
+          name: "Dry Premium", badge: "100% Safe", img: "ita_dry.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Spedizione ITA → ITA assicurata al 100%.",
+          desc: "Estrazione a secco di prima scelta già stoccata in Italia per spedizioni rapide e discrete con assicurazione al 100%. Profilo terpenico ricco, pasta pulita e resa costante.",
           variants: [
             { label: "10g", price: 80 }, { label: "20g", price: 150 },
             { label: "50g", price: 250 }, { label: "100g", price: 400 },
@@ -1399,9 +1480,9 @@
         },
         {
           id: 402, sectionId: "ship-ita", subcategory: "Hash",
-          name: "Frozen (ITA)", badge: "100% Safe", img: "ita_frozen.jpg",
+          name: "Frozen", badge: "100% Safe", img: "ita_frozen.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Qualità Frozen con spedizione ITA → ITA assicurata al 100%.",
+          desc: "Frozen Sift di fascia superiore pronto alla partenza dall'Italia con spedizione assicurata al 100%. Estrazione a freddo ricca di oli essenziali, profumo pungente e texture morbida.",
           variants: [
             { label: "10g", price: 130 }, { label: "20g", price: 220 },
             { label: "50g", price: 350 }, { label: "100g", price: 600 },
@@ -1410,20 +1491,20 @@
         },
         {
           id: 403, sectionId: "ship-ita", subcategory: "Flowers",
-          name: "Outdoor (ITA)", badge: "100% Safe", img: "ita_outdoor.jpg",
+          name: "Outdoor", badge: "100% Safe", img: "ita_outdoor.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Flowers Outdoor, spedizione ITA → ITA assicurata al 100%.",
+          desc: "Flowers Outdoor selezionati con concia curata e imballaggio sottovuoto anti-odore. Disponibili subito con spedizione nazionale assicurata al 100% e prezzi aggiornati altamente competitivi.",
           variants: [
             { label: "10g", price: 85 }, { label: "20g", price: 160 },
-            { label: "50g", price: 270 }, { label: "100g", price: 500 },
-            { label: "1000g", price: 3500 }
+            { label: "50g", price: 230 }, { label: "100g", price: 450 },
+            { label: "1000g", price: 2700 }
           ]
         },
         {
           id: 404, sectionId: "ship-ita", subcategory: "Flowers",
-          name: "Cali Indoor (ITA)", badge: "100% Safe", img: "ita_indoor.jpg",
+          name: "Cali Indoor", badge: "100% Safe", img: "ita_indoor.jpg",
           meta: "Tagli da 10g a 1000g",
-          desc: "Cali Indoor, spedizione ITA → ITA assicurata al 100%.",
+          desc: "Cime Cali Indoor compatte, resinose e dal bouquet esplosivo, pronte in magazzino nazionale. Spedizione rapida e anonima assicurata al 100%.",
           variants: [
             { label: "10g", price: 120 }, { label: "20g", price: 200 },
             { label: "50g", price: 350 }, { label: "100g", price: 600 },
@@ -1432,9 +1513,9 @@
         },
         {
           id: 405, sectionId: "ship-ita", subcategory: "Vape Live Resin",
-          name: "Vape Live Resin (ITA)", badge: "100% Safe", img: "ita_vape.jpg",
+          name: "Vape Live Resin", badge: "100% Safe", img: "ita_vape.jpg",
           meta: "Da 1 pz a 100 pz",
-          desc: "Vape Live Resin pronte in Italia, spedizione assicurata al 100%.",
+          desc: "Dispositivi Vape Live Resin già disponibili in Italia senza attese doganali, ordinabili anche dal singolo pezzo fino agli stock da 100 pz. Spedizione nazionale assicurata al 100%.",
           variants: [
             { label: "1 pz", price: 55 }, { label: "5 pz", price: 250 },
             { label: "10 pz", price: 450 }, { label: "50 pz", price: 1750 },
@@ -1443,9 +1524,9 @@
         },
         {
           id: 406, sectionId: "ship-ita", subcategory: "Ice Baby",
-          name: "Ice Baby (ITA)", badge: "100% Safe", img: "ita_icebaby.jpg",
+          name: "Ice Baby", badge: "100% Safe", img: "ita_icebaby.jpg",
           meta: "Tagli da 1g a 1000g",
-          desc: "Ice Baby con spedizione ITA → ITA assicurata al 100%.",
+          desc: "Ice Baby top quality pronto alla spedizione nazionale assicurata al 100% con imballaggio stealth multistrato. Disponibile da 1g fino a 1000g.",
           variants: [
             { label: "1g", price: 100 }, { label: "2g", price: 180 },
             { label: "5g", price: 350 }, { label: "10g", price: 600 },
@@ -1458,7 +1539,7 @@
           id: 501, sectionId: "fuori-menu", subcategory: "Autodifesa",
           name: "Pistola Taser (+3 cartucce)", badge: "Autodifesa", img: "fm_taser.jpg",
           meta: "Da 1 pz a 100 pz",
-          desc: "Ogni pistola taser include 3 cartucce.\nPer le sole munizioni/ricariche scrivetemi in privato.",
+          desc: "Pistola Taser professionale ad alto voltaggio per difesa personale a distanza, completa di 3 cartucce incluse in ogni kit. Impugnatura ergonomica, puntatore di mira integrato e scarica ad effetto immediato.\n\nPer le sole cartucce/munizioni di ricambio scrivetemi in privato.",
           variants: [
             { label: "1 pz", price: 300 }, { label: "5 pz", price: 1000 },
             { label: "10 pz", price: 1500 }, { label: "50 pz", price: 5000 },
@@ -1467,9 +1548,11 @@
         },
         {
           id: 502, sectionId: "fuori-menu", subcategory: "Autodifesa",
-          name: "Spray Miscela High End", badge: "High End", img: "fm_spray.jpg",
-          meta: "Da 1 pz a 100 pz",
-          desc: "Spray autodifesa miscela High End ad alta efficacia.",
+          name: "Spray Pepe High End", badge: "High End", img: "fm_spray.jpg",
+          meta: "Miscela modificata • Da 1 a 100 pz",
+          callout: "AVVERTENZA IMPORTANTE: Miscela modificata altamente potente. Non spruzzare per più di 3 secondi sull'aggressore per evitare il rischio di ustioni gravi.",
+          calloutDanger: true,
+          desc: "Spray al peperoncino di fascia High End formulato con una miscela modificata altamente potente, nettamente superiore agli spray commerciali standard. Getto balistico mirato resistente al vento, con effetto istantaneo e duraturo.\n\nNon superare i 3 secondi di erogazione continua sul bersaglio per evitare il rischio di ustioni gravi.",
           variants: [
             { label: "1 pz", price: 80 }, { label: "5 pz", price: 350 },
             { label: "10 pz", price: 500 }, { label: "50 pz", price: 2000 },
@@ -1478,58 +1561,65 @@
         },
         {
           id: 503, sectionId: "fuori-menu", subcategory: "Autodifesa",
-          name: "Laser, Tirapugni, Manganelli", badge: "DM", img: "fm_extra.jpg",
-          meta: "Altri articoli su richiesta",
-          desc: "Disponibilità per Pistole Laser High End, Tirapugni, Manganelli telescopici e molto altro. Scrivetemi in DM per info e prezzi.",
+          name: "Pistole Laser, Tirapugni, Manganelli", badge: "DM", img: "fm_extra.jpg",
+          meta: "Pistola Laser High End + altro",
+          desc: "Ampia disponibilità di attrezzatura per difesa personale di fascia alta:\n• Pistole Laser High End: dispositivo a forma di pistola con diodo laser ad altissima potenza ottica (classe 4, fascio concentrato ad elevata intensità energetica capace di raggiungere grandi distanze, abbagliamento istantaneo e forte capacità termica/incendiaria su materiali scuri).\n• Tirapugni in lega pesante rinforzata.\n• Manganelli telescopici in acciaio temprato ad apertura rapida.\n\nPer modelli, video dimostrativi e prezzi scrivetemi in DM.",
           variants: []
         },
         {
           id: 504, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
           name: "Dyson Supersonic Nural", badge: "Al 60%", oldPrice: 499, img: "fm_dyson_nural.jpg",
           meta: "Listino negozi 499€",
-          desc: "Venduto al 60% del prezzo medio dei negozi italiani (listino medio 499€).",
+          desc: "Asciugacapelli Dyson Supersonic Nural nuovo e sigillato con sensori intelligenti Nural per la protezione del cuoio capelluto e accessori magnetici inclusi. Proposto al 60% del prezzo medio dei negozi italiani (listino 499€).",
           variants: [{ label: "1 pz (Prezzo 60%)", price: 300 }]
         },
         {
           id: 505, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
           name: "Dyson Airwrap", badge: "Al 60%", oldPrice: 549, img: "fm_dyson_airwrap.jpg",
           meta: "Listino negozi 549€",
-          desc: "Venduto al 60% del prezzo medio dei negozi italiani (listino medio 549€).",
+          desc: "Multistyler Dyson Airwrap completo di cofanetto e set completo di coni/spazzole con tecnologia effetto Coanda. Venduto al 60% del prezzo medio dei negozi italiani (listino 549€).",
           variants: [{ label: "1 pz (Prezzo 60%)", price: 330 }]
         },
         {
           id: 506, sectionId: "fuori-menu", subcategory: "Carding",
-          name: "Fornitori Vari (Top)", badge: "Carding", img: "fm_fornitori.jpg",
-          meta: "Lista selezionata",
-          desc: "Fornitori vari selezionati (ne vale la pena).",
-          variants: [{ label: "Accesso / Contatti", price: 200 }]
+          name: "Fornitori Vari Carding", badge: "Carding", img: "fm_fornitori.jpg",
+          meta: "Contatti Carding selezionati",
+          desc: "Lista privata e verificata di fornitori specializzati nel settore Carding. Contatti diretti, affidabili e testati personalmente nel tempo — investimento che si ripaga immediatamente (ne vale davvero la pena).",
+          variants: [{ label: "Lista Fornitori Carding", price: 200 }]
         },
         {
           id: 507, sectionId: "fuori-menu", subcategory: "Carding",
           name: "Lettore / Scrittore Carte", badge: "Hardware", img: "fm_lettore.jpg",
-          meta: "Dispositivo completo",
-          desc: "Lettore/scrittore di carte pronto all'uso.",
-          variants: [{ label: "1 pz", price: 300 }]
+          meta: "Kit Hardware completo",
+          desc: "Dispositivo professionale lettore/scrittore di carte pronto all'uso, compatibile con PC e software dedicati, fornito completo di cavi e driver necessari per l'operatività immediata.",
+          variants: [{ label: "1 pz (Kit completo)", price: 300 }]
         },
         {
           id: 508, sectionId: "fuori-menu", subcategory: "Conti Presta",
           name: "Conti Presta", badge: "PVT", img: "fm_conti.jpg",
-          meta: "Lista in aggiornamento",
-          desc: "Lista dettagliata in arrivo. Scrivici in privato per disponibilità immediata.",
+          meta: "Lista banche in arrivo",
+          desc: "Conti intestati pronti all'uso con diverse opzioni bancarie ed esercenti. La lista completa con tutti i tagli e le banche disponibili verrà caricata a breve; nel frattempo scrivici in privato per le disponibilità live.",
           variants: []
         },
         {
           id: 509, sectionId: "fuori-menu", subcategory: "Banconote",
-          name: "Banconote (Cotone + Olografica)", badge: "PVT", img: "fm_banconote.jpg",
-          meta: "Info e prezzi in PVT",
-          desc: "Carta cotone con striscia olografica.\nPer info, tagli e prezzi scrivetemi in PVT.",
+          name: "Banconote — Carta Cotone", badge: "Cotone", img: "fm_banconote_cotone.jpg",
+          meta: "Carta 100% cotone • Info PVT",
+          desc: "Realizzate su autentica carta in fibra di cotone con grammatura, ruvidità e sonorità al tatto fedeli allo standard, complete di stampa in rilievo e dettagli nitidi.\n\nPer tagli disponibili, quantitativi minimi e prezzi scrivetemi in PVT.",
+          variants: []
+        },
+        {
+          id: 510, sectionId: "fuori-menu", subcategory: "Banconote",
+          name: "Banconote — Striscia Olografica", badge: "Olografica", img: "fm_banconote_olo.jpg",
+          meta: "Finitura olografica • Info PVT",
+          desc: "Linea rifinita con striscia olografica ad alta definizione con riflessi cangianti alla luce, micro-scritture e cura dei dettagli visivi progettata per superare i controlli visivi rapidi.\n\nPer tagli disponibili, video dimostrativi e prezzi scrivetemi in PVT.",
           variants: []
         }
       ]
     };
 
     // ====================================================
-    // ENGINE APPLICAZIONE (ZERO DIPENDENZE, ZERO BUG)
+    // ENGINE APPLICAZIONE
     // ====================================================
     const tg = window.Telegram?.WebApp;
     const isTelegram = Boolean(tg && tg.initData);
@@ -1541,7 +1631,7 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor("#07070b");
     }
 
-    const STORAGE_KEY = "k1_menu_cart_v2";
+    const STORAGE_KEY = "k1_menu_cart_v3";
     function loadCart() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1559,7 +1649,20 @@
       menuSortLowest: false,
       searchQuery: "",
       searchSortLowest: true,
-      cart: loadCart()
+      cart: loadCart(),
+      payMethod: "crypto", // "crypto" | "escrow"
+      cryptoCoin: "BTC",   // "BTC" | "ETH" | "SOL"
+      form: {
+        shipName: "",
+        shipAddress: "",
+        shipCity: "",
+        shipNotes: "",
+        meetPlace: "",
+        meetDateTime: "",
+        meetNotes: "",
+        txid: "",
+        escrowPref: "@bazarservices"
+      }
     };
 
     const els = {
@@ -1580,17 +1683,12 @@
       toast: document.getElementById("toast")
     };
 
-    // Gestione pulita immagini (fade-in se esiste, rimozione pulita se manca)
     document.addEventListener("load", (e) => {
-      if (e.target.matches && e.target.matches("img.auto-photo")) {
-        e.target.classList.add("loaded");
-      }
+      if (e.target.matches && e.target.matches("img.auto-photo")) e.target.classList.add("loaded");
     }, true);
 
     document.addEventListener("error", (e) => {
-      if (e.target.matches && e.target.matches("img.auto-photo")) {
-        e.target.remove();
-      }
+      if (e.target.matches && e.target.matches("img.auto-photo")) e.target.remove();
     }, true);
 
     function esc(str) {
@@ -1614,7 +1712,26 @@
       els.toast.textContent = msg;
       els.toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1800);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copiato ✓`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(`${label} copiato ✓`); } catch (_) { showToast("Copia manuale dall'indirizzo"); }
+      ta.remove();
     }
 
     function getMinPrice(p) {
@@ -1753,7 +1870,9 @@
 
     function getOrderData() {
       let total = 0, count = 0;
+      let hasMeetup = false, hasShipping = false;
       const rows = [];
+
       for (const [key, qty] of Object.entries(state.cart)) {
         const [pId, vIdx] = key.split("::").map(Number);
         const p = CONFIG.products.find(x => x.id === pId);
@@ -1763,42 +1882,49 @@
         const sub = v.price * qty;
         total += sub;
         count += qty;
+        if (p.sectionId === "meetup") hasMeetup = true;
+        else hasShipping = true;
         rows.push({ key, qty, p, v, sec, sub });
       }
-      return { total, count, rows };
+      return { total, count, rows, hasMeetup, hasShipping };
+    }
+
+    function updateTelegramMainButton() {
+      if (!isTelegram) return;
+      const { total, count } = getOrderData();
+      if (count === 0) {
+        tg.MainButton.hide();
+        return;
+      }
+      const label = state.tab === "cart"
+        ? (state.payMethod === "crypto"
+            ? `CONFERMA PAGAMENTO CRYPTO • ${total}${CONFIG.currency}`
+            : `INVIA ORDINE A @${CONFIG.telegramUsername} • ${total}${CONFIG.currency}`)
+        : `VAI AL CARRELLO (${count}) • ${total}${CONFIG.currency}`;
+
+      tg.MainButton.setParams({ text: label, color: "#ff8c42", text_color: "#07070b" });
+      tg.MainButton.show();
     }
 
     function renderCart() {
-      const { total, count, rows } = getOrderData();
+      const { total, count, rows, hasMeetup, hasShipping } = getOrderData();
 
       els.cartBadge.textContent = count;
       els.cartBadge.classList.toggle("show", count > 0);
-
-      if (isTelegram) {
-        if (count > 0) {
-          tg.MainButton.setParams({
-            text: `INVIA ORDINE (${count}) • ${total}${CONFIG.currency}`,
-            color: "#ff8c42",
-            text_color: "#07070b"
-          });
-          tg.MainButton.show();
-        } else {
-          tg.MainButton.hide();
-        }
-      }
+      updateTelegramMainButton();
 
       if (rows.length === 0) {
         els.cartContainer.innerHTML = `
           <div class="state-card">
             <h3>Il carrello è vuoto</h3>
-            <p>Sfoglia il menù, tocca un prodotto e scegli il taglio desiderato per iniziare l'ordine.</p>
+            <p>Sfoglia il menù, tocca un prodotto e scegli il taglio desiderato per procedere con spedizione, meet up o pagamento crypto.</p>
           </div>
           <button type="button" class="primary-btn" style="margin-top:14px" data-nav="menu">Vai al Menù</button>
         `;
         return;
       }
 
-      els.cartContainer.innerHTML = rows.map(r => `
+      const itemsHtml = rows.map(r => `
         <div class="cart-item">
           <div class="cart-item-info">
             <div class="cart-item-sec">${esc(r.sec ? r.sec.title : "")}</div>
@@ -1812,13 +1938,97 @@
             <button type="button" class="qty-btn" data-cart-key="${r.key}" data-delta="1">+</button>
           </div>
         </div>
-      `).join("") + `
-        <div class="cart-summary">
+      `).join("");
+
+      const shippingFormHtml = hasShipping ? `
+        <div class="checkout-card">
+          <div class="checkout-title">📦 Dati per la Spedizione</div>
+          <div class="field-group">
+            <label class="field-label">Nome e Cognome (o nome sul campanello) *</label>
+            <input type="text" class="form-input" data-field="shipName" value="${esc(state.form.shipName)}" placeholder="Es. Mario Rossi">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Indirizzo completo e Numero Civico *</label>
+            <input type="text" class="form-input" data-field="shipAddress" value="${esc(state.form.shipAddress)}" placeholder="Es. Via Roma 14">
+          </div>
+          <div class="field-group">
+            <label class="field-label">CAP, Città e Provincia *</label>
+            <input type="text" class="form-input" data-field="shipCity" value="${esc(state.form.shipCity)}" placeholder="Es. 20121 Milano (MI)">
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">Note spedizione / Locker / Contatto (opzionale)</label>
+            <input type="text" class="form-input" data-field="shipNotes" value="${esc(state.form.shipNotes)}" placeholder="Es. Scala B, citofono, punto ritiro...">
+          </div>
+        </div>
+      ` : "";
+
+      const meetupFormHtml = hasMeetup ? `
+        <div class="checkout-card">
+          <div class="checkout-title">🤝 Dati Meet up & Delivery</div>
+          <div class="field-group">
+            <label class="field-label">Luogo / Zona di consegna o incontro *</label>
+            <input type="text" class="form-input" data-field="meetPlace" value="${esc(state.form.meetPlace)}" placeholder="Es. Milano zona Navigli / Fermata metro...">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Giorno e Orario preferito *</label>
+            <input type="text" class="form-input" data-field="meetDateTime" value="${esc(state.form.meetDateTime)}" placeholder="Es. Oggi ore 19:30">
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">Note aggiuntive (opzionale)</label>
+            <input type="text" class="form-input" data-field="meetNotes" value="${esc(state.form.meetNotes)}" placeholder="Eventuali dettagli utili...">
+          </div>
+        </div>
+      ` : "";
+
+      const wallet = CONFIG.wallets[state.cryptoCoin];
+      const paymentBodyHtml = state.payMethod === "crypto" ? `
+        <div class="coin-tabs">
+          <button type="button" class="coin-btn ${state.cryptoCoin === "BTC" ? "active" : ""}" data-coin="BTC">₿ BTC</button>
+          <button type="button" class="coin-btn ${state.cryptoCoin === "ETH" ? "active" : ""}" data-coin="ETH">Ξ ETH</button>
+          <button type="button" class="coin-btn ${state.cryptoCoin === "SOL" ? "active" : ""}" data-coin="SOL">◎ SOL</button>
+        </div>
+        <div class="wallet-box">
+          <div class="wallet-net">${esc(wallet.name)} — Invia ${total}${CONFIG.currency}</div>
+          <div class="wallet-addr">${esc(wallet.address)}</div>
+          <button type="button" class="copy-btn" data-copy-wallet="${state.cryptoCoin}">📋 Copia indirizzo ${state.cryptoCoin}</button>
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label">TXID / Hash transazione (o scrivi "Invio screen")</label>
+          <input type="text" class="form-input" data-field="txid" value="${esc(state.form.txid)}" placeholder="Incolla qui il TXID dopo aver pagato">
+        </div>
+      ` : `
+        <div class="escrow-box">
+          🤝 Accettiamo <strong>@bazarservices</strong> come escrow ufficiale e altri escrow verificati previa nostra conoscenza o testimonianze di legittimità nelle community.
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label">Escrow preferito / Modalità accordo</label>
+          <input type="text" class="form-input" data-field="escrowPref" value="${esc(state.form.escrowPref)}" placeholder="Es. @bazarservices oppure accordo diretto">
+        </div>
+      `;
+
+      const submitLabel = state.payMethod === "crypto"
+        ? `Ho pagato in ${state.cryptoCoin} • Invia Conferma`
+        : `Conferma Ordine e Invia a @${CONFIG.telegramUsername}`;
+
+      els.cartContainer.innerHTML = `
+        ${itemsHtml}
+        ${shippingFormHtml}
+        ${meetupFormHtml}
+        <div class="checkout-card">
+          <div class="checkout-title">💳 Metodo di Pagamento</div>
+          <div class="pay-switch">
+            <button type="button" class="pay-opt ${state.payMethod === "crypto" ? "active" : ""}" data-pay="crypto">💎 Paga in Crypto</button>
+            <button type="button" class="pay-opt ${state.payMethod === "escrow" ? "active" : ""}" data-pay="escrow">🤝 Escrow / Chat</button>
+          </div>
+          ${paymentBodyHtml}
           <div class="summary-row">
-            <span>Totale stimato (${count} ${count === 1 ? "articolo" : "articoli"})</span>
+            <span>Totale ordine (${count} ${count === 1 ? "articolo" : "articoli"})</span>
             <strong>${total}${CONFIG.currency}</strong>
           </div>
-          <button type="button" class="primary-btn" id="send-order-btn">Invia Ordine a @${CONFIG.telegramUsername}</button>
+          <button type="button" class="primary-btn" id="send-order-btn">${submitLabel}</button>
+          <div class="helper-note">
+            Toccando conferma si aprirà la chat con @${CONFIG.telegramUsername} con il riepilogo completo e i dati già pronti da inviare.
+          </div>
           <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
         </div>
       `;
@@ -1867,7 +2077,7 @@
           </div>
           <img class="auto-photo" src="${esc(p.img)}" alt="${esc(p.name)}">
         </div>
-        ${p.callout ? `<div class="sheet-callout">${esc(p.callout).replace(/\n/g, "<br>")}</div>` : ""}
+        ${p.callout ? `<div class="sheet-callout ${p.calloutDanger ? "danger" : ""}">${esc(p.callout).replace(/\n/g, "<br>")}</div>` : ""}
         <div class="sheet-desc">${esc(p.desc)}</div>
         ${variantsHtml}
       `;
@@ -1903,10 +2113,68 @@
     }
 
     function sendOrder() {
-      const { total, rows } = getOrderData();
+      const { total, rows, hasMeetup, hasShipping } = getOrderData();
       if (!rows.length) return;
-      const lines = rows.map(r => `• ${r.qty}x ${r.p.name} (${r.v.label}) [${r.sec ? r.sec.title : ""}] = ${r.sub}${CONFIG.currency}`);
-      openChat(`Ciao! Vorrei ordinare da ${CONFIG.shopName}:\n\n${lines.join("\n")}\n\nTotale stimato: ${total}${CONFIG.currency}`);
+
+      // Validazione campi obbligatori
+      if (hasShipping) {
+        if (!state.form.shipName.trim() || !state.form.shipAddress.trim() || !state.form.shipCity.trim()) {
+          showToast("Compila i dati di spedizione obbligatori");
+          return;
+        }
+      }
+      if (hasMeetup) {
+        if (!state.form.meetPlace.trim() || !state.form.meetDateTime.trim()) {
+          showToast("Inserisci luogo, giorno e orario per il Meet up");
+          return;
+        }
+      }
+
+      const itemsText = rows.map(r =>
+        `• ${r.qty}x ${r.p.name} (${r.v.label}) [${r.sec ? r.sec.title : ""}] = ${r.sub}${CONFIG.currency}`
+      ).join("\n");
+
+      const parts = [
+        `🔥 NUOVO ORDINE — ${CONFIG.shopName}`,
+        `\nPRODOTTI:\n${itemsText}`,
+        `\nTOTALE: ${total}${CONFIG.currency}`
+      ];
+
+      if (hasShipping) {
+        parts.push(
+          `\n📦 DATI SPEDIZIONE:\n` +
+          `• Destinatario: ${state.form.shipName.trim()}\n` +
+          `• Indirizzo: ${state.form.shipAddress.trim()}\n` +
+          `• CAP / Città: ${state.form.shipCity.trim()}` +
+          (state.form.shipNotes.trim() ? `\n• Note: ${state.form.shipNotes.trim()}` : "")
+        );
+      }
+
+      if (hasMeetup) {
+        parts.push(
+          `\n🤝 DATI MEET UP & DELIVERY:\n` +
+          `• Luogo / Zona: ${state.form.meetPlace.trim()}\n` +
+          `• Giorno e Orario: ${state.form.meetDateTime.trim()}` +
+          (state.form.meetNotes.trim() ? `\n• Note: ${state.form.meetNotes.trim()}` : "")
+        );
+      }
+
+      if (state.payMethod === "crypto") {
+        const w = CONFIG.wallets[state.cryptoCoin];
+        parts.push(
+          `\n💎 CONFERMA PAGAMENTO CRYPTO:\n` +
+          `• Rete/Valuta: ${w.name}\n` +
+          `• Wallet: ${w.address}\n` +
+          `• TXID / Conferma: ${state.form.txid.trim() || "Pagamento effettuato (invio screenshot qui)"}`
+        );
+      } else {
+        parts.push(
+          `\n🤝 PAGAMENTO / ESCROW:\n` +
+          `• Modalità richiesta: ${state.form.escrowPref.trim() || "@bazarservices / Accordo in chat"}`
+        );
+      }
+
+      openChat(parts.join("\n"));
     }
 
     function switchTab(tab) {
@@ -1918,9 +2186,18 @@
       haptic("select");
       if (tab === "search") renderSearch();
       if (tab === "cart") renderCart();
+      updateTelegramMainButton();
     }
 
-    // EVENTI GLOBALI
+    // EVENTI INPUT FORM CHECKOUT
+    document.addEventListener("input", (e) => {
+      const field = e.target.dataset?.field;
+      if (field && Object.prototype.hasOwnProperty.call(state.form, field)) {
+        state.form[field] = e.target.value;
+      }
+    });
+
+    // EVENTI CLICK GLOBALI
     document.addEventListener("click", (e) => {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) { switchTab(navBtn.dataset.nav); return; }
@@ -1958,6 +2235,32 @@
       const cartKey = e.target.closest("[data-cart-key]");
       if (cartKey) {
         modifyCart(cartKey.dataset.cartKey, Number(cartKey.dataset.delta), false);
+        return;
+      }
+
+      const payBtn = e.target.closest("[data-pay]");
+      if (payBtn) {
+        state.payMethod = payBtn.dataset.pay;
+        haptic("select");
+        renderCart();
+        return;
+      }
+
+      const coinBtn = e.target.closest("[data-coin]");
+      if (coinBtn) {
+        state.cryptoCoin = coinBtn.dataset.coin;
+        haptic("select");
+        renderCart();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-wallet]");
+      if (copyBtn) {
+        const c = copyBtn.dataset.copyWallet;
+        if (CONFIG.wallets[c]) {
+          haptic("light");
+          copyText(CONFIG.wallets[c].address, `Indirizzo ${c}`);
+        }
         return;
       }
 
@@ -2013,7 +2316,12 @@
       renderSearch();
     });
 
-    if (isTelegram) tg.MainButton.onClick(sendOrder);
+    if (isTelegram) {
+      tg.MainButton.onClick(() => {
+        if (state.tab !== "cart") switchTab("cart");
+        else sendOrder();
+      });
+    }
 
     // ====================================================
     // SCENOGRAFIA 3D CALIFORNIA SUNSET (60FPS + BATTERY SAFE)
@@ -2042,7 +2350,6 @@
         ctx.clearRect(0, 0, w, h);
         const horizon = h * 0.62;
 
-        // Bagliore tramonto California
         const glow = ctx.createRadialGradient(w * 0.5, horizon - 20, 8, w * 0.5, horizon - 20, Math.max(w, h) * 0.55);
         glow.addColorStop(0, "rgba(255, 183, 3, 0.22)");
         glow.addColorStop(0.35, "rgba(255, 78, 106, 0.14)");
@@ -2051,7 +2358,6 @@
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
 
-        // Particelle dorate in ascesa
         for (const p of embers) {
           p.y -= p.vy;
           if (p.y < 0) { p.y = 0.65; p.x = Math.random(); }
@@ -2061,7 +2367,6 @@
           ctx.fill();
         }
 
-        // Griglia prospettica 3D morbida (non disturba il testo)
         ctx.strokeStyle = "rgba(255, 130, 75, 0.14)";
         ctx.lineWidth = 1;
         for (let i = -10; i <= 10; i++) {
@@ -2075,10 +2380,7 @@
         for (let i = 0; i < 9; i++) {
           const t = (i + zOffset) / 9;
           const y = horizon + Math.pow(t, 2.3) * (h - horizon);
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         }
 
         rafId = requestAnimationFrame(frame);
