@@ -448,7 +448,7 @@
     .price-box { display: flex; flex-direction: column; line-height: 1.1; }
     .price-label { font-size: 9.5px; color: var(--muted); font-weight: 600; }
     .price-val { font-size: 15.5px; font-weight: 900; color: var(--gold); }
-    .price-old { font-size: 10.5px; color: #6f6f88; text-decoration: line-through; margin-left: 4px; font-weight: 600; }
+    .price-old { font-size: 11px; color: #7a7a96; text-decoration: line-through; margin-left: 5px; font-weight: 700; }
 
     .mini-cta {
       width: 30px;
@@ -485,11 +485,8 @@
     .state-card h3 { font-size: 17px; font-weight: 900; color: var(--coral); margin-bottom: 6px; }
     .state-card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
-    /* VISTA CERCA */
-    .search-panel { padding: 14px 16px 8px; }
-    .search-box { display: flex; gap: 8px; }
-
-    .search-input, .form-input, .form-textarea {
+    /* INPUT FORM */
+    .form-input, .form-textarea {
       width: 100%;
       background: var(--glass-strong);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -500,29 +497,8 @@
       outline: none;
     }
 
-    .search-input:focus, .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
     .form-textarea { min-height: 70px; resize: vertical; }
-
-    .quick-tags {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 10px 0 4px;
-      scrollbar-width: none;
-    }
-    .quick-tags::-webkit-scrollbar { display: none; }
-
-    .qtag {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #dedef0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
 
     /* VISTA CARRELLO + CHECKOUT + CRYPTO */
     .cart-wrap { padding: 12px 16px; }
@@ -668,11 +644,24 @@
       padding: 11px 12px;
       font-size: 12px;
       color: #dcfce7;
-      line-height: 1.45;
+      line-height: 1.48;
       margin-bottom: 10px;
     }
 
     .escrow-box strong { color: #4ade80; }
+
+    .cash-box {
+      background: rgba(42, 30, 14, 0.55);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #fef3c7;
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+
+    .cash-box strong { color: var(--gold); }
 
     .summary-row {
       display: flex;
@@ -693,11 +682,27 @@
       border-radius: 14px;
       background: var(--gradient);
       color: #07070b;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(255, 110, 70, 0.35);
     }
+
+    .escrow-action-btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 14px;
+      border: 1px solid var(--border-green);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-done { opacity: 0.78; }
 
     .ghost-btn {
       width: 100%;
@@ -715,7 +720,7 @@
     .helper-note {
       font-size: 11px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.42;
       margin-top: 8px;
       text-align: center;
     }
@@ -756,6 +761,91 @@
     .hl { background: rgba(255, 183, 3, 0.22); color: #ffd166; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
     .hl-g { background: rgba(34, 197, 94, 0.22); color: #86efac; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
     .hl-r { background: rgba(255, 78, 106, 0.24); color: #ff94a8; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    /* VISTA FAQ (ACCORDION RASSICURANTE) */
+    .faq-wrap {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-hero {
+      background: linear-gradient(135deg, rgba(20, 44, 34, 0.72), rgba(24, 20, 36, 0.85));
+      border: 1px solid var(--border-green);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 4px;
+    }
+
+    .faq-hero h2 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #86efac;
+      margin-bottom: 5px;
+    }
+
+    .faq-hero p {
+      font-size: 12.5px;
+      color: #d8f3e3;
+      line-height: 1.48;
+    }
+
+    .faq-item {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--border-gold);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .faq-arrow {
+      font-size: 12px;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 12.8px;
+      color: #d8d8ec;
+      line-height: 1.55;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 11px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
 
     /* MODALE DETTAGLIO PRODOTTO */
     .modal-backdrop {
@@ -1002,7 +1092,7 @@
           <div class="brand-status"><span class="live-dot"></span> West Coast Live</div>
         </div>
       </div>
-      <button type="button" class="top-pill" data-nav="rules">Verifica & Garanzie</button>
+      <button type="button" class="top-pill" data-nav="faq">Sicurezza & FAQ</button>
     </header>
 
     <!-- TAB 1: MENÙ -->
@@ -1032,37 +1122,13 @@
       <div class="grid" id="menu-grid"></div>
     </section>
 
-    <!-- TAB 2: CERCA -->
-    <section class="view" id="view-search">
-      <div class="search-panel">
-        <div class="search-box">
-          <input type="search" id="search-input" class="search-input" placeholder="Cerca prodotto, genetica, Dyson...">
-        </div>
-        <div class="quick-tags">
-          <button type="button" class="qtag" data-q="Hash">Hash</button>
-          <button type="button" class="qtag" data-q="Cali">Cali</button>
-          <button type="button" class="qtag" data-q="Vape">Vape</button>
-          <button type="button" class="qtag" data-q="Ice Baby">Ice Baby</button>
-          <button type="button" class="qtag" data-q="Wax">Wax</button>
-          <button type="button" class="qtag" data-q="Dyson">Dyson -60%</button>
-          <button type="button" class="qtag" data-q="Taser">Autodifesa</button>
-          <button type="button" class="qtag" data-q="Banconote">Banconote</button>
-        </div>
-      </div>
-      <div class="filter-bar">
-        <div class="filter-title" id="search-heading">Tutti i prodotti</div>
-        <button type="button" class="sort-chip active" id="search-sort">✓ Dal prezzo più basso</button>
-      </div>
-      <div class="grid" id="search-grid"></div>
-    </section>
-
-    <!-- TAB 3: CARRELLO & CHECKOUT -->
+    <!-- TAB 2: CARRELLO & CHECKOUT -->
     <section class="view" id="view-cart">
       <div class="block-label">Riepilogo, Dati & Pagamento • @PYREX_K1</div>
       <div class="cart-wrap" id="cart-container"></div>
     </section>
 
-    <!-- TAB 4: REGOLE, TOS & GARANZIE -->
+    <!-- TAB 3: REGOLE, TOS & GARANZIE -->
     <section class="view" id="view-rules">
       <div class="block-label">Regolamento, TOS, Escrow e Verifica</div>
       <div class="rules-wrap">
@@ -1070,6 +1136,15 @@
           <h3>🤝 Escrow Ufficiale Accettato</h3>
           <p>
             Accettiamo come escrow ufficiale <span class="hl-g">@bazarservices</span>. È inoltre possibile utilizzare <span class="hl-g">altri escrow verificati</span>, previa nostra conoscenza diretta oppure a fronte di solide testimonianze e referenze verificabili di legittimità da parte degli utenti nelle community.
+          </p>
+        </div>
+
+        <div class="rule-card gold">
+          <h3>💵 Pagamento Meet up & Delivery</h3>
+          <p>
+            Su <span class="hl">Meet up & Delivery</span> il pagamento avviene <span class="hl-g">IN CONTANTI AL MOMENTO DELLA CONSEGNA</span> (nessun pagamento anticipato in crypto richiesto sugli ordini standard).<br><br>
+            • Per ordini in quantità (<span class="hl">1000g+</span>), sin dal primo ordine è richiesto il deposito di almeno il <span class="hl">50% IN ESCROW</span>.<br>
+            • In caso di dubbi sulla legittimità del cliente, potrà essere richiesto il <span class="hl-r">100% IN ANTICIPO ALL'ESCROW</span>.
           </p>
         </div>
 
@@ -1119,7 +1194,92 @@
           </p>
         </div>
 
-        <button type="button" class="primary-btn" id="contact-direct">Contatta @PYREX_K1 in chat</button>
+        <button type="button" class="primary-btn" data-contact="1">Contatta @PYREX_K1 in chat</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: FAQ & SICUREZZA -->
+    <section class="view" id="view-faq">
+      <div class="block-label">Domande Frequenti & Protocolli di Sicurezza</div>
+      <div class="faq-wrap">
+        <div class="faq-hero">
+          <h2>🛡️ Zero Paranoie, Massima Professionalità</h2>
+          <p>
+            Sappiamo quanto la discrezione e la sicurezza siano fondamentali. Lavoriamo da <strong>7 anni</strong> con protocolli collaudati per proteggere sia te sia la nostra operatività in ogni singolo passaggio.
+          </p>
+        </div>
+
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>🔒 Che fine fanno i miei dati di spedizione e i video di verifica?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            La nostra regola è <span class="hl-g">ZERO ARCHIVIAZIONE</span>. I video di verifica e gli eventuali documenti servono esclusivamente a tutelare la sicurezza reciproca ed evitare perditempo o rischi operativi: <span class="hl">non vengono salvati, condivisi o conservati su alcun database</span>. Una volta confermata la consegna o il meet up, ogni dato sensibile viene eliminato definitivamente. Inoltre questa Mini App non registra né salva nulla su server esterni: tutto resta solo nella tua chat privata.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>📦 Come vengono preparati e spediti i pacchi? Si sente odore?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Ogni spedizione segue standard <span class="hl-g">STEALTH MULTISTRATO</span>: sigillatura sottovuoto multipla, barriere anti-odore, igienizzazione esterna delle buste e confezionamento in pacchi completamente anonimi, indistinguibili da una normale spedizione e-commerce. Nessun riferimento al contenuto, nessun odore percepibile e cura maniacale nei dettagli.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🤝 Ho paura di pagare in anticipo: come posso tutelarmi al 100%?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Semplice: puoi usare liberamente l'<span class="hl-g">Escrow ufficiale @bazarservices</span> (oppure altri escrow verificati di comune accordo). I tuoi fondi restano al sicuro presso una terza parte neutrale finché tutto non procede come concordato. Inoltre, su <span class="hl">Meet up & Delivery</span> standard paghi direttamente <span class="hl-g">in contanti alla consegna</span> senza anticipare nulla.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🇺🇸 Le spedizioni da USA sono sicure anche senza assicurazione?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Sì. Non offriamo assicurazione sulle tratte intercontinentali per ovvi motivi doganali, ma è proprio per questo che mettiamo un livello di attenzione estremo su ogni pacco — <span class="hl">come se fosse destinato a noi stessi o a un nostro familiare</span>. I risultati parlano chiaro: <span class="hl">7 anni di storico dimostrabile</span> con un <span class="hl-g">tasso di touchdown del 99%</span>. E sul primo ordine USA puoi testare il servizio con i tagli <strong>TEST RUN</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🇮🇹 Come funziona l'assicurazione al 100% su Italia e Germania?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Su tutte le spedizioni <span class="hl-g">ITA → ITA</span> e <span class="hl-g">GER → ITA</span> sei coperto al 100%. L'unica accortezza per la tua tutela è rispettare i TOS: registra un <span class="hl">video continuo e senza stacchi</span> dal momento esatto del ritiro fino all'apertura completa, tenendo sempre il pacco nell'inquadratura. Con il video conforme, in caso di qualsiasi problema sei tutelato senza discussioni.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🚗 Come si svolge il Meet up & Delivery? È discreto e puntuale?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Massima discrezione, puntualità e rispetto degli accordi. Concordiamo insieme zona e orario comodi, lo scambio è rapido, pulito e senza attese inutili. La verifica preventiva serve proprio a garantire che dall'altra parte ci siano solo persone serie, rendendo l'incontro <span class="hl-g">tranquillo e sicuro per entrambi</span>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>💎 Perché accettate pagamenti in Crypto (BTC, ETH, SOL)?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Le criptovalute garantiscono <span class="hl">rapidità, privacy e zero intermediari bancari</span> per entrambi. Puoi copiare l'indirizzo con un tocco dal carrello, inviare la transazione e inoltrare subito conferma o TXID in chat a <strong>@PYREX_K1</strong> per una gestione immediata del tuo ordine.
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" data-contact="1">Hai altre domande? Scrivi a @PYREX_K1</button>
       </div>
     </section>
   </div>
@@ -1129,32 +1289,33 @@
     <div class="sheet" id="product-sheet"></div>
   </div>
 
-  <!-- DOCK INFERIORE -->
+  <!-- DOCK INFERIORE: MENÙ - CARRELLO - REGOLE - FAQ -->
   <nav class="dock">
     <div class="dock-inner">
       <button type="button" class="dock-btn active" data-nav="menu">
         <span class="ico">🌴</span><span class="lbl">Menù</span>
-      </button>
-      <button type="button" class="dock-btn" data-nav="search">
-        <span class="ico">🔍</span><span class="lbl">Cerca</span>
       </button>
       <button type="button" class="dock-btn" data-nav="cart">
         <span class="ico">🛍️</span><span class="lbl">Carrello</span>
         <span class="dock-badge" id="cart-badge">0</span>
       </button>
       <button type="button" class="dock-btn" data-nav="rules">
-        <span class="ico">🛡️</span><span class="lbl">Regole</span>
+        <span class="ico">📜</span><span class="lbl">Regole</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="faq">
+        <span class="ico">🛡️</span><span class="lbl">FAQ</span>
       </button>
     </div>
   </nav>
 
   <script>
     // ====================================================
-    // CONFIGURAZIONE K1 MENÙ + CRYPTO WALLETS
+    // CONFIGURAZIONE K1 MENÙ + CRYPTO WALLETS + ESCROW
     // ====================================================
     const CONFIG = {
       shopName: "K1 MENÙ",
       telegramUsername: "PYREX_K1",
+      escrowUsername: "bazarservices",
       currency: "€",
       wallets: {
         BTC: {
@@ -1174,10 +1335,10 @@
         {
           id: "meetup",
           title: "Meet up & Delivery",
-          short: "Consegna diretta",
-          tag: "Live",
+          short: "Contanti alla consegna",
+          tag: "Cash / Escrow",
           tagStyle: "gold",
-          info: "🤝 <strong>Meet up & Delivery:</strong> richiesta verifica video + documento fronte/retro e video selfie. Escrow <strong>@bazarservices</strong> accettato.",
+          info: "🤝 <strong>Meet up & Delivery:</strong> pagamento in <strong>contanti alla consegna</strong> (per <strong>1000g+</strong> deposito min. 50% in escrow; fino al 100% su richiesta di verifica legittimità). Richiesta verifica video + doc fronte/retro e video selfie.",
           subcategories: ["Hash", "Flowers", "Ice Baby"]
         },
         {
@@ -1186,7 +1347,7 @@
           short: "Assicurata 100%",
           tag: "100% Safe",
           tagStyle: "green",
-          info: "🇮🇹 <strong>Ship ITA → ITA:</strong> spedizione nazionale <strong>assicurata al 100%</strong> (vedi TOS video unboxing continuo). Escrow <strong>@bazarservices</strong> accettato.",
+          info: "🇮🇹 <strong>Ship ITA → ITA:</strong> spedizione nazionale <strong>assicurata al 100%</strong> (vedi TOS video unboxing continuo). Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
           subcategories: ["Hash", "Flowers", "Vape Live Resin", "Ice Baby"]
         },
         {
@@ -1195,7 +1356,7 @@
           short: "99% Touchdown",
           tag: "Cali Import",
           tagStyle: "gold",
-          info: "🇺🇸 <strong>Ship USA → ITA:</strong> 7 anni di storico • 99% Touchdown. I tagli <strong>TEST RUN</strong> valgono solo sul 1° ordine.",
+          info: "🇺🇸 <strong>Ship USA → ITA:</strong> 7 anni di storico • 99% Touchdown. I tagli <strong>TEST RUN</strong> valgono solo sul 1° ordine. Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
           subcategories: [
             "Hash", "Flowers", "Wax", "Moonrocks", "Snowball",
             "Vape live resin", "Syrup", "Edibles", "PreRolls", "Magic Bars"
@@ -1218,7 +1379,7 @@
           tag: "Extra",
           tagStyle: "gold",
           wide: true,
-          info: "⚡ <strong>FUORI MENÙ:</strong> seleziona gli articoli disponibili oppure richiedi listino in privato. Escrow <strong>@bazarservices</strong> accettato.",
+          info: "⚡ <strong>FUORI MENÙ:</strong> seleziona gli articoli disponibili oppure richiedi listino in privato. Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
           subcategories: ["Autodifesa", "Dyson al 60%", "Carding", "Conti Presta", "Banconote"]
         }
       ],
@@ -1242,9 +1403,9 @@
           meta: "Tagli da 10g a 1000g",
           desc: "Estrazione a secco selezionata di fascia alta, dalla consistenza sabbiosa e oleosa al punto giusto. Profilo terpenico intenso, pulito e persistente, con lavorazione curata per garantire la massima resa sia su piccoli tagli sia su grandi volumi.",
           variants: [
-            { label: "10g", price: 80 }, { label: "20g", price: 150 },
-            { label: "50g", price: 250 }, { label: "100g", price: 400 },
-            { label: "1000g", price: 3300 }
+            { label: "10g", price: 80, grams: 10 }, { label: "20g", price: 150, grams: 20 },
+            { label: "50g", price: 250, grams: 50 }, { label: "100g", price: 400, grams: 100 },
+            { label: "1000g", price: 3300, grams: 1000 }
           ]
         },
         {
@@ -1253,9 +1414,9 @@
           meta: "Tagli da 10g a 1000g",
           desc: "Frozen Sift di altissima fascia ottenuto da materia fresca congelata all'origine per preservare integralmente i terpeni. Pasta chiara, ultra-resinosa e aromatica, pensata per chi cerca un prodotto superiore con effetto pieno e gusto cristallino.",
           variants: [
-            { label: "10g", price: 130 }, { label: "20g", price: 220 },
-            { label: "50g", price: 350 }, { label: "100g", price: 600 },
-            { label: "1000g", price: 5000 }
+            { label: "10g", price: 130, grams: 10 }, { label: "20g", price: 220, grams: 20 },
+            { label: "50g", price: 350, grams: 50 }, { label: "100g", price: 600, grams: 100 },
+            { label: "1000g", price: 5000, grams: 1000 }
           ]
         },
         {
@@ -1264,9 +1425,9 @@
           meta: "Tagli da 10g a 1000g",
           desc: "Infiorescenze cresciute al sole con concia equilibrata e trimming curato. Ottimo rapporto qualità-prezzo, aroma naturale ricco e cime ben asciugate, ideali per chi cerca continuità e convenienza senza rinunciare alla qualità.",
           variants: [
-            { label: "10g", price: 85 }, { label: "20g", price: 160 },
-            { label: "50g", price: 230 }, { label: "100g", price: 450 },
-            { label: "1000g", price: 2700 }
+            { label: "10g", price: 85, grams: 10 }, { label: "20g", price: 160, grams: 20 },
+            { label: "50g", price: 230, grams: 50 }, { label: "100g", price: 450, grams: 100 },
+            { label: "1000g", price: 2700, grams: 1000 }
           ]
         },
         {
@@ -1275,9 +1436,9 @@
           meta: "Tagli da 10g a 1000g",
           desc: "Coltivazione indoor stile California con cime compatte, ricoperte di tricomi brillanti e trimming manuale di precisione. Profumo esplosivo all'apertura e combustione pulita con cenere chiara.",
           variants: [
-            { label: "10g", price: 120 }, { label: "20g", price: 200 },
-            { label: "50g", price: 350 }, { label: "100g", price: 600 },
-            { label: "1000g", price: 4500 }
+            { label: "10g", price: 120, grams: 10 }, { label: "20g", price: 200, grams: 20 },
+            { label: "50g", price: 350, grams: 50 }, { label: "100g", price: 600, grams: 100 },
+            { label: "1000g", price: 4500, grams: 1000 }
           ]
         },
         {
@@ -1286,9 +1447,9 @@
           meta: "Tagli da 1g a 1000g",
           desc: "Selezione esclusiva Ice Baby di purezza elevatissima, lavorata con standard rigorosi per offrire la massima qualità sul mercato. Disponibile dal grammo singolo fino ai grandi quantitativi wholesale.",
           variants: [
-            { label: "1g", price: 100 }, { label: "2g", price: 180 },
-            { label: "5g", price: 350 }, { label: "10g", price: 600 },
-            { label: "100g", price: 4000 }, { label: "1000g", price: 30000 }
+            { label: "1g", price: 100, grams: 1 }, { label: "2g", price: 180, grams: 2 },
+            { label: "5g", price: 350, grams: 5 }, { label: "10g", price: 600, grams: 10 },
+            { label: "100g", price: 4000, grams: 100 }, { label: "1000g", price: 30000, grams: 1000 }
           ]
         },
 
@@ -1363,9 +1524,9 @@
         },
         {
           id: 207, sectionId: "ship-usa", subcategory: "Wax",
-          name: "Live Resin per Vape", badge: "1 Litro", img: "usa_liveresin_litro.jpg",
-          meta: "Formato 1 Litro puro",
-          desc: "Olio Live Resin puro pronto per il caricamento di cartucce e dispositivi disposable. Viscosità calibrata, colore ambrato limpido e resa aromatica da laboratorio USA.",
+          name: "Delta9 Cat3", badge: "1 Litro", img: "usa_liveresin_litro.jpg",
+          meta: "Distillato puro per Vape • 1 Litro",
+          desc: "Distillato Delta9 Cat3 certificato di laboratorio californiano (Category 3), pronto per il caricamento di cartucce e dispositivi vape disposable. Purezza elevatissima, colore dorato limpido e viscosità calibrata.",
           variants: [{ label: "1 Litro", price: 2250 }]
         },
         {
@@ -1466,7 +1627,7 @@
           variants: []
         },
 
-        // --- SHIP ITA -> ITA (SENZA "(ITA)" NEI NOMI PRODOTTI) ---
+        // --- SHIP ITA -> ITA ---
         {
           id: 401, sectionId: "ship-ita", subcategory: "Hash",
           name: "Dry Premium", badge: "100% Safe", img: "ita_dry.jpg",
@@ -1568,17 +1729,19 @@
         },
         {
           id: 504, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
-          name: "Dyson Supersonic Nural", badge: "Al 60%", oldPrice: 499, img: "fm_dyson_nural.jpg",
-          meta: "Listino negozi 499€",
-          desc: "Asciugacapelli Dyson Supersonic Nural nuovo e sigillato con sensori intelligenti Nural per la protezione del cuoio capelluto e accessori magnetici inclusi. Proposto al 60% del prezzo medio dei negozi italiani (listino 499€).",
-          variants: [{ label: "1 pz (Prezzo 60%)", price: 300 }]
+          name: "Dyson Supersonic Nural", badge: "🔥 PROMO 60%", oldPrice: 350, img: "fm_dyson_nural.jpg",
+          meta: "PROMO • Da 350€ a 210€",
+          callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 350€ → Tuo a soli 210€ (risparmi 140€).",
+          desc: "Asciugacapelli Dyson Supersonic Nural nuovo e sigillato con sensori intelligenti Nural per la protezione del cuoio capelluto e accessori magnetici inclusi. Disponibile in promozione al 60% rispetto al prezzo medio di 350€.",
+          variants: [{ label: "1 pz (PROMO al 60%)", price: 210 }]
         },
         {
           id: 505, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
-          name: "Dyson Airwrap", badge: "Al 60%", oldPrice: 549, img: "fm_dyson_airwrap.jpg",
-          meta: "Listino negozi 549€",
-          desc: "Multistyler Dyson Airwrap completo di cofanetto e set completo di coni/spazzole con tecnologia effetto Coanda. Venduto al 60% del prezzo medio dei negozi italiani (listino 549€).",
-          variants: [{ label: "1 pz (Prezzo 60%)", price: 330 }]
+          name: "Dyson Airwrap", badge: "🔥 PROMO 60%", oldPrice: 380, img: "fm_dyson_airwrap.jpg",
+          meta: "PROMO • Da 380€ a 228€",
+          callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 380€ → Tuo a soli 228€ (risparmi 152€).",
+          desc: "Multistyler Dyson Airwrap completo di cofanetto e set completo di coni/spazzole con tecnologia effetto Coanda. Disponibile in promozione al 60% rispetto al prezzo medio di 380€.",
+          variants: [{ label: "1 pz (PROMO al 60%)", price: 228 }]
         },
         {
           id: 506, sectionId: "fuori-menu", subcategory: "Carding",
@@ -1603,16 +1766,16 @@
         },
         {
           id: 509, sectionId: "fuori-menu", subcategory: "Banconote",
-          name: "Banconote — Carta Cotone", badge: "Cotone", img: "fm_banconote_cotone.jpg",
-          meta: "Carta 100% cotone • Info PVT",
-          desc: "Realizzate su autentica carta in fibra di cotone con grammatura, ruvidità e sonorità al tatto fedeli allo standard, complete di stampa in rilievo e dettagli nitidi.\n\nPer tagli disponibili, quantitativi minimi e prezzi scrivetemi in PVT.",
+          name: "Carta Cotone", badge: "Bianca", img: "fm_banconote_cotone.jpg",
+          meta: "Carta 100% cotone bianca • PVT",
+          desc: "Fogli di autentica carta in fibra di cotone al 100%, completamente bianca e neutra senza alcuna stampa già effettuata. Grammatura, consistenza fibrosa, ruvidità e sonorità al tatto fedeli allo standard professionale.\n\nPer formati disponibili, quantitativi minimi e prezzi scrivetemi in PVT.",
           variants: []
         },
         {
           id: 510, sectionId: "fuori-menu", subcategory: "Banconote",
-          name: "Banconote — Striscia Olografica", badge: "Olografica", img: "fm_banconote_olo.jpg",
+          name: "Striscia Olografica", badge: "Olografica", img: "fm_banconote_olo.jpg",
           meta: "Finitura olografica • Info PVT",
-          desc: "Linea rifinita con striscia olografica ad alta definizione con riflessi cangianti alla luce, micro-scritture e cura dei dettagli visivi progettata per superare i controlli visivi rapidi.\n\nPer tagli disponibili, video dimostrativi e prezzi scrivetemi in PVT.",
+          desc: "Striscia olografica ad alta definizione con riflessi cangianti alla luce e finitura di precisione, progettata per offrire resa ottica pulita e affidabile.\n\nPer formati disponibili, video dimostrativi e prezzi scrivetemi in PVT.",
           variants: []
         }
       ]
@@ -1631,7 +1794,7 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor("#07070b");
     }
 
-    const STORAGE_KEY = "k1_menu_cart_v3";
+    const STORAGE_KEY = "k1_menu_cart_v5";
     function loadCart() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1647,11 +1810,11 @@
       sectionId: CONFIG.sections[0].id,
       subcategory: "Tutti",
       menuSortLowest: false,
-      searchQuery: "",
-      searchSortLowest: true,
       cart: loadCart(),
-      payMethod: "crypto", // "crypto" | "escrow"
+      payMethod: "crypto", // Per Ship: "crypto" | "escrow"
       cryptoCoin: "BTC",   // "BTC" | "ETH" | "SOL"
+      sentVendor: false,
+      sentEscrow: false,
       form: {
         shipName: "",
         shipAddress: "",
@@ -1672,10 +1835,6 @@
       menuSort: document.getElementById("menu-sort"),
       subScroll: document.getElementById("sub-scroll"),
       menuGrid: document.getElementById("menu-grid"),
-      searchInput: document.getElementById("search-input"),
-      searchHeading: document.getElementById("search-heading"),
-      searchSort: document.getElementById("search-sort"),
-      searchGrid: document.getElementById("search-grid"),
       cartContainer: document.getElementById("cart-container"),
       cartBadge: document.getElementById("cart-badge"),
       productModal: document.getElementById("product-modal"),
@@ -1712,7 +1871,7 @@
       els.toast.textContent = msg;
       els.toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
     }
 
     function copyText(text, label) {
@@ -1759,16 +1918,15 @@
       });
     }
 
-    function renderCard(p, showSectionPrefix = false) {
+    function renderCard(p) {
       const minP = getMinPrice(p);
       const inCart = getProductCartCount(p.id);
       const icon = CONFIG.catIcons[p.subcategory] || "🌴";
-      const sec = CONFIG.sections.find(s => s.id === p.sectionId);
-      const metaText = showSectionPrefix && sec ? `${sec.title} • ${p.subcategory}` : (p.meta || p.subcategory);
+      const metaText = p.meta || p.subcategory;
 
       const priceHtml = minP !== null
         ? `<div class="price-box">
-             ${p.variants.length > 1 ? '<span class="price-label">A partire da</span>' : '<span class="price-label">Prezzo</span>'}
+             ${p.oldPrice ? '<span class="price-label">Prezzo Promo</span>' : (p.variants.length > 1 ? '<span class="price-label">A partire da</span>' : '<span class="price-label">Prezzo</span>')}
              <div>
                <span class="price-val">${minP}${CONFIG.currency}</span>
                ${p.oldPrice ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>` : ""}
@@ -1845,32 +2003,15 @@
         : `${state.subcategory} (${items.length})`;
 
       els.menuGrid.innerHTML = items.length
-        ? items.map(p => renderCard(p, false)).join("")
+        ? items.map(p => renderCard(p)).join("")
         : `<div class="state-card"><p>Nessun articolo in questa categoria.</p></div>`;
-    }
-
-    function renderSearch() {
-      const q = state.searchQuery.trim().toLowerCase();
-      let items = CONFIG.products.filter(p => {
-        if (!q) return true;
-        const sec = CONFIG.sections.find(s => s.id === p.sectionId);
-        const hay = `${p.name} ${p.desc} ${p.meta || ""} ${p.subcategory} ${sec ? sec.title : ""}`.toLowerCase();
-        return hay.includes(q);
-      });
-      items = sortProducts(items, state.searchSortLowest);
-
-      els.searchSort.classList.toggle("active", state.searchSortLowest);
-      els.searchSort.textContent = state.searchSortLowest ? "✓ Dal prezzo più basso" : "↓ Dal prezzo più basso";
-      els.searchHeading.textContent = q ? `Trovati ${items.length} risultati` : `Tutto il menù (${items.length})`;
-
-      els.searchGrid.innerHTML = items.length
-        ? items.map(p => renderCard(p, true)).join("")
-        : `<div class="state-card"><h3>Nessun risultato</h3><p>Prova a cercare un'altra genetica o categoria.</p></div>`;
     }
 
     function getOrderData() {
       let total = 0, count = 0;
       let hasMeetup = false, hasShipping = false;
+      let meetupGrams = 0;
+      let shipTotal = 0, meetupTotal = 0;
       const rows = [];
 
       for (const [key, qty] of Object.entries(state.cart)) {
@@ -1882,32 +2023,55 @@
         const sub = v.price * qty;
         total += sub;
         count += qty;
-        if (p.sectionId === "meetup") hasMeetup = true;
-        else hasShipping = true;
+        if (p.sectionId === "meetup") {
+          hasMeetup = true;
+          meetupTotal += sub;
+          if (v.grams) meetupGrams += v.grams * qty;
+        } else {
+          hasShipping = true;
+          shipTotal += sub;
+        }
         rows.push({ key, qty, p, v, sec, sub });
       }
-      return { total, count, rows, hasMeetup, hasShipping };
+      return { total, count, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal };
+    }
+
+    function needsEscrowDualSend(data) {
+      return (data.hasShipping && state.payMethod === "escrow") || (data.hasMeetup && data.meetupGrams >= 1000);
     }
 
     function updateTelegramMainButton() {
       if (!isTelegram) return;
-      const { total, count } = getOrderData();
-      if (count === 0) {
+      const data = getOrderData();
+      if (data.count === 0) {
         tg.MainButton.hide();
         return;
       }
-      const label = state.tab === "cart"
-        ? (state.payMethod === "crypto"
-            ? `CONFERMA PAGAMENTO CRYPTO • ${total}${CONFIG.currency}`
-            : `INVIA ORDINE A @${CONFIG.telegramUsername} • ${total}${CONFIG.currency}`)
-        : `VAI AL CARRELLO (${count}) • ${total}${CONFIG.currency}`;
+
+      let label;
+      if (state.tab !== "cart") {
+        label = `VAI AL CARRELLO (${data.count}) • ${data.total}${CONFIG.currency}`;
+      } else if (data.hasMeetup && !data.hasShipping) {
+        if (data.meetupGrams >= 1000 && state.sentVendor && !state.sentEscrow) {
+          label = `2/2 INVIA ANCHE A @${CONFIG.escrowUsername}`;
+        } else {
+          label = `CONFERMA MEET UP (CONTANTI) • ${data.total}${CONFIG.currency}`;
+        }
+      } else if (state.payMethod === "escrow") {
+        label = !state.sentVendor
+          ? `1/2 INVIA ORDINE A @${CONFIG.telegramUsername}`
+          : `2/2 INVIA ORDINE A @${CONFIG.escrowUsername}`;
+      } else {
+        label = `CONFERMA PAGAMENTO CRYPTO • ${data.total}${CONFIG.currency}`;
+      }
 
       tg.MainButton.setParams({ text: label, color: "#ff8c42", text_color: "#07070b" });
       tg.MainButton.show();
     }
 
     function renderCart() {
-      const { total, count, rows, hasMeetup, hasShipping } = getOrderData();
+      const data = getOrderData();
+      const { total, count, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal } = data;
 
       els.cartBadge.textContent = count;
       els.cartBadge.classList.toggle("show", count > 0);
@@ -1917,7 +2081,7 @@
         els.cartContainer.innerHTML = `
           <div class="state-card">
             <h3>Il carrello è vuoto</h3>
-            <p>Sfoglia il menù, tocca un prodotto e scegli il taglio desiderato per procedere con spedizione, meet up o pagamento crypto.</p>
+            <p>Sfoglia il menù, tocca un prodotto e scegli il taglio desiderato per procedere con Meet up & Delivery o Spedizione.</p>
           </div>
           <button type="button" class="primary-btn" style="margin-top:14px" data-nav="menu">Vai al Menù</button>
         `;
@@ -1980,58 +2144,117 @@
         </div>
       ` : "";
 
-      const wallet = CONFIG.wallets[state.cryptoCoin];
-      const paymentBodyHtml = state.payMethod === "crypto" ? `
-        <div class="coin-tabs">
-          <button type="button" class="coin-btn ${state.cryptoCoin === "BTC" ? "active" : ""}" data-coin="BTC">₿ BTC</button>
-          <button type="button" class="coin-btn ${state.cryptoCoin === "ETH" ? "active" : ""}" data-coin="ETH">Ξ ETH</button>
-          <button type="button" class="coin-btn ${state.cryptoCoin === "SOL" ? "active" : ""}" data-coin="SOL">◎ SOL</button>
-        </div>
-        <div class="wallet-box">
-          <div class="wallet-net">${esc(wallet.name)} — Invia ${total}${CONFIG.currency}</div>
-          <div class="wallet-addr">${esc(wallet.address)}</div>
-          <button type="button" class="copy-btn" data-copy-wallet="${state.cryptoCoin}">📋 Copia indirizzo ${state.cryptoCoin}</button>
-        </div>
-        <div class="field-group" style="margin-bottom:0">
-          <label class="field-label">TXID / Hash transazione (o scrivi "Invio screen")</label>
-          <input type="text" class="form-input" data-field="txid" value="${esc(state.form.txid)}" placeholder="Incolla qui il TXID dopo aver pagato">
-        </div>
-      ` : `
-        <div class="escrow-box">
-          🤝 Accettiamo <strong>@bazarservices</strong> come escrow ufficiale e altri escrow verificati previa nostra conoscenza o testimonianze di legittimità nelle community.
-        </div>
-        <div class="field-group" style="margin-bottom:0">
-          <label class="field-label">Escrow preferito / Modalità accordo</label>
-          <input type="text" class="form-input" data-field="escrowPref" value="${esc(state.form.escrowPref)}" placeholder="Es. @bazarservices oppure accordo diretto">
-        </div>
-      `;
+      let paymentCardHtml = "";
 
-      const submitLabel = state.payMethod === "crypto"
-        ? `Ho pagato in ${state.cryptoCoin} • Invia Conferma`
-        : `Conferma Ordine e Invia a @${CONFIG.telegramUsername}`;
+      if (hasMeetup && !hasShipping) {
+        const bulkNotice = meetupGrams >= 1000
+          ? `<div class="escrow-box">
+               ⚠️ <strong>Ordine quantità 1000g+ rilevato (${meetupGrams}g):</strong> sin dal primo ordine è richiesto il deposito di almeno il <strong>50% in escrow</strong> (circa ${Math.round(meetupTotal * 0.5)}${CONFIG.currency}) su <strong>@${CONFIG.escrowUsername}</strong>. Invia l'ordine sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}.
+             </div>`
+          : "";
 
-      els.cartContainer.innerHTML = `
-        ${itemsHtml}
-        ${shippingFormHtml}
-        ${meetupFormHtml}
-        <div class="checkout-card">
-          <div class="checkout-title">💳 Metodo di Pagamento</div>
-          <div class="pay-switch">
-            <button type="button" class="pay-opt ${state.payMethod === "crypto" ? "active" : ""}" data-pay="crypto">💎 Paga in Crypto</button>
-            <button type="button" class="pay-opt ${state.payMethod === "escrow" ? "active" : ""}" data-pay="escrow">🤝 Escrow / Chat</button>
+        const escrowBtnHtml = meetupGrams >= 1000
+          ? `<button type="button" class="escrow-action-btn ${state.sentEscrow ? "btn-done" : ""}" id="send-escrow-btn">
+               ${state.sentEscrow ? "✓ Inviato a @" + CONFIG.escrowUsername : "2. Invia Ordine anche a @" + CONFIG.escrowUsername + " (Escrow)"}
+             </button>`
+          : "";
+
+        paymentCardHtml = `
+          <div class="checkout-card">
+            <div class="checkout-title">💵 Pagamento Meet up & Delivery</div>
+            <div class="cash-box">
+              <strong>Pagamento in contanti alla consegna.</strong><br>
+              Non ti vengono richiesti soldi anticipati in crypto.<br><br>
+              • Per ordini in quantità (<strong>1000g+</strong>) sin dal primo ordine verrà richiesto di depositare almeno il <strong>50% in escrow</strong>.<br>
+              • In caso di dubbi sulla legittimità del cliente potrà essere richiesto il <strong>100% in anticipo all'escrow</strong>.
+            </div>
+            ${bulkNotice}
+            <div class="summary-row">
+              <span>Totale alla consegna (${count} ${count === 1 ? "articolo" : "articoli"})</span>
+              <strong>${total}${CONFIG.currency}</strong>
+            </div>
+            <button type="button" class="primary-btn ${state.sentVendor ? "btn-done" : ""}" id="send-order-btn">
+              ${meetupGrams >= 1000
+                ? (state.sentVendor ? "✓ Inviato a @" + CONFIG.telegramUsername : "1. Invia Ordine a @" + CONFIG.telegramUsername)
+                : "Conferma Meet up e Invia a @" + CONFIG.telegramUsername}
+            </button>
+            ${escrowBtnHtml}
+            <div class="helper-note">
+              Ricorda: per Meet up & Delivery saranno richiesti in chat il video verifica + foto documento fronte/retro e video selfie.
+            </div>
+            <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
           </div>
-          ${paymentBodyHtml}
-          <div class="summary-row">
-            <span>Totale ordine (${count} ${count === 1 ? "articolo" : "articoli"})</span>
-            <strong>${total}${CONFIG.currency}</strong>
+        `;
+      } else {
+        const wallet = CONFIG.wallets[state.cryptoCoin];
+        const mixedMeetupInfo = hasMeetup
+          ? `<div class="cash-box">
+               💵 <strong>Quota Meet up (${meetupTotal}${CONFIG.currency}):</strong> pagamento in contanti alla consegna (50% escrow su 1000g+; fino al 100% in caso di dubbi sulla legittimità).<br>
+               📦 <strong>Quota Spedizione (${shipTotal}${CONFIG.currency}):</strong> scegli qui sotto tra Crypto o Escrow.
+             </div>`
+          : "";
+
+        const cryptoOrEscrowBody = state.payMethod === "crypto" ? `
+          <div class="coin-tabs">
+            <button type="button" class="coin-btn ${state.cryptoCoin === "BTC" ? "active" : ""}" data-coin="BTC">₿ BTC</button>
+            <button type="button" class="coin-btn ${state.cryptoCoin === "ETH" ? "active" : ""}" data-coin="ETH">Ξ ETH</button>
+            <button type="button" class="coin-btn ${state.cryptoCoin === "SOL" ? "active" : ""}" data-coin="SOL">◎ SOL</button>
           </div>
-          <button type="button" class="primary-btn" id="send-order-btn">${submitLabel}</button>
-          <div class="helper-note">
-            Toccando conferma si aprirà la chat con @${CONFIG.telegramUsername} con il riepilogo completo e i dati già pronti da inviare.
+          <div class="wallet-box">
+            <div class="wallet-net">${esc(wallet.name)} — Invia ${hasMeetup ? shipTotal : total}${CONFIG.currency}</div>
+            <div class="wallet-addr">${esc(wallet.address)}</div>
+            <button type="button" class="copy-btn" data-copy-wallet="${state.cryptoCoin}">📋 Copia indirizzo ${state.cryptoCoin}</button>
           </div>
-          <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
-        </div>
-      `;
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">TXID / Hash transazione (o scrivi "Invio screen")</label>
+            <input type="text" class="form-input" data-field="txid" value="${esc(state.form.txid)}" placeholder="Incolla qui il TXID dopo aver pagato">
+          </div>
+        ` : `
+          <div class="escrow-box">
+            🤝 <strong>Pagamento tramite Escrow @${CONFIG.escrowUsername}</strong><br>
+            Accettiamo <strong>@${CONFIG.escrowUsername}</strong> e altri escrow verificati previa conoscenza o testimonianze di legittimità nelle community.<br><br>
+            Per attivare l'escrow, <strong>invia l'ordine sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}</strong> usando i due pulsanti qui sotto.
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label">Escrow selezionato</label>
+            <input type="text" class="form-input" data-field="escrowPref" value="${esc(state.form.escrowPref)}" placeholder="@bazarservices">
+          </div>
+        `;
+
+        const actionButtonsHtml = state.payMethod === "crypto"
+          ? `<button type="button" class="primary-btn" id="send-order-btn">Ho pagato in ${state.cryptoCoin} • Invia Conferma a @${CONFIG.telegramUsername}</button>`
+          : `<button type="button" class="primary-btn ${state.sentVendor ? "btn-done" : ""}" id="send-order-btn">
+               ${state.sentVendor ? "✓ 1. Inviato a @" + CONFIG.telegramUsername : "1. Invia Ordine a @" + CONFIG.telegramUsername}
+             </button>
+             <button type="button" class="escrow-action-btn ${state.sentEscrow ? "btn-done" : ""}" id="send-escrow-btn">
+               ${state.sentEscrow ? "✓ 2. Inviato a @" + CONFIG.escrowUsername : "2. Invia Ordine a @" + CONFIG.escrowUsername + " (Escrow)"}
+             </button>`;
+
+        paymentCardHtml = `
+          <div class="checkout-card">
+            <div class="checkout-title">💳 Metodo di Pagamento (Spedizione)</div>
+            ${mixedMeetupInfo}
+            <div class="pay-switch">
+              <button type="button" class="pay-opt ${state.payMethod === "crypto" ? "active" : ""}" data-pay="crypto">💎 Diretto Crypto</button>
+              <button type="button" class="pay-opt ${state.payMethod === "escrow" ? "active" : ""}" data-pay="escrow">🤝 Escrow @bazarservices</button>
+            </div>
+            ${cryptoOrEscrowBody}
+            <div class="summary-row">
+              <span>Totale ordine (${count} ${count === 1 ? "articolo" : "articoli"})</span>
+              <strong>${total}${CONFIG.currency}</strong>
+            </div>
+            ${actionButtonsHtml}
+            <div class="helper-note">
+              ${state.payMethod === "escrow"
+                ? `Tocca prima il pulsante 1 per inviare l'ordine a @${CONFIG.telegramUsername}, poi torna qui e tocca il pulsante 2 per inoltrarlo anche a @${CONFIG.escrowUsername}.`
+                : `Toccando conferma si aprirà la chat con @${CONFIG.telegramUsername} con riepilogo completo, dati e conferma pagamento.`}
+            </div>
+            <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
+          </div>
+        `;
+      }
+
+      els.cartContainer.innerHTML = `${itemsHtml}${shippingFormHtml}${meetupFormHtml}${paymentCardHtml}`;
     }
 
     let openModalProductId = null;
@@ -2047,11 +2270,14 @@
           p.variants.map((v, idx) => {
             const key = `${p.id}::${idx}`;
             const qty = state.cart[key] || 0;
+            const oldPriceModal = p.oldPrice && p.variants.length === 1
+              ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>`
+              : "";
             return `
               <div class="var-row">
                 <div>
                   <div class="var-label">${esc(v.label)}</div>
-                  <div class="var-price">${v.price}${CONFIG.currency}</div>
+                  <div class="var-price">${v.price}${CONFIG.currency}${oldPriceModal}</div>
                 </div>
                 <div class="qty-box">
                   ${qty > 0 ? `<button type="button" class="qty-btn" data-modal-key="${key}" data-delta="-1">−</button><span class="qty-num">${qty}</span>` : ""}
@@ -2096,46 +2322,53 @@
       const next = (state.cart[key] || 0) + delta;
       if (next <= 0) delete state.cart[key];
       else state.cart[key] = next;
+      state.sentVendor = false;
+      state.sentEscrow = false;
       saveCart();
       haptic("light");
       if (delta > 0) showToast("Aggiunto al carrello ✓");
 
       renderCart();
       renderMenu();
-      renderSearch();
       if (fromModal && openModalProductId !== null) openProductModal(openModalProductId);
     }
 
-    function openChat(message) {
-      const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(message)}`;
+    function openChat(message, username = CONFIG.telegramUsername) {
+      const url = `https://t.me/${username}?text=${encodeURIComponent(message)}`;
       if (isTelegram) tg.openTelegramLink(url);
       else window.open(url, "_blank");
     }
 
-    function sendOrder() {
-      const { total, rows, hasMeetup, hasShipping } = getOrderData();
-      if (!rows.length) return;
-
-      // Validazione campi obbligatori
-      if (hasShipping) {
+    function validateCheckout(data) {
+      if (data.hasShipping) {
         if (!state.form.shipName.trim() || !state.form.shipAddress.trim() || !state.form.shipCity.trim()) {
           showToast("Compila i dati di spedizione obbligatori");
-          return;
+          return false;
         }
       }
-      if (hasMeetup) {
+      if (data.hasMeetup) {
         if (!state.form.meetPlace.trim() || !state.form.meetDateTime.trim()) {
           showToast("Inserisci luogo, giorno e orario per il Meet up");
-          return;
+          return false;
         }
       }
+      return true;
+    }
+
+    function buildOrderMessage(forEscrow = false) {
+      const data = getOrderData();
+      const { total, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal } = data;
 
       const itemsText = rows.map(r =>
         `• ${r.qty}x ${r.p.name} (${r.v.label}) [${r.sec ? r.sec.title : ""}] = ${r.sub}${CONFIG.currency}`
       ).join("\n");
 
+      const header = forEscrow
+        ? `🤝 RICHIESTA ESCROW — ${CONFIG.shopName}\n• Venditore: @${CONFIG.telegramUsername}\n• Escrow: @${CONFIG.escrowUsername}`
+        : `🔥 NUOVO ORDINE — ${CONFIG.shopName}`;
+
       const parts = [
-        `🔥 NUOVO ORDINE — ${CONFIG.shopName}`,
+        header,
         `\nPRODOTTI:\n${itemsText}`,
         `\nTOTALE: ${total}${CONFIG.currency}`
       ];
@@ -2159,22 +2392,44 @@
         );
       }
 
-      if (state.payMethod === "crypto") {
+      if (hasMeetup && !hasShipping) {
+        const bulkTxt = meetupGrams >= 1000
+          ? `Ordine 1000g+ (${meetupGrams}g) — Deposito minimo 50% in escrow (@${CONFIG.escrowUsername}) richiesto`
+          : `Contanti al momento della consegna (escrow 50%/100% su richiesta per 1000g+ o verifica legittimità)`;
+        parts.push(`\n💵 PAGAMENTO MEET UP & DELIVERY:\n• ${bulkTxt}`);
+      } else if (state.payMethod === "crypto") {
         const w = CONFIG.wallets[state.cryptoCoin];
         parts.push(
-          `\n💎 CONFERMA PAGAMENTO CRYPTO:\n` +
+          `\n💎 CONFERMA PAGAMENTO CRYPTO${hasMeetup ? ` (Quota Ship: ${shipTotal}${CONFIG.currency} | Meet up in contanti: ${meetupTotal}${CONFIG.currency})` : ""}:\n` +
           `• Rete/Valuta: ${w.name}\n` +
           `• Wallet: ${w.address}\n` +
           `• TXID / Conferma: ${state.form.txid.trim() || "Pagamento effettuato (invio screenshot qui)"}`
         );
       } else {
         parts.push(
-          `\n🤝 PAGAMENTO / ESCROW:\n` +
-          `• Modalità richiesta: ${state.form.escrowPref.trim() || "@bazarservices / Accordo in chat"}`
+          `\n🤝 PAGAMENTO TRAMITE ESCROW:\n` +
+          `• Escrow selezionato: ${state.form.escrowPref.trim() || "@" + CONFIG.escrowUsername}\n` +
+          `• Ordine indirizzato sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}`
         );
       }
 
-      openChat(parts.join("\n"));
+      return parts.join("\n");
+    }
+
+    function sendOrderToVendor() {
+      const data = getOrderData();
+      if (!data.rows.length || !validateCheckout(data)) return;
+      state.sentVendor = true;
+      renderCart();
+      openChat(buildOrderMessage(false), CONFIG.telegramUsername);
+    }
+
+    function sendOrderToEscrow() {
+      const data = getOrderData();
+      if (!data.rows.length || !validateCheckout(data)) return;
+      state.sentEscrow = true;
+      renderCart();
+      openChat(buildOrderMessage(true), CONFIG.escrowUsername);
     }
 
     function switchTab(tab) {
@@ -2184,7 +2439,6 @@
       document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
       window.scrollTo({ top: 0, behavior: "instant" });
       haptic("select");
-      if (tab === "search") renderSearch();
       if (tab === "cart") renderCart();
       updateTelegramMainButton();
     }
@@ -2201,6 +2455,16 @@
     document.addEventListener("click", (e) => {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) { switchTab(navBtn.dataset.nav); return; }
+
+      const faqBtn = e.target.closest(".faq-q");
+      if (faqBtn) {
+        const item = faqBtn.closest(".faq-item");
+        if (item) {
+          item.classList.toggle("open");
+          haptic("select");
+        }
+        return;
+      }
 
       const secBtn = e.target.closest("[data-sec]");
       if (secBtn) {
@@ -2241,6 +2505,8 @@
       const payBtn = e.target.closest("[data-pay]");
       if (payBtn) {
         state.payMethod = payBtn.dataset.pay;
+        state.sentVendor = false;
+        state.sentEscrow = false;
         haptic("select");
         renderCart();
         return;
@@ -2271,29 +2537,23 @@
         return;
       }
 
-      const qtag = e.target.closest("[data-q]");
-      if (qtag) {
-        state.searchQuery = qtag.dataset.q;
-        els.searchInput.value = state.searchQuery;
-        haptic("select");
-        renderSearch();
-        return;
-      }
-
       if (e.target === els.productModal || e.target.closest("[data-close-modal]")) {
         closeProductModal();
         return;
       }
 
-      if (e.target.id === "send-order-btn") { sendOrder(); return; }
+      if (e.target.id === "send-order-btn") { sendOrderToVendor(); return; }
+      if (e.target.id === "send-escrow-btn") { sendOrderToEscrow(); return; }
       if (e.target.id === "clear-cart-btn") {
         state.cart = {};
+        state.sentVendor = false;
+        state.sentEscrow = false;
         saveCart();
-        renderCart(); renderMenu(); renderSearch();
+        renderCart(); renderMenu();
         showToast("Carrello svuotato");
         return;
       }
-      if (e.target.id === "contact-direct") {
+      if (e.target.closest("[data-contact]")) {
         openChat(`Ciao! Ti scrivo da ${CONFIG.shopName} per info e verifica.`);
         return;
       }
@@ -2305,21 +2565,18 @@
       renderMenu();
     });
 
-    els.searchSort.addEventListener("click", () => {
-      state.searchSortLowest = !state.searchSortLowest;
-      haptic("select");
-      renderSearch();
-    });
-
-    els.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      renderSearch();
-    });
-
     if (isTelegram) {
       tg.MainButton.onClick(() => {
-        if (state.tab !== "cart") switchTab("cart");
-        else sendOrder();
+        if (state.tab !== "cart") {
+          switchTab("cart");
+          return;
+        }
+        const data = getOrderData();
+        if (needsEscrowDualSend(data) && state.sentVendor && !state.sentEscrow) {
+          sendOrderToEscrow();
+        } else {
+          sendOrderToVendor();
+        }
       });
     }
 
@@ -2396,7 +2653,6 @@
 
     // AVVIO
     renderMenu();
-    renderSearch();
     renderCart();
   </script>
 </body>
