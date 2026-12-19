@@ -77,10 +77,14 @@
     .brand { display: flex; align-items: center; gap: 9px; }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
       background: var(--gradient);
+      border: 1.5px solid rgba(255, 183, 3, 0.55);
       color: #07070b;
       font-weight: 900;
       font-size: 14px;
@@ -89,6 +93,14 @@
       justify-content: center;
       box-shadow: 0 4px 16px rgba(255, 110, 70, 0.35);
       letter-spacing: -0.5px;
+    }
+
+    .brand-logo.has-logo {
+      background: #12121d;
+    }
+
+    .brand-logo.has-logo span {
+      opacity: 0;
     }
 
     .brand-info h1 {
@@ -493,7 +505,7 @@
       border-radius: 13px;
       padding: 11px 13px;
       color: #ffffff;
-      font-size: 16px; /* Previene zoom automatico su Safari iOS */
+      font-size: 16px;
       outline: none;
     }
 
@@ -762,7 +774,7 @@
     .hl-g { background: rgba(34, 197, 94, 0.22); color: #86efac; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
     .hl-r { background: rgba(255, 78, 106, 0.24); color: #ff94a8; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
 
-    /* VISTA FAQ (ACCORDION RASSICURANTE) */
+    /* VISTA FAQ */
     .faq-wrap {
       padding: 12px 16px;
       display: flex;
@@ -778,18 +790,8 @@
       margin-bottom: 4px;
     }
 
-    .faq-hero h2 {
-      font-size: 16px;
-      font-weight: 900;
-      color: #86efac;
-      margin-bottom: 5px;
-    }
-
-    .faq-hero p {
-      font-size: 12.5px;
-      color: #d8f3e3;
-      line-height: 1.48;
-    }
+    .faq-hero h2 { font-size: 16px; font-weight: 900; color: #86efac; margin-bottom: 5px; }
+    .faq-hero p { font-size: 12.5px; color: #d8f3e3; line-height: 1.48; }
 
     .faq-item {
       background: var(--glass);
@@ -820,13 +822,7 @@
       cursor: pointer;
     }
 
-    .faq-arrow {
-      font-size: 12px;
-      color: var(--gold);
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-
+    .faq-arrow { font-size: 12px; color: var(--gold); flex-shrink: 0; transition: transform 0.2s ease; }
     .faq-item.open .faq-arrow { transform: rotate(180deg); }
 
     .faq-a {
@@ -840,7 +836,7 @@
 
     .faq-item.open .faq-a { display: block; }
 
-    /* MODALE DETTAGLIO PRODOTTO */
+    /* MODALE DETTAGLIO PRODOTTO + SWITCH FOTO/VIDEO */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -904,10 +900,36 @@
       cursor: pointer;
     }
 
+    .media-tabs {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .media-tabs.show { display: grid; }
+
+    .media-tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #d4d4e6;
+      padding: 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .media-tab-btn.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+    }
+
     .sheet-media {
       position: relative;
       width: 100%;
-      height: 185px;
+      height: 215px;
       border-radius: 16px;
       overflow: hidden;
       margin-bottom: 12px;
@@ -917,6 +939,25 @@
       background: radial-gradient(circle at 75% 20%, rgba(255, 183, 3, 0.26), transparent 55%),
                   radial-gradient(circle at 20% 85%, rgba(255, 78, 106, 0.24), transparent 55%),
                   #1a1829;
+    }
+
+    .sheet-video-wrap {
+      display: none;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #000000;
+      border: 1px solid var(--border);
+    }
+
+    .sheet-video-wrap.active { display: block; }
+
+    .sheet-video-wrap video {
+      width: 100%;
+      max-height: 290px;
+      display: block;
+      background: #000000;
     }
 
     .sheet-callout {
@@ -1079,7 +1120,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo">K1</div>
+        <div class="brand-logo" id="brand-logo"><span>K1</span></div>
         <div class="brand-info">
           <h1>K1 MENÙ</h1>
           <div class="brand-status"><span class="live-dot"></span> West Coast Live</div>
@@ -1303,7 +1344,7 @@
 
   <script>
     // ====================================================
-    // CONFIGURAZIONE K1 MENÙ + CRYPTO WALLETS + ESCROW
+    // CONFIGURAZIONE K1 MENÙ + AUTO-MEDIA (1 -> 38 + LOGO)
     // ====================================================
     const CONFIG = {
       shopName: "K1 MENÙ",
@@ -1386,13 +1427,13 @@
       },
 
       // ====================================================
-      // LISTINO PRODOTTI COMPLETO
+      // LISTINO PRODOTTI COMPLETO (media: "1" -> "38")
       // ====================================================
       products: [
-        // --- MEET UP & DELIVERY ---
+        // --- MEET UP & DELIVERY (1 - 5) ---
         {
-          id: 101, sectionId: "meetup", subcategory: "Hash",
-          name: "Dry Premium", badge: "Top", img: "meetup_dry.jpg",
+          id: 101, media: "1", sectionId: "meetup", subcategory: "Hash",
+          name: "Dry Premium", badge: "Top",
           meta: "Tagli da 10g a 1000g",
           desc: "Estrazione a secco selezionata di fascia alta, dalla consistenza sabbiosa e oleosa al punto giusto. Profilo terpenico intenso, pulito e persistente, con lavorazione curata per garantire la massima resa sia su piccoli tagli sia su grandi volumi.",
           variants: [
@@ -1402,8 +1443,8 @@
           ]
         },
         {
-          id: 102, sectionId: "meetup", subcategory: "Hash",
-          name: "Frozen", badge: "Frozen", img: "meetup_frozen.jpg",
+          id: 102, media: "2", sectionId: "meetup", subcategory: "Hash",
+          name: "Frozen", badge: "Frozen",
           meta: "Tagli da 10g a 1000g",
           desc: "Frozen Sift di altissima fascia ottenuto da materia fresca congelata all'origine per preservare integralmente i terpeni. Pasta chiara, ultra-resinosa e aromatica, pensata per chi cerca un prodotto superiore con effetto pieno e gusto cristallino.",
           variants: [
@@ -1413,8 +1454,8 @@
           ]
         },
         {
-          id: 103, sectionId: "meetup", subcategory: "Flowers",
-          name: "Outdoor", badge: "Outdoor", img: "meetup_outdoor.jpg",
+          id: 103, media: "3", sectionId: "meetup", subcategory: "Flowers",
+          name: "Outdoor", badge: "Outdoor",
           meta: "Tagli da 10g a 1000g",
           desc: "Infiorescenze cresciute al sole con concia equilibrata e trimming curato. Ottimo rapporto qualità-prezzo, aroma naturale ricco e cime ben asciugate, ideali per chi cerca continuità e convenienza senza rinunciare alla qualità.",
           variants: [
@@ -1424,8 +1465,8 @@
           ]
         },
         {
-          id: 104, sectionId: "meetup", subcategory: "Flowers",
-          name: "Cali Indoor", badge: "Cali", img: "meetup_indoor.jpg",
+          id: 104, media: "4", sectionId: "meetup", subcategory: "Flowers",
+          name: "Cali Indoor", badge: "Cali",
           meta: "Tagli da 10g a 1000g",
           desc: "Coltivazione indoor stile California con cime compatte, ricoperte di tricomi brillanti e trimming manuale di precisione. Profumo esplosivo all'apertura e combustione pulita con cenere chiara.",
           variants: [
@@ -1435,8 +1476,8 @@
           ]
         },
         {
-          id: 105, sectionId: "meetup", subcategory: "Ice Baby",
-          name: "Ice Baby", badge: "Top", img: "meetup_icebaby.jpg",
+          id: 105, media: "5", sectionId: "meetup", subcategory: "Ice Baby",
+          name: "Ice Baby", badge: "Top",
           meta: "Tagli da 1g a 1000g",
           desc: "Selezione esclusiva Ice Baby di purezza elevatissima, lavorata con standard rigorosi per offrire la massima qualità sul mercato. Disponibile dal grammo singolo fino ai grandi quantitativi wholesale.",
           variants: [
@@ -1446,10 +1487,10 @@
           ]
         },
 
-        // --- SHIP USA -> ITA ---
+        // --- SHIP USA -> ITA (6 - 22) ---
         {
-          id: 201, sectionId: "ship-usa", subcategory: "Hash",
-          name: "Mousse Premium (HashMès CA)", badge: "USA", img: "usa_mousse.jpg",
+          id: 201, media: "6", sectionId: "ship-usa", subcategory: "Hash",
+          name: "Mousse Premium (HashMès CA)", badge: "USA",
           meta: "500g Test Run • 1000g",
           callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
           desc: "Mousse Premium firmata HashMès direttamente dalla California. Panette soffici, chiare e facili da lavorare, dall'aroma dolce e rotondo, ideali per volumi importanti ad altissima rotazione.",
@@ -1459,8 +1500,8 @@
           ]
         },
         {
-          id: 202, sectionId: "ship-usa", subcategory: "Hash",
-          name: "Dry Sift 90u", badge: "90u", img: "usa_drysift.jpg",
+          id: 202, media: "7", sectionId: "ship-usa", subcategory: "Hash",
+          name: "Dry Sift 90u", badge: "90u",
           meta: "500g Test Run • 1000g",
           callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
           desc: "Filtrazione selezionata 90 micron direttamente dalla West Coast. Massima concentrazione di teste di tricomi mature, texture burrosa al calore della mano e profilo aromatico da vera top shelf californiana.",
@@ -1470,8 +1511,8 @@
           ]
         },
         {
-          id: 203, sectionId: "ship-usa", subcategory: "Flowers",
-          name: "Cali Outdoor", badge: "5 Genetiche", img: "usa_outdoor.jpg",
+          id: 203, media: "8", sectionId: "ship-usa", subcategory: "Flowers",
+          name: "Cali Outdoor", badge: "5 Genetiche",
           meta: "Zombie Kush, GSC, Mimosa...",
           callout: "Il taglio 450g (TEST RUN) è valido solo per il 1° ordine da USA.",
           desc: "Lotti californiani sun-grown confezionati sottovuoto a doppia barriera per mantenere freschezza e fragranza.\n\nGenetiche disponibili:\n• Zombie Kush\n• Girl Scout Cookies\n• Tiramisu Gold Line\n• Gorilla Zkittlez\n• Mimosa Evo",
@@ -1481,8 +1522,8 @@
           ]
         },
         {
-          id: 204, sectionId: "ship-usa", subcategory: "Flowers",
-          name: "Cali Indoor & Smalls", badge: "Smalls / Big", img: "usa_indoor.jpg",
+          id: 204, media: "9", sectionId: "ship-usa", subcategory: "Flowers",
+          name: "Cali Indoor & Smalls", badge: "Smalls / Big",
           meta: "Stesse genetiche • 2 formati",
           callout: "STESSE GENETICHE TOP, 2 FORMATI DI CIMA:\n• SMALLS (cime più piccole, prezzo ridotto): 450g 1100€ • 900g 2000€\n• CALI INDOOR (cime grandi): 450g 1300€ • 900g 2400€",
           desc: "Top Indoor California con densità estrema, resina cristallina e terpeni fruttati/gassy.\n\nGenetiche disponibili (sia Smalls sia Cime Grandi):\n• Cherry Cola\n• Tropicana Cherry\n• Lemon Cherry Gelato\n• Dos Si Dos 33\n• Papaya Frosting",
@@ -1494,8 +1535,8 @@
           ]
         },
         {
-          id: 205, sectionId: "ship-usa", subcategory: "Flowers",
-          name: "Cali Exotics for Bags", badge: "Exotics", img: "usa_exotics.jpg",
+          id: 205, media: "10", sectionId: "ship-usa", subcategory: "Flowers",
+          name: "Cali Exotics for Bags", badge: "Exotics",
           meta: "GDP, White Fire OG, Zoap",
           desc: "La fascia più esclusiva del catalogo USA: cime scultoree, colori vivaci e profumi complessi progettati per il confezionamento in mylar bags da vetrina.\n\nGenetiche disponibili:\n• Granddaddy Purple\n• White Fire OG\n• Zoap",
           variants: [
@@ -1504,8 +1545,8 @@
           ]
         },
         {
-          id: 206, sectionId: "ship-usa", subcategory: "Wax",
-          name: "Wax California", badge: "4 Tipi", img: "usa_wax.jpg",
+          id: 206, media: "11", sectionId: "ship-usa", subcategory: "Wax",
+          name: "Wax California", badge: "4 Tipi",
           meta: "Crumble, Sugar, Badder, Diamonds",
           desc: "Concentrati di laboratorio californiani ad altissima purezza e potenza, disponibili in 4 consistenze diverse (Crumble, Sugar, Badder, Micro Diamonds) con profili terpenici ricchi e puliti.",
           variants: [
@@ -1516,15 +1557,15 @@
           ]
         },
         {
-          id: 207, sectionId: "ship-usa", subcategory: "Wax",
-          name: "Delta9 Cat3", badge: "1 Litro", img: "usa_liveresin_litro.jpg",
+          id: 207, media: "12", sectionId: "ship-usa", subcategory: "Wax",
+          name: "Delta9 Cat3", badge: "1 Litro",
           meta: "Distillato puro per Vape • 1 Litro",
           desc: "Distillato Delta9 Cat3 certificato di laboratorio californiano (Category 3), pronto per il caricamento di cartucce e dispositivi vape disposable. Purezza elevatissima, colore dorato limpido e viscosità calibrata.",
           variants: [{ label: "1 Litro", price: 2250 }]
         },
         {
-          id: 208, sectionId: "ship-usa", subcategory: "Moonrocks",
-          name: "Moonrocks", badge: "USA", img: "usa_moonrocks.jpg",
+          id: 208, media: "13", sectionId: "ship-usa", subcategory: "Moonrocks",
+          name: "Moonrocks", badge: "USA",
           meta: "450g • 900g",
           desc: "Cime indoor selezionate infuse in concentrato puro e rivestite con uno strato generoso di kief dorato. Potenza estrema e combustione lenta per veri intenditori.",
           variants: [
@@ -1533,8 +1574,8 @@
           ]
         },
         {
-          id: 209, sectionId: "ship-usa", subcategory: "Snowball",
-          name: "Snowball", badge: "USA", img: "usa_snowball.jpg",
+          id: 209, media: "14", sectionId: "ship-usa", subcategory: "Snowball",
+          name: "Snowball", badge: "USA",
           meta: "450g • 900g",
           desc: "Fiori Cali premium interamente ricoperti di isolato cristallino bianco neve (THCA diamonds dust). Aspetto scenografico d'impatto immediato e potenza fuori scala.",
           variants: [
@@ -1543,8 +1584,8 @@
           ]
         },
         {
-          id: 210, sectionId: "ship-usa", subcategory: "Vape live resin",
-          name: "Authentic CA Vape (2g)", badge: "Authentic", img: "usa_vape2g.jpg",
+          id: 210, media: "15", sectionId: "ship-usa", subcategory: "Vape live resin",
+          name: "Authentic CA Vape (2g)", badge: "Authentic",
           meta: "Muha Meds, Whole Melt, Splitz",
           desc: "Dispositivi disposable da 2 grammi originali California, sigillati con codice di verifica e hardware ricaricabile anti-intasamento.\n\nBrand disponibili:\n• Muha Meds (2g)\n• Whole Melt (2g)\n• Splitz (2g)",
           variants: [
@@ -1553,8 +1594,8 @@
           ]
         },
         {
-          id: 211, sectionId: "ship-usa", subcategory: "Vape live resin",
-          name: "Versus (4g)", badge: "PROMO", img: "usa_versus.jpg",
+          id: 211, media: "16", sectionId: "ship-usa", subcategory: "Vape live resin",
+          name: "Versus (4g)", badge: "PROMO",
           meta: "Live Resin 4g in promo",
           desc: "PROMO attiva su dispositivi Versus da ben 4 grammi di Live Resin. Doppia durata rispetto allo standard, tiro fluido e sapori californiani intensi a prezzo promozionale.",
           variants: [
@@ -1563,8 +1604,8 @@
           ]
         },
         {
-          id: 212, sectionId: "ship-usa", subcategory: "Vape live resin",
-          name: "Triple Threat Pack", badge: "PROMO", img: "usa_triple.jpg",
+          id: 212, media: "17", sectionId: "ship-usa", subcategory: "Vape live resin",
+          name: "Triple Threat Pack", badge: "PROMO",
           meta: "Vape 2g + PreRoll + Gummies",
           desc: "PROMO Combo Box 3-in-1 ad altissimo appeal commerciale: ogni pack include 1 Vape da 2g + 1 PreRoll + 1 confezione di Gummies. Perfetto per chi cerca un prodotto completo e facile da vendere.",
           variants: [
@@ -1573,8 +1614,8 @@
           ]
         },
         {
-          id: 213, sectionId: "ship-usa", subcategory: "Syrup",
-          name: "Syrup", badge: "USA", img: "usa_syrup.jpg",
+          id: 213, media: "18", sectionId: "ship-usa", subcategory: "Syrup",
+          name: "Syrup", badge: "USA",
           meta: "50 pz • 100 pz",
           desc: "Sciroppi infusi importati direttamente dagli USA, facili da dosare e miscelare in qualsiasi bevanda. Gusti fruttati intensi e flaconi sigillati con dosatore.",
           variants: [
@@ -1583,8 +1624,8 @@
           ]
         },
         {
-          id: 214, sectionId: "ship-usa", subcategory: "Edibles",
-          name: "Edibles", badge: "USA", img: "usa_edibles.jpg",
+          id: 214, media: "19", sectionId: "ship-usa", subcategory: "Edibles",
+          name: "Edibles", badge: "USA",
           meta: "50 pz • 100 pz",
           desc: "Caramelle gommose e snack infusi importati dalla California, in bustine sigillate multicolor ad alta conservazione. Gusti assortiti ed effetto prolungato.",
           variants: [
@@ -1593,8 +1634,8 @@
           ]
         },
         {
-          id: 215, sectionId: "ship-usa", subcategory: "PreRolls",
-          name: "PreRolls Classic CA", badge: "5 Brand", img: "usa_prerolls.jpg",
+          id: 215, media: "20", sectionId: "ship-usa", subcategory: "PreRolls",
+          name: "PreRolls Classic CA", badge: "5 Brand",
           meta: "Jeeter, Devour, Puff LA, Stiizy",
           desc: "Pre-roll infusi californiani in vasetti/tubi ermetici di design, ricoperti di kief e oli essenziali.\n\nBrand disponibili:\n• Baby Jeeter\n• Devour 2-IN-1\n• Devour Icy\n• Puff LA\n• Stiizy",
           variants: [
@@ -1603,8 +1644,8 @@
           ]
         },
         {
-          id: 216, sectionId: "ship-usa", subcategory: "PreRolls",
-          name: "Packwood Blunt / Uni Sushi", badge: "Premium", img: "usa_packwood.jpg",
+          id: 216, media: "21", sectionId: "ship-usa", subcategory: "PreRolls",
+          name: "Packwood Blunt / Uni Sushi", badge: "Premium",
           meta: "50 pz • 100 pz",
           desc: "Linea top di gamma per pre-roll di lusso: Packwood Blunt infusi e Uni Sushi Donuts con cuore centrale di concentrato (hash hole) per una fumata d'élite.",
           variants: [
@@ -1613,17 +1654,17 @@
           ]
         },
         {
-          id: 217, sectionId: "ship-usa", subcategory: "Magic Bars",
-          name: "Magic Bars", badge: "PVT", img: "usa_magicbars.jpg",
+          id: 217, media: "22", sectionId: "ship-usa", subcategory: "Magic Bars",
+          name: "Magic Bars", badge: "PVT",
           meta: "Boom Bars • Polkadot",
           desc: "Tavolette di cioccolato gourmet import USA dei brand più richiesti (Boom Bars e Polkadot), suddivise in quadratini precisi per un dosaggio controllato. Scrivici in privato per gusti e listino.",
           variants: []
         },
 
-        // --- SHIP ITA -> ITA ---
+        // --- SHIP ITA -> ITA (23 - 28) ---
         {
-          id: 401, sectionId: "ship-ita", subcategory: "Hash",
-          name: "Dry Premium", badge: "100% Safe", img: "ita_dry.jpg",
+          id: 401, media: "23", sectionId: "ship-ita", subcategory: "Hash",
+          name: "Dry Premium", badge: "100% Safe",
           meta: "Tagli da 10g a 1000g",
           desc: "Estrazione a secco di prima scelta già stoccata in Italia per spedizioni rapide e discrete con assicurazione al 100%. Profilo terpenico ricco, pasta pulita e resa costante.",
           variants: [
@@ -1633,8 +1674,8 @@
           ]
         },
         {
-          id: 402, sectionId: "ship-ita", subcategory: "Hash",
-          name: "Frozen", badge: "100% Safe", img: "ita_frozen.jpg",
+          id: 402, media: "24", sectionId: "ship-ita", subcategory: "Hash",
+          name: "Frozen", badge: "100% Safe",
           meta: "Tagli da 10g a 1000g",
           desc: "Frozen Sift di fascia superiore pronto alla partenza dall'Italia con spedizione assicurata al 100%. Estrazione a freddo ricca di oli essenziali, profumo pungente e texture morbida.",
           variants: [
@@ -1644,8 +1685,8 @@
           ]
         },
         {
-          id: 403, sectionId: "ship-ita", subcategory: "Flowers",
-          name: "Outdoor", badge: "100% Safe", img: "ita_outdoor.jpg",
+          id: 403, media: "25", sectionId: "ship-ita", subcategory: "Flowers",
+          name: "Outdoor", badge: "100% Safe",
           meta: "Tagli da 10g a 1000g",
           desc: "Flowers Outdoor selezionati con concia curata e imballaggio sottovuoto anti-odore. Disponibili subito con spedizione nazionale assicurata al 100% e prezzi aggiornati altamente competitivi.",
           variants: [
@@ -1655,8 +1696,8 @@
           ]
         },
         {
-          id: 404, sectionId: "ship-ita", subcategory: "Flowers",
-          name: "Cali Indoor", badge: "100% Safe", img: "ita_indoor.jpg",
+          id: 404, media: "26", sectionId: "ship-ita", subcategory: "Flowers",
+          name: "Cali Indoor", badge: "100% Safe",
           meta: "Tagli da 10g a 1000g",
           desc: "Cime Cali Indoor compatte, resinose e dal bouquet esplosivo, pronte in magazzino nazionale. Spedizione rapida e anonima assicurata al 100%.",
           variants: [
@@ -1666,8 +1707,8 @@
           ]
         },
         {
-          id: 405, sectionId: "ship-ita", subcategory: "Vape Live Resin",
-          name: "Vape Live Resin", badge: "100% Safe", img: "ita_vape.jpg",
+          id: 405, media: "27", sectionId: "ship-ita", subcategory: "Vape Live Resin",
+          name: "Vape Live Resin", badge: "100% Safe",
           meta: "Da 1 pz a 100 pz",
           desc: "Dispositivi Vape Live Resin già disponibili in Italia senza attese doganali, ordinabili anche dal singolo pezzo fino agli stock da 100 pz. Spedizione nazionale assicurata al 100%.",
           variants: [
@@ -1677,8 +1718,8 @@
           ]
         },
         {
-          id: 406, sectionId: "ship-ita", subcategory: "Ice Baby",
-          name: "Ice Baby", badge: "100% Safe", img: "ita_icebaby.jpg",
+          id: 406, media: "28", sectionId: "ship-ita", subcategory: "Ice Baby",
+          name: "Ice Baby", badge: "100% Safe",
           meta: "Tagli da 1g a 1000g",
           desc: "Ice Baby top quality pronto alla spedizione nazionale assicurata al 100% con imballaggio stealth multistrato. Disponibile da 1g fino a 1000g.",
           variants: [
@@ -1688,10 +1729,10 @@
           ]
         },
 
-        // --- FUORI MENÙ ---
+        // --- FUORI MENÙ (29 - 38) ---
         {
-          id: 501, sectionId: "fuori-menu", subcategory: "Autodifesa",
-          name: "Pistola Taser (+3 cartucce)", badge: "Autodifesa", img: "fm_taser.jpg",
+          id: 501, media: "29", sectionId: "fuori-menu", subcategory: "Autodifesa",
+          name: "Pistola Taser (+3 cartucce)", badge: "Autodifesa",
           meta: "Da 1 pz a 100 pz",
           desc: "Pistola Taser professionale ad alto voltaggio per difesa personale a distanza, completa di 3 cartucce incluse in ogni kit. Impugnatura ergonomica, puntatore di mira integrato e scarica ad effetto immediato.\n\nPer le sole cartucce/munizioni di ricambio scrivetemi in privato.",
           variants: [
@@ -1701,8 +1742,8 @@
           ]
         },
         {
-          id: 502, sectionId: "fuori-menu", subcategory: "Autodifesa",
-          name: "Spray Pepe High End", badge: "High End", img: "fm_spray.jpg",
+          id: 502, media: "30", sectionId: "fuori-menu", subcategory: "Autodifesa",
+          name: "Spray Pepe High End", badge: "High End",
           meta: "Miscela modificata • Da 1 a 100 pz",
           callout: "AVVERTENZA IMPORTANTE: Miscela modificata altamente potente. Non spruzzare per più di 3 secondi sull'aggressore per evitare il rischio di ustioni gravi.",
           calloutDanger: true,
@@ -1714,65 +1755,143 @@
           ]
         },
         {
-          id: 503, sectionId: "fuori-menu", subcategory: "Autodifesa",
-          name: "Pistole Laser, Tirapugni, Manganelli", badge: "DM", img: "fm_extra.jpg",
+          id: 503, media: "31", sectionId: "fuori-menu", subcategory: "Autodifesa",
+          name: "Pistole Laser, Tirapugni, Manganelli", badge: "DM",
           meta: "Pistola Laser High End + altro",
           desc: "Ampia disponibilità di attrezzatura per difesa personale di fascia alta:\n• Pistole Laser High End: dispositivo a forma di pistola con diodo laser ad altissima potenza ottica (classe 4, fascio concentrato ad elevata intensità energetica capace di raggiungere grandi distanze, abbagliamento istantaneo e forte capacità termica/incendiaria su materiali scuri).\n• Tirapugni in lega pesante rinforzata.\n• Manganelli telescopici in acciaio temprato ad apertura rapida.\n\nPer modelli, video dimostrativi e prezzi scrivetemi in DM.",
           variants: []
         },
         {
-          id: 504, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
-          name: "Dyson Supersonic Nural", badge: "🔥 PROMO 60%", oldPrice: 350, img: "fm_dyson_nural.jpg",
+          id: 504, media: "32", sectionId: "fuori-menu", subcategory: "Dyson al 60%",
+          name: "Dyson Supersonic Nural", badge: "🔥 PROMO 60%", oldPrice: 350,
           meta: "PROMO • Da 350€ a 210€",
           callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 350€ → Tuo a soli 210€ (risparmi 140€).",
           desc: "Asciugacapelli Dyson Supersonic Nural nuovo e sigillato con sensori intelligenti Nural per la protezione del cuoio capelluto e accessori magnetici inclusi. Disponibile in promozione al 60% rispetto al prezzo medio di 350€.",
           variants: [{ label: "1 pz (PROMO al 60%)", price: 210 }]
         },
         {
-          id: 505, sectionId: "fuori-menu", subcategory: "Dyson al 60%",
-          name: "Dyson Airwrap", badge: "🔥 PROMO 60%", oldPrice: 380, img: "fm_dyson_airwrap.jpg",
+          id: 505, media: "33", sectionId: "fuori-menu", subcategory: "Dyson al 60%",
+          name: "Dyson Airwrap", badge: "🔥 PROMO 60%", oldPrice: 380,
           meta: "PROMO • Da 380€ a 228€",
           callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 380€ → Tuo a soli 228€ (risparmi 152€).",
           desc: "Multistyler Dyson Airwrap completo di cofanetto e set completo di coni/spazzole con tecnologia effetto Coanda. Disponibile in promozione al 60% rispetto al prezzo medio di 380€.",
           variants: [{ label: "1 pz (PROMO al 60%)", price: 228 }]
         },
         {
-          id: 506, sectionId: "fuori-menu", subcategory: "Carding",
-          name: "Fornitori Vari Carding", badge: "Carding", img: "fm_fornitori.jpg",
+          id: 506, media: "34", sectionId: "fuori-menu", subcategory: "Carding",
+          name: "Fornitori Vari Carding", badge: "Carding",
           meta: "Contatti Carding selezionati",
           desc: "Lista privata e verificata di fornitori specializzati nel settore Carding. Contatti diretti, affidabili e testati personalmente nel tempo — investimento che si ripaga immediatamente (ne vale davvero la pena).",
           variants: [{ label: "Lista Fornitori Carding", price: 200 }]
         },
         {
-          id: 507, sectionId: "fuori-menu", subcategory: "Carding",
-          name: "Lettore / Scrittore Carte", badge: "Hardware", img: "fm_lettore.jpg",
+          id: 507, media: "35", sectionId: "fuori-menu", subcategory: "Carding",
+          name: "Lettore / Scrittore Carte", badge: "Hardware",
           meta: "Kit Hardware completo",
           desc: "Dispositivo professionale lettore/scrittore di carte pronto all'uso, compatibile con PC e software dedicati, fornito completo di cavi e driver necessari per l'operatività immediata.",
           variants: [{ label: "1 pz (Kit completo)", price: 300 }]
         },
         {
-          id: 508, sectionId: "fuori-menu", subcategory: "Conti Presta",
-          name: "Conti Presta", badge: "PVT", img: "fm_conti.jpg",
+          id: 508, media: "36", sectionId: "fuori-menu", subcategory: "Conti Presta",
+          name: "Conti Presta", badge: "PVT",
           meta: "Lista banche in arrivo",
           desc: "Conti intestati pronti all'uso con diverse opzioni bancarie ed esercenti. La lista completa con tutti i tagli e le banche disponibili verrà caricata a breve; nel frattempo scrivici in privato per le disponibilità live.",
           variants: []
         },
         {
-          id: 509, sectionId: "fuori-menu", subcategory: "Banconote",
-          name: "Carta Cotone", badge: "Bianca", img: "fm_banconote_cotone.jpg",
+          id: 509, media: "37", sectionId: "fuori-menu", subcategory: "Banconote",
+          name: "Carta Cotone", badge: "Bianca",
           meta: "Carta 100% cotone bianca • PVT",
           desc: "Fogli di autentica carta in fibra di cotone al 100%, completamente bianca e neutra senza alcuna stampa già effettuata. Grammatura, consistenza fibrosa, ruvidità e sonorità al tatto fedeli allo standard professionale.\n\nPer formati disponibili, quantitativi minimi e prezzi scrivetemi in PVT.",
           variants: []
         },
         {
-          id: 510, sectionId: "fuori-menu", subcategory: "Banconote",
-          name: "Striscia Olografica", badge: "Olografica", img: "fm_banconote_olo.jpg",
+          id: 510, media: "38", sectionId: "fuori-menu", subcategory: "Banconote",
+          name: "Striscia Olografica", badge: "Olografica",
           meta: "Finitura olografica • Info PVT",
           desc: "Striscia olografica ad alta definizione con riflessi cangianti alla luce e finitura di precisione, progettata per offrire resa ottica pulita e affidabile.\n\nPer formati disponibili, video dimostrativi e prezzi scrivetemi in PVT.",
           variants: []
         }
       ]
     };
+
+    // ====================================================
+    // RILEVAMENTO AUTOMATICO FOTO, VIDEO & LOGO ROTONDO
+    // ====================================================
+    const IMG_EXTS = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
+    const LOGO_FILES = [
+      "logo.jpg", "logo.jpeg", "logo.png", "logo.webp",
+      "Logo.jpg", "Logo.jpeg", "Logo.png", "Logo.webp",
+      "logo.JPG", "logo.JPEG", "logo.PNG",
+      "Logo.JPG", "Logo.JPEG", "Logo.PNG"
+    ];
+    const VID_EXTS = ["mp4", "mov", "MP4", "MOV"];
+    const mediaCache = { img: {}, vid: {} };
+
+    function renderAutoImgHtml(mediaId, altText) {
+      const cached = mediaCache.img[mediaId];
+      if (cached === false) return "";
+      const isLogo = mediaId === "logo";
+      const src = cached || (isLogo ? LOGO_FILES[0] : `${mediaId}.${IMG_EXTS[0]}`);
+      const extIdx = cached ? 999 : 0;
+      const lazyAttr = isLogo ? "" : ' loading="lazy"';
+      return `<img class="auto-photo" src="${esc(src)}" alt="${esc(altText)}"${lazyAttr} data-media="${esc(mediaId)}" data-ext-idx="${extIdx}">`;
+    }
+
+    document.addEventListener("load", (e) => {
+      if (e.target.matches && e.target.matches("img.auto-photo")) {
+        const m = e.target.dataset.media;
+        if (m) mediaCache.img[m] = e.target.getAttribute("src");
+        if (m === "logo") {
+          const bl = document.getElementById("brand-logo");
+          if (bl) bl.classList.add("has-logo");
+        }
+        e.target.classList.add("loaded");
+      }
+    }, true);
+
+    document.addEventListener("error", (e) => {
+      if (e.target.matches && e.target.matches("img.auto-photo")) {
+        const img = e.target;
+        const m = img.dataset.media;
+        const nextIdx = Number(img.dataset.extIdx || 0) + 1;
+        if (m === "logo") {
+          if (nextIdx < LOGO_FILES.length) {
+            img.dataset.extIdx = String(nextIdx);
+            img.src = LOGO_FILES[nextIdx];
+          } else {
+            mediaCache.img[m] = false;
+            img.remove();
+          }
+          return;
+        }
+        if (m && nextIdx < IMG_EXTS.length) {
+          img.dataset.extIdx = String(nextIdx);
+          img.src = `${m}.${IMG_EXTS[nextIdx]}`;
+        } else {
+          if (m) mediaCache.img[m] = false;
+          img.remove();
+        }
+      }
+    }, true);
+
+    async function findVideoUrl(mediaId) {
+      if (Object.prototype.hasOwnProperty.call(mediaCache.vid, mediaId)) {
+        return mediaCache.vid[mediaId];
+      }
+      for (const ext of VID_EXTS) {
+        const url = `${mediaId}.${ext}`;
+        try {
+          const res = await fetch(url, { method: "HEAD" });
+          if (res.ok) {
+            mediaCache.vid[mediaId] = url;
+            return url;
+          }
+        } catch (_) {}
+      }
+      mediaCache.vid[mediaId] = null;
+      return null;
+    }
 
     // ====================================================
     // ENGINE APPLICAZIONE
@@ -1804,8 +1923,8 @@
       subcategory: "Tutti",
       menuSortLowest: false,
       cart: loadCart(),
-      payMethod: "crypto", // Per Ship: "crypto" | "escrow"
-      cryptoCoin: "BTC",   // "BTC" | "ETH" | "SOL"
+      payMethod: "crypto",
+      cryptoCoin: "BTC",
       sentVendor: false,
       sentEscrow: false,
       form: {
@@ -1822,6 +1941,7 @@
     };
 
     const els = {
+      brandLogo: document.getElementById("brand-logo"),
       sectionGrid: document.getElementById("section-grid"),
       contextBar: document.getElementById("context-bar"),
       menuHeading: document.getElementById("menu-heading"),
@@ -1834,14 +1954,6 @@
       productSheet: document.getElementById("product-sheet"),
       toast: document.getElementById("toast")
     };
-
-    document.addEventListener("load", (e) => {
-      if (e.target.matches && e.target.matches("img.auto-photo")) e.target.classList.add("loaded");
-    }, true);
-
-    document.addEventListener("error", (e) => {
-      if (e.target.matches && e.target.matches("img.auto-photo")) e.target.remove();
-    }, true);
 
     function esc(str) {
       return String(str)
@@ -1939,7 +2051,7 @@
               <span class="cover-icon">${icon}</span>
               <span class="cover-cat">${esc(p.subcategory)}</span>
             </div>
-            <img class="auto-photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
+            ${renderAutoImgHtml(p.media, p.name)}
             ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ""}
             ${inCart > 0 ? `<span class="card-in-cart">${inCart}</span>` : ""}
           </div>
@@ -2251,35 +2363,39 @@
     }
 
     let openModalProductId = null;
+
+    function buildVariantsHtml(p) {
+      if (!p.variants.length) {
+        return `<button type="button" class="primary-btn" data-pvt-id="${p.id}">Chiedi info in PVT a @${CONFIG.telegramUsername}</button>`;
+      }
+      return `<div class="var-heading">Scegli quantità / variante</div>` +
+        p.variants.map((v, idx) => {
+          const key = `${p.id}::${idx}`;
+          const qty = state.cart[key] || 0;
+          const oldPriceModal = p.oldPrice && p.variants.length === 1
+            ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>`
+            : "";
+          return `
+            <div class="var-row">
+              <div>
+                <div class="var-label">${esc(v.label)}</div>
+                <div class="var-price">${v.price}${CONFIG.currency}${oldPriceModal}</div>
+              </div>
+              <div class="qty-box">
+                ${qty > 0 ? `<button type="button" class="qty-btn" data-modal-key="${key}" data-delta="-1">−</button><span class="qty-num">${qty}</span>` : ""}
+                <button type="button" class="qty-btn" data-modal-key="${key}" data-delta="1">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
     function openProductModal(productId) {
       const p = CONFIG.products.find(x => x.id === productId);
       if (!p) return;
       openModalProductId = productId;
       const sec = CONFIG.sections.find(s => s.id === p.sectionId);
       const icon = CONFIG.catIcons[p.subcategory] || "🌴";
-
-      const variantsHtml = p.variants.length
-        ? `<div class="var-heading">Scegli quantità / variante</div>` +
-          p.variants.map((v, idx) => {
-            const key = `${p.id}::${idx}`;
-            const qty = state.cart[key] || 0;
-            const oldPriceModal = p.oldPrice && p.variants.length === 1
-              ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>`
-              : "";
-            return `
-              <div class="var-row">
-                <div>
-                  <div class="var-label">${esc(v.label)}</div>
-                  <div class="var-price">${v.price}${CONFIG.currency}${oldPriceModal}</div>
-                </div>
-                <div class="qty-box">
-                  ${qty > 0 ? `<button type="button" class="qty-btn" data-modal-key="${key}" data-delta="-1">−</button><span class="qty-num">${qty}</span>` : ""}
-                  <button type="button" class="qty-btn" data-modal-key="${key}" data-delta="1">+</button>
-                </div>
-              </div>
-            `;
-          }).join("")
-        : `<button type="button" class="primary-btn" data-pvt-id="${p.id}">Chiedi info in PVT a @${CONFIG.telegramUsername}</button>`;
 
       els.productSheet.innerHTML = `
         <div class="sheet-head">
@@ -2289,23 +2405,60 @@
           </div>
           <button type="button" class="close-btn" data-close-modal="1">✕</button>
         </div>
-        <div class="sheet-media">
+        <div class="media-tabs" id="sheet-media-tabs">
+          <button type="button" class="media-tab-btn active" data-media-tab="photo">📷 Foto</button>
+          <button type="button" class="media-tab-btn" data-media-tab="video">🎬 Video</button>
+        </div>
+        <div class="sheet-media" id="sheet-photo-box">
           <div class="cover-art">
             <span class="cover-icon" style="font-size:44px">${icon}</span>
             <span class="cover-cat">${esc(p.subcategory)}</span>
           </div>
-          <img class="auto-photo" src="${esc(p.img)}" alt="${esc(p.name)}">
+          ${renderAutoImgHtml(p.media, p.name)}
         </div>
+        <div class="sheet-video-wrap" id="sheet-video-box"></div>
         ${p.callout ? `<div class="sheet-callout ${p.calloutDanger ? "danger" : ""}">${esc(p.callout).replace(/\n/g, "<br>")}</div>` : ""}
         <div class="sheet-desc">${esc(p.desc)}</div>
-        ${variantsHtml}
+        <div id="sheet-variants">${buildVariantsHtml(p)}</div>
       `;
 
       els.productModal.classList.add("open");
       document.body.classList.add("modal-open");
+
+      findVideoUrl(p.media).then((videoUrl) => {
+        if (!videoUrl || openModalProductId !== productId) return;
+        const tabs = document.getElementById("sheet-media-tabs");
+        const vBox = document.getElementById("sheet-video-box");
+        if (!tabs || !vBox) return;
+        tabs.classList.add("show");
+        vBox.innerHTML = `<video id="sheet-video-el" src="${esc(videoUrl)}" controls playsinline webkit-playsinline preload="metadata"></video>`;
+      });
+    }
+
+    function switchModalMedia(mode) {
+      const photoBox = document.getElementById("sheet-photo-box");
+      const videoBox = document.getElementById("sheet-video-box");
+      const videoEl = document.getElementById("sheet-video-el");
+      if (!photoBox || !videoBox) return;
+
+      document.querySelectorAll("[data-media-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.mediaTab === mode);
+      });
+
+      if (mode === "video") {
+        photoBox.style.display = "none";
+        videoBox.classList.add("active");
+      } else {
+        if (videoEl) videoEl.pause();
+        videoBox.classList.remove("active");
+        photoBox.style.display = "flex";
+      }
+      haptic("select");
     }
 
     function closeProductModal() {
+      const videoEl = document.getElementById("sheet-video-el");
+      if (videoEl) videoEl.pause();
       els.productModal.classList.remove("open");
       document.body.classList.remove("modal-open");
       openModalProductId = null;
@@ -2323,7 +2476,12 @@
 
       renderCart();
       renderMenu();
-      if (fromModal && openModalProductId !== null) openProductModal(openModalProductId);
+
+      if (fromModal && openModalProductId !== null) {
+        const p = CONFIG.products.find(x => x.id === openModalProductId);
+        const variantsEl = document.getElementById("sheet-variants");
+        if (p && variantsEl) variantsEl.innerHTML = buildVariantsHtml(p);
+      }
     }
 
     function openChat(message, username = CONFIG.telegramUsername) {
@@ -2448,6 +2606,9 @@
     document.addEventListener("click", (e) => {
       const navBtn = e.target.closest("[data-nav]");
       if (navBtn) { switchTab(navBtn.dataset.nav); return; }
+
+      const mediaTab = e.target.closest("[data-media-tab]");
+      if (mediaTab) { switchModalMedia(mediaTab.dataset.mediaTab); return; }
 
       const faqBtn = e.target.closest(".faq-q");
       if (faqBtn) {
@@ -2644,7 +2805,10 @@
       rafId = requestAnimationFrame(frame);
     })();
 
-    // AVVIO
+    // AVVIO (INCLUSO CARICAMENTO AUTOMATICO LOGO ROTONDO)
+    if (els.brandLogo) {
+      els.brandLogo.insertAdjacentHTML("beforeend", renderAutoImgHtml("logo", "K1 Logo"));
+    }
     renderMenu();
     renderCart();
   </script>
