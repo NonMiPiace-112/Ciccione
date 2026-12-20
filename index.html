@@ -902,12 +902,12 @@
     /* RECENSIONI + MODULO RAPIDO PRE-IMPOSTATO */
     .rev-toggle-btn {
       width: 100%;
-      margin-bottom: 12px;
-      padding: 12px 14px;
+      margin-bottom: 14px;
+      padding: 13px 14px;
       border-radius: 14px;
-      border: 1px solid var(--border-gold);
-      background: linear-gradient(135deg, rgba(255, 78, 106, 0.18), rgba(255, 183, 3, 0.16));
-      color: #ffd166;
+      border: none;
+      background: var(--gradient);
+      color: #07070b;
       font-size: 13.5px;
       font-weight: 900;
       cursor: pointer;
@@ -915,6 +915,37 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+      box-shadow: 0 6px 20px rgba(255, 110, 70, 0.3);
+    }
+
+    .rev-toggle-btn.open {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #d8d8ec;
+      box-shadow: none;
+    }
+
+    .rev-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rev-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .rev-section-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .rev-form-card {
@@ -1959,12 +1990,15 @@
             id: 218, media: "39", sectionId: "ship-usa", subcategory: "Funghi",
             name: "Funghi Magici", badge: "2 Varianti",
             meta: "Magic Albino • Traditional Magic",
-            desc: "Selezione dedicata di funghi importati direttamente dagli USA, essiccati e conservati sottovuoto per mantenere intatta potenza e qualità. Tocca una variante in alto per vederne foto e video e scrivici in privato per tagli e listino.",
+            desc: "Selezione dedicata di funghi importati direttamente dagli USA, essiccati e conservati sottovuoto per mantenere intatta potenza e qualità. Tocca una variante in alto per vederne foto e video e scegli il taglio desiderato.",
             strains: [
               { name: "Magic Albino", media: "39-1" },
               { name: "Traditional Magic", media: "39-2" }
             ],
-            variants: []
+            variants: [
+              { label: "450g", price: 1200 },
+              { label: "900g", price: 2000 }
+            ]
           },
 
           // --- SHIP ITA -> ITA (23 - 28) ---
@@ -3009,18 +3043,24 @@
           }
         }
 
-        const emptyHtml = (allReviews.length === 0 && foundImgCount === 0 && !state.reviewFormOpen) ? `
+        const totalReviewsCount = allReviews.length + foundImgCount;
+
+        const emptyHtml = (totalReviewsCount === 0 && !state.reviewFormOpen) ? `
           <div class="review-empty">
             <h3>🏆 7 Anni di Storico Verificabile</h3>
-            <p>Usa il pulsante qui sopra per pubblicare subito la tua recensione direttamente in questa sezione.</p>
+            <p>Nessuna recensione pubblicata ancora. Se hai già ordinato, tocca "Scrivi una recensione" qui sopra per condividere la tua esperienza.</p>
           </div>
         ` : "";
 
         els.reviewsBody.innerHTML = `
-          <button type="button" class="rev-toggle-btn" id="toggle-review-form-btn">
-            ${state.reviewFormOpen ? "✕ Chiudi modulo recensione" : "✍️ Lascia una recensione"}
+          <button type="button" class="rev-toggle-btn ${state.reviewFormOpen ? "open" : ""}" id="toggle-review-form-btn">
+            ${state.reviewFormOpen ? "✕ Chiudi modulo recensione" : "✍️ Scrivi una recensione"}
           </button>
           ${formHtml}
+          <div class="rev-section-head">
+            <span class="rev-section-title">Recensioni per @${esc(CONFIG.telegramUsername)}</span>
+            <span class="rev-section-count">${totalReviewsCount} ${totalReviewsCount === 1 ? "recensione" : "recensioni"}</span>
+          </div>
           ${textCardsHtml}
           ${imgSlotsHtml}
           ${emptyHtml}
