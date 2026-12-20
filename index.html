@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>K1 MENÙ</title>
-  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="preconnect" href="https://data.jsdelivr.net" crossorigin>
+  <script id="tg-webapp-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
   <style>
     :root {
       --bg: #07070b;
@@ -385,7 +387,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.08s ease;
     }
 
     .auto-photo.loaded { opacity: 1; }
@@ -1019,6 +1021,14 @@
     }
 
     .review-author { font-size: 13px; font-weight: 800; color: var(--text); }
+    .review-author-link {
+      color: #ffd166;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 209, 102, 0.48);
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .review-author-link:active { opacity: 0.75; }
     .review-stars { font-size: 12.5px; color: var(--gold); letter-spacing: 1px; flex-shrink: 0; }
 
     .review-meta-row {
@@ -1041,7 +1051,6 @@
     }
 
     .review-text { font-size: 12.8px; color: #e0e0f2; line-height: 1.5; white-space: pre-line; }
-    .review-date { font-size: 10.5px; color: var(--muted); }
 
     .review-img-card {
       margin-bottom: 10px;
@@ -2042,11 +2051,12 @@
       }
 
       const REPO_CACHE_KEY = "k1_fast_index_v2";
+      const REPO_CACHE_LEGACY = "k1_fast_index_v1";
       const STORAGE_KEY = "k1_menu_cart_v6";
       const REVIEWS_STORAGE_KEY = "k1_user_reviews_v1";
       const IMG_EXT_SET = new Set(["png", "jpg", "jpeg", "webp", "gif"]);
       const VID_EXT_SET = new Set(["mp4", "mov", "webm"]);
-      const FALLBACK_IMG_EXTS = ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
+      const FALLBACK_IMG_EXTS = ["jpg", "png", "jpeg", "webp", "JPG", "PNG", "JPEG"];
       const FALLBACK_VID_EXTS = ["mp4", "mov", "MP4", "MOV"];
 
       function detectGitHubRepo() {
@@ -2063,9 +2073,10 @@
       const repoIndex = { ready: false, fallback: false, img: {}, vid: {} };
       const preloadedUrls = new Set();
       const mediaCache = { img: {}, vid: {} };
+      let bgPreloadScheduled = false;
 
       try {
-        const cachedRaw = localStorage.getItem(REPO_CACHE_KEY);
+        const cachedRaw = localStorage.getItem(REPO_CACHE_KEY) || localStorage.getItem(REPO_CACHE_LEGACY);
         if (cachedRaw) {
           const parsed = JSON.parse(cachedRaw);
           if (parsed && parsed.img && Object.keys(parsed.img).length > 0) {
@@ -2170,46 +2181,52 @@
 
       function preloadUrl(url) {
         if (!url || preloadedUrls.has(url)) return;
-        preloadedUrls.add(url);
         const im = new Image();
         im.decoding = "async";
+        im.onload = () => { preloadedUrls.add(url); };
         im.src = url;
       }
 
-      function preloadAllImages() {
+      function preloadSectionExtras(sectionId) {
         if (!repoIndex.ready) return;
-        const activeSec = state.sectionId;
-        const priority = [];
-        const rest = [];
-        const activeBases = new Set(["logo"]);
-
+        const extras = [];
         for (const p of CONFIG.products) {
-          if (p.sectionId === activeSec) {
-            activeBases.add(String(p.media).toLowerCase());
-            if (p.photoSlots === 2) {
-              activeBases.add(`${p.media}-1`.toLowerCase());
-              activeBases.add(`${p.media}-2`.toLowerCase());
-            }
-            if (p.strains) {
-              for (const st of p.strains) activeBases.add(String(st.media).toLowerCase());
+          if (p.sectionId !== sectionId) continue;
+          if (p.photoSlots === 2) {
+            const u2 = resolveImageFromIndex([`${p.media}-2`]);
+            if (u2) extras.push(u2);
+          }
+          if (p.strains) {
+            for (const st of p.strains) {
+              const us = resolveImageFromIndex([st.media]);
+              if (us) extras.push(us);
             }
           }
         }
-
-        for (const [base, fname] of Object.entries(repoIndex.img)) {
-          if (activeBases.has(base)) priority.push(fname);
-          else rest.push(fname);
+        let i = 0;
+        function step() {
+          const end = Math.min(i + 3, extras.length);
+          for (; i < end; i++) preloadUrl(extras[i]);
+          if (i < extras.length) setTimeout(step, 260);
         }
+        if (extras.length) setTimeout(step, 350);
+      }
 
-        for (const u of priority) preloadUrl(u);
-
-        let idx = 0;
-        function pump() {
-          const end = Math.min(idx + 6, rest.length);
-          for (; idx < end; idx++) preloadUrl(rest[idx]);
-          if (idx < rest.length) setTimeout(pump, 180);
-        }
-        if (rest.length) setTimeout(pump, 220);
+      function scheduleBackgroundPreload() {
+        if (!repoIndex.ready || bgPreloadScheduled) return;
+        bgPreloadScheduled = true;
+        const startBg = () => {
+          const allUrls = Object.values(repoIndex.img);
+          let idx = 0;
+          function pump() {
+            const end = Math.min(idx + 3, allUrls.length);
+            for (; idx < end; idx++) preloadUrl(allUrls[idx]);
+            if (idx < allUrls.length) setTimeout(pump, 320);
+          }
+          setTimeout(pump, 1400);
+        };
+        if (document.readyState === "complete") startBg();
+        else window.addEventListener("load", startBg, { once: true });
       }
 
       function markReadyImages(root) {
@@ -2217,6 +2234,8 @@
         const imgs = root.querySelectorAll("img.auto-photo");
         imgs.forEach((img) => {
           if (img.complete && img.naturalWidth > 0) {
+            const src = img.getAttribute("src");
+            if (src) preloadedUrls.add(src);
             img.classList.add("loaded");
             if (img.dataset.cacheKey === "logo" && els.brandLogo) {
               els.brandLogo.classList.add("has-logo");
@@ -2227,14 +2246,15 @@
 
       function renderAutoImgHtml(bases, altText, isHighPriority, extraClass) {
         const cls = extraClass ? `auto-photo ${extraClass}` : "auto-photo";
-        const prioAttr = isHighPriority ? ' fetchpriority="high"' : "";
+        const prioAttr = isHighPriority ? ' fetchpriority="high"' : ' loading="lazy"';
         const cacheKey = bases.join("|");
         const basesAttr = bases.join(",");
 
         if (repoIndex.ready) {
           const exactUrl = resolveImageFromIndex(bases);
           if (!exactUrl) return "";
-          return `<img class="${cls}" src="${esc(exactUrl)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-exact="1">`;
+          const loadedCls = preloadedUrls.has(exactUrl) ? " loaded" : "";
+          return `<img class="${cls}${loadedCls}" src="${esc(exactUrl)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-exact="1">`;
         }
 
         if (!repoIndex.fallback) return "";
@@ -2245,81 +2265,129 @@
         if (!candidates.length) return "";
         const src = cached || candidates[0];
         const idx = cached ? candidates.length : 0;
-        return `<img class="${cls}" src="${esc(src)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-cand-idx="${idx}">`;
+        const loadedCls = preloadedUrls.has(src) ? " loaded" : "";
+        return `<img class="${cls}${loadedCls}" src="${esc(src)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-cand-idx="${idx}">`;
       }
 
       function applyLogo() {
         if (!els.brandLogo) return;
+        const html = renderAutoImgHtml(["logo"], "K1 Logo", true);
         const existing = els.brandLogo.querySelector("img.auto-photo");
+        if (existing && html) {
+          const m = html.match(/src="([^"]+)"/);
+          if (m && existing.getAttribute("src") === m[1]) {
+            markReadyImages(els.brandLogo);
+            return;
+          }
+        }
         if (existing) existing.remove();
         els.brandLogo.classList.remove("has-logo");
-        const html = renderAutoImgHtml(["logo"], "K1 Logo", true);
         if (html) {
           els.brandLogo.insertAdjacentHTML("beforeend", html);
           markReadyImages(els.brandLogo);
         }
       }
 
-      async function syncRepoIndex() {
-        const { owner, repo } = detectGitHubRepo();
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/`;
+      async function fetchWithTimeout(url, opts, ms) {
+        let timer = null;
+        const fetchOpts = Object.assign({}, opts || {});
+        if (typeof AbortController !== "undefined") {
+          const controller = new AbortController();
+          timer = setTimeout(() => controller.abort(), ms);
+          fetchOpts.signal = controller.signal;
+        }
         try {
-          let fetchOpts = { headers: { "Accept": "application/vnd.github.v3+json" } };
-          let timer = null;
-          if (typeof AbortController !== "undefined") {
-            const controller = new AbortController();
-            timer = setTimeout(() => controller.abort(), 2200);
-            fetchOpts.signal = controller.signal;
-          }
-          const res = await fetch(apiUrl, fetchOpts);
+          return await fetch(url, fetchOpts);
+        } finally {
           if (timer) clearTimeout(timer);
-          if (!res.ok) throw new Error("API " + res.status);
-          const files = await res.json();
-          if (!Array.isArray(files)) throw new Error("Invalid");
+        }
+      }
 
-          const nextImg = {};
-          const nextVid = {};
-          for (const f of files) {
-            if (!f || f.type !== "file" || !f.name) continue;
-            const dot = f.name.lastIndexOf(".");
-            if (dot <= 0) continue;
-            const base = f.name.slice(0, dot).toLowerCase();
-            const ext = f.name.slice(dot + 1).toLowerCase();
-            if (IMG_EXT_SET.has(ext) && !nextImg[base]) nextImg[base] = f.name;
-            else if (VID_EXT_SET.has(ext) && !nextVid[base]) nextVid[base] = f.name;
-          }
-
-          const oldSig = JSON.stringify({ img: repoIndex.img, vid: repoIndex.vid });
-          const newSig = JSON.stringify({ img: nextImg, vid: nextVid });
-          const wasReady = repoIndex.ready;
-
-          repoIndex.img = nextImg;
-          repoIndex.vid = nextVid;
-          repoIndex.ready = true;
-          repoIndex.fallback = false;
-
-          if (Object.keys(nextImg).length > 0) {
-            try {
-              localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ img: nextImg, vid: nextVid, ts: Date.now() }));
-            } catch (_) {}
-          }
-
-          if (!wasReady || oldSig !== newSig) {
-            applyLogo();
-            renderMenu();
-            if (openModalProductId !== null) {
-              const p = CONFIG.products.find(x => x.id === openModalProductId);
-              if (p) loadModalMedia(p);
+      async function fetchIndexFiles(owner, repo) {
+        // 1. GitHub API (aggiornata subito dopo ogni commit)
+        try {
+          const res = await fetchWithTimeout(
+            `https://api.github.com/repos/${owner}/${repo}/contents/`,
+            { headers: { "Accept": "application/vnd.github.v3+json" } },
+            1400
+          );
+          if (res.ok) {
+            const files = await res.json();
+            if (Array.isArray(files)) {
+              return files.filter(f => f && f.type === "file" && f.name).map(f => f.name);
             }
           }
-          preloadAllImages();
-        } catch (_) {
+        } catch (_) {}
+
+        // 2. Backup CDN jsDelivr (zero rate-limit anche su VPN condivise)
+        try {
+          const res = await fetchWithTimeout(
+            `https://data.jsdelivr.com/v1/packages/gh/${owner}/${repo}@main/flat`,
+            {},
+            1600
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.files)) {
+              return data.files
+                .map(f => (f && f.name ? f.name.replace(/^\//, "") : ""))
+                .filter(n => n && !n.includes("/"));
+            }
+          }
+        } catch (_) {}
+
+        return null;
+      }
+
+      async function syncRepoIndex() {
+        const { owner, repo } = detectGitHubRepo();
+        const fileNames = await fetchIndexFiles(owner, repo);
+
+        if (!fileNames) {
           if (!repoIndex.ready) {
             repoIndex.fallback = true;
             applyLogo();
             renderMenu();
           }
+          return;
         }
+
+        const nextImg = {};
+        const nextVid = {};
+        for (const name of fileNames) {
+          const dot = name.lastIndexOf(".");
+          if (dot <= 0) continue;
+          const base = name.slice(0, dot).toLowerCase();
+          const ext = name.slice(dot + 1).toLowerCase();
+          if (IMG_EXT_SET.has(ext) && !nextImg[base]) nextImg[base] = name;
+          else if (VID_EXT_SET.has(ext) && !nextVid[base]) nextVid[base] = name;
+        }
+
+        const oldSig = JSON.stringify({ img: repoIndex.img, vid: repoIndex.vid });
+        const newSig = JSON.stringify({ img: nextImg, vid: nextVid });
+        const wasReady = repoIndex.ready;
+
+        repoIndex.img = nextImg;
+        repoIndex.vid = nextVid;
+        repoIndex.ready = true;
+        repoIndex.fallback = false;
+
+        if (Object.keys(nextImg).length > 0) {
+          try {
+            localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ img: nextImg, vid: nextVid, ts: Date.now() }));
+          } catch (_) {}
+        }
+
+        if (!wasReady || oldSig !== newSig) {
+          applyLogo();
+          renderMenu();
+          if (openModalProductId !== null) {
+            const p = CONFIG.products.find(x => x.id === openModalProductId);
+            if (p) loadModalMedia(p);
+          }
+        }
+        preloadSectionExtras(state.sectionId);
+        scheduleBackgroundPreload();
       }
 
       async function findVideoUrl(mediaId) {
@@ -2796,11 +2864,20 @@
         } catch (_) {}
       }
 
+      function renderReviewAuthorHtml(author) {
+        const raw = String(author || "Cliente verificato").trim();
+        const clean = raw.replace(/^@+/, "").replace(/\s+/g, "");
+        if (raw.startsWith("@") && /^[A-Za-z0-9_]{3,}$/.test(clean)) {
+          return `<a class="review-author review-author-link" href="https://t.me/${encodeURIComponent(clean)}" target="_blank" rel="noopener noreferrer" data-tg-user="${esc(clean)}">@${esc(clean)}</a>`;
+        }
+        return `<span class="review-author">${esc(raw)}</span>`;
+      }
+
       function renderReviewsBody() {
         const mergedMap = new Map();
         const combined = [...state.userReviews, ...state.cloudReviews, ...(CONFIG.reviews || [])];
         for (const r of combined) {
-          const dedupKey = r.id || `${r.author}|${r.method}|${r.text}|${r.date}`;
+          const dedupKey = r.id || `${r.author}|${r.method}|${r.text}`;
           if (!mergedMap.has(dedupKey)) mergedMap.set(dedupKey, r);
         }
         const allReviews = Array.from(mergedMap.values());
@@ -2846,13 +2923,10 @@
         const textCardsHtml = allReviews.map(r => `
           <div class="review-card">
             <div class="review-top">
-              <span class="review-author">${esc(r.author || "Cliente verificato")}</span>
+              ${renderReviewAuthorHtml(r.author)}
               <span class="review-stars">${"★".repeat(r.stars || 5)}</span>
             </div>
-            <div class="review-meta-row">
-              ${r.method ? `<span class="review-method-badge">${esc(r.method)}</span>` : ""}
-              ${r.date ? `<span class="review-date">${esc(r.date)}</span>` : ""}
-            </div>
+            ${r.method ? `<div class="review-meta-row"><span class="review-method-badge">${esc(r.method)}</span></div>` : ""}
             <div class="review-text">${esc(r.text || "")}</div>
           </div>
         `).join("");
@@ -2909,7 +2983,7 @@
       }
 
       function submitReview() {
-        let handle = (state.reviewDraft.handle || "").trim();
+        let handle = (state.reviewDraft.handle || "").replace(/\s+/g, "").trim();
         const text = (state.reviewDraft.text || "").trim();
         const method = state.reviewDraft.method || CONFIG.reviewMethods[0];
         const stars = Number(state.reviewDraft.stars) || 5;
@@ -2925,18 +2999,14 @@
           return;
         }
 
-        const now = new Date();
-        const dateStr = now.toLocaleDateString("it-IT");
         const ts = Date.now();
-
         const newRev = {
           id: `${ts}_${Math.random().toString(36).slice(2, 6)}`,
           ts,
           author: handle,
           method,
           stars,
-          text,
-          date: dateStr
+          text
         };
 
         state.userReviews.unshift(newRev);
@@ -3124,6 +3194,20 @@
         els.productModal.classList.add("open");
         document.body.classList.add("modal-open");
         loadModalMedia(p);
+
+        // Precarica subito le foto delle altre genetiche / slot di questo prodotto
+        if (repoIndex.ready) {
+          if (p.strains) {
+            for (const st of p.strains) {
+              const u = resolveImageFromIndex([st.media]);
+              if (u) preloadUrl(u);
+            }
+          }
+          if (p.photoSlots === 2) {
+            const u2 = resolveImageFromIndex([`${p.media}-2`]);
+            if (u2) preloadUrl(u2);
+          }
+        }
       }
 
       function selectModalStrain(idx) {
@@ -3493,6 +3577,16 @@
             const target = safeTarget(e);
             if (!target) return;
 
+            const tgUserLink = target.closest("[data-tg-user]");
+            if (tgUserLink) {
+              const uname = tgUserLink.dataset.tgUser;
+              if (uname && isTelegramApp()) {
+                e.preventDefault();
+                try { getTg().openTelegramLink(`https://t.me/${uname}`); } catch (_) {}
+              }
+              return;
+            }
+
             if (target.closest("#open-reviews-btn")) { openReviewsModal(); return; }
             if (target === els.reviewsModal || target.closest("[data-close-reviews]")) {
               closeReviewsModal();
@@ -3548,7 +3642,7 @@
               state.subcategory = "Tutti";
               haptic("select");
               renderMenu();
-              preloadAllImages();
+              preloadSectionExtras(state.sectionId);
               return;
             }
 
@@ -3648,16 +3742,21 @@
             });
           }
 
+          const tgSdk = document.getElementById("tg-webapp-sdk");
+          if (tgSdk) tgSdk.addEventListener("load", initTelegram);
           initTelegram();
           window.addEventListener("load", initTelegram);
 
           applyLogo();
           renderMenu();
           renderCart();
-          if (repoIndex.ready) preloadAllImages();
+          if (repoIndex.ready) {
+            preloadSectionExtras(state.sectionId);
+            scheduleBackgroundPreload();
+          }
           syncRepoIndex();
           fetchCloudReviews();
-          initCanvas();
+          setTimeout(initCanvas, 60);
         } catch (err) {
           const grid = document.getElementById("menu-grid");
           if (grid) {
@@ -3666,11 +3765,7 @@
         }
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
+      init();
     })();
   </script>
 </body>
