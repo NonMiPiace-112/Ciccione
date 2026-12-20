@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>K1 MENÙ</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <style>
     :root {
       --bg: #07070b;
@@ -41,7 +41,6 @@
 
     body.modal-open { overflow: hidden; }
 
-    /* SCENOGRAFIA 3D CALIFORNIA SUNSET */
     #cali-3d {
       position: fixed;
       inset: 0;
@@ -59,7 +58,6 @@
       padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) + 32px);
     }
 
-    /* HEADER COMPATTO STILE APP NATIVA */
     .topbar {
       position: sticky;
       top: 0;
@@ -134,7 +132,6 @@
       cursor: pointer;
     }
 
-    /* VISTE */
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
 
@@ -143,7 +140,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* BANNER TRUST & ESCROW */
     .trust-strip {
       margin: 12px 16px 0;
       padding: 11px 13px;
@@ -194,7 +190,6 @@
       cursor: pointer;
     }
 
-    /* SELETTORE SEZIONI */
     .block-label {
       padding: 14px 16px 8px;
       font-size: 11px;
@@ -271,7 +266,6 @@
 
     .context-bar strong { color: var(--gold); }
 
-    /* FILTRI */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -328,7 +322,6 @@
       font-weight: 800;
     }
 
-    /* GRIGLIA PRODOTTI */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -494,7 +487,6 @@
     .state-card h3 { font-size: 17px; font-weight: 900; color: var(--coral); margin-bottom: 6px; }
     .state-card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
 
-    /* INPUT FORM */
     .form-input, .form-textarea {
       width: 100%;
       background: var(--glass-strong);
@@ -509,7 +501,6 @@
     .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
     .form-textarea { min-height: 82px; resize: vertical; }
 
-    /* VISTA CARRELLO + CHECKOUT + CRYPTO */
     .cart-wrap { padding: 12px 16px; }
 
     .cart-item {
@@ -555,4 +546,3132 @@
     .field-label {
       display: block;
       font-size: 11.5px;
-      font-weight
+      font-weight: 700;
+      color: #d0d0e4;
+      margin-bottom: 5px;
+    }
+
+    .pay-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-opt {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: #cfcfe4;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .pay-opt.active {
+      background: rgba(255, 183, 3, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .coin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .coin-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      color: #d8d8ec;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .coin-btn.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+    }
+
+    .wallet-box {
+      background: rgba(7, 7, 11, 0.78);
+      border: 1px solid rgba(255, 183, 3, 0.3);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .wallet-net {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #ffffff;
+      word-break: break-all;
+      line-height: 1.4;
+      margin-bottom: 9px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffd166;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .escrow-box {
+      background: rgba(20, 42, 30, 0.55);
+      border: 1px solid var(--border-green);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #dcfce7;
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+
+    .escrow-box strong { color: #4ade80; }
+
+    .cash-box {
+      background: rgba(42, 30, 14, 0.55);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #fef3c7;
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+
+    .cash-box strong { color: var(--gold); }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-row span { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .summary-row strong { font-size: 22px; font-weight: 900; color: var(--gold); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--gradient);
+      color: #07070b;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 110, 70, 0.35);
+    }
+
+    .escrow-action-btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 14px;
+      border: 1px solid var(--border-green);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-done { opacity: 0.78; }
+
+    .ghost-btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .helper-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.42;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .rules-wrap {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .rule-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .rule-card.green { border-color: var(--border-green); background: rgba(20, 42, 30, 0.55); }
+    .rule-card.gold { border-color: var(--border-gold); background: rgba(42, 30, 14, 0.55); }
+    .rule-card.red { border-color: rgba(255, 78, 106, 0.45); background: rgba(46, 16, 26, 0.55); }
+
+    .rule-card h3 {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .rule-card.green h3 { color: #4ade80; }
+    .rule-card.red h3 { color: #ff8fa3; }
+    .rule-card p { font-size: 13px; color: #e2e2f0; line-height: 1.52; }
+
+    .hl { background: rgba(255, 183, 3, 0.22); color: #ffd166; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+    .hl-g { background: rgba(34, 197, 94, 0.22); color: #86efac; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+    .hl-r { background: rgba(255, 78, 106, 0.24); color: #ff94a8; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+
+    .faq-wrap {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-hero {
+      background: linear-gradient(135deg, rgba(20, 44, 34, 0.72), rgba(24, 20, 36, 0.85));
+      border: 1px solid var(--border-green);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 4px;
+    }
+
+    .faq-hero h2 { font-size: 16px; font-weight: 900; color: #86efac; margin-bottom: 5px; }
+    .faq-hero p { font-size: 12.5px; color: #d8f3e3; line-height: 1.48; }
+
+    .faq-item {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open { border-color: var(--border-gold); }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .faq-arrow { font-size: 12px; color: var(--gold); flex-shrink: 0; transition: transform 0.2s ease; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 11px 14px 14px;
+      font-size: 12.8px;
+      color: #d8d8ec;
+      line-height: 1.55;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #12121d;
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: slideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-sec {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .sheet-head h2 { font-size: 19px; font-weight: 900; line-height: 1.2; margin-top: 2px; }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .rev-toggle-btn {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--gradient);
+      color: #07070b;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(255, 110, 70, 0.3);
+    }
+
+    .rev-toggle-btn.open {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #d8d8ec;
+      box-shadow: none;
+    }
+
+    .rev-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rev-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .rev-section-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rev-form-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 14px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .rev-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rev-method-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #d6d6ea;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rev-method-pill.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+      font-weight: 900;
+    }
+
+    .rev-stars-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(7, 7, 11, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+
+    .rev-stars-btns { display: flex; gap: 5px; }
+
+    .rev-star-btn {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #46465c;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.1s ease, color 0.12s ease;
+    }
+
+    .rev-star-btn.on { color: var(--gold); text-shadow: 0 0 10px rgba(255, 183, 3, 0.45); }
+    .rev-star-btn:active { transform: scale(1.18); }
+
+    .rev-star-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffd166;
+      white-space: nowrap;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .review-author { font-size: 13px; font-weight: 800; color: var(--text); }
+    .review-stars { font-size: 12.5px; color: var(--gold); letter-spacing: 1px; flex-shrink: 0; }
+
+    .review-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .review-method-badge {
+      display: inline-block;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid var(--border-gold);
+      color: #ffd166;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .review-text { font-size: 12.8px; color: #e0e0f2; line-height: 1.5; white-space: pre-line; }
+    .review-date { font-size: 10.5px; color: var(--muted); }
+
+    .review-img-card {
+      margin-bottom: 10px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #0c0c14;
+    }
+
+    .review-img-card img { width: 100%; height: auto; display: block; }
+
+    .review-empty {
+      text-align: center;
+      padding: 22px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 183, 3, 0.34);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-empty h3 { font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .review-empty p { font-size: 12.5px; color: var(--muted); line-height: 1.48; }
+
+    .strain-box { margin-bottom: 11px; }
+    .strain-scroll { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .strain-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #d8d8ec;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .strain-pill:active { transform: scale(0.96); }
+
+    .strain-pill.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(255, 130, 60, 0.28);
+    }
+
+    .strain-pill.soldout {
+      background: rgba(255, 78, 106, 0.12);
+      border-color: rgba(255, 78, 106, 0.4);
+      color: #ff94a8;
+    }
+
+    .strain-pill.soldout.active {
+      background: linear-gradient(135deg, #be123c 0%, #ff4e6a 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .media-tabs {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .media-tabs.show { display: grid; }
+    .media-tabs.three-cols { grid-template-columns: repeat(3, 1fr); }
+
+    .media-tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #d4d4e6;
+      padding: 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .media-tab-btn.active {
+      background: var(--gradient);
+      color: #07070b;
+      border-color: transparent;
+    }
+
+    .sheet-media {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 75% 20%, rgba(255, 183, 3, 0.26), transparent 55%),
+                  radial-gradient(circle at 20% 85%, rgba(255, 78, 106, 0.24), transparent 55%),
+                  #1a1829;
+    }
+
+    .sheet-strain-tag {
+      position: absolute;
+      bottom: 9px;
+      left: 9px;
+      z-index: 3;
+      background: rgba(7, 7, 11, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      color: #ffd166;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .sheet-strain-tag.soldout {
+      border-color: rgba(255, 78, 106, 0.65);
+      color: #ff94a8;
+    }
+
+    .sheet-video-wrap {
+      display: none;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #000000;
+      border: 1px solid var(--border);
+    }
+
+    .sheet-video-wrap.active { display: block; }
+
+    .sheet-video-wrap video {
+      width: 100%;
+      max-height: 290px;
+      display: block;
+      background: #000000;
+    }
+
+    .sheet-callout {
+      background: rgba(255, 183, 3, 0.12);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      font-size: 12px;
+      color: #ffe39e;
+      line-height: 1.45;
+    }
+
+    .sheet-callout.danger {
+      background: rgba(255, 78, 106, 0.14);
+      border-color: rgba(255, 78, 106, 0.5);
+      color: #ffc2cd;
+    }
+
+    .sheet-desc {
+      font-size: 13px;
+      color: #d8d8ec;
+      line-height: 1.52;
+      white-space: pre-line;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 13px;
+    }
+
+    .var-heading {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .var-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 8px;
+    }
+
+    .var-label { font-size: 13.5px; font-weight: 700; }
+    .var-price { font-size: 14.5px; font-weight: 900; color: var(--gold); margin-top: 1px; }
+
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 9px;
+      background: var(--gradient);
+      color: #07070b;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .qty-num { min-width: 18px; text-align: center; font-size: 14.5px; font-weight: 800; }
+
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 11, 18, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .dock-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .dock-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .dock-btn .ico { font-size: 19px; line-height: 1; }
+    .dock-btn .lbl { font-size: 10.5px; font-weight: 700; }
+    .dock-btn.active { color: var(--gold); background: rgba(255, 183, 3, 0.1); }
+
+    .dock-badge {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #07070b;
+      font-size: 10px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-badge.show { display: flex; }
+
+    .toast {
+      position: fixed;
+      top: calc(70px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 95;
+      background: rgba(20, 20, 32, 0.96);
+      border: 1px solid var(--gold);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <canvas id="cali-3d"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" id="brand-logo"><span>K1</span></div>
+        <div class="brand-info">
+          <h1>K1 MENÙ</h1>
+          <div class="brand-status"><span class="live-dot"></span> West Coast Live</div>
+        </div>
+      </div>
+      <button type="button" class="top-pill" id="open-reviews-btn">⭐ Recensioni</button>
+    </header>
+
+    <!-- TAB 1: MENÙ -->
+    <section class="view active" id="view-menu">
+      <div class="trust-strip">
+        <div class="trust-stats">
+          <span>🏆 <b>7 Anni</b> Storico</span>
+          <span>🇺🇸 <b>99%</b> Touchdown</span>
+          <span>🛡️ <b>100%</b> Assicurato ITA/GER</span>
+        </div>
+        <div class="escrow-pill-bar">
+          <span>🤝 Escrow accettato: <strong>@bazarservices</strong> + verificati</span>
+          <button type="button" class="escrow-mini-btn" data-nav="rules">Info</button>
+        </div>
+      </div>
+
+      <div class="block-label">1. Scegli la modalità</div>
+      <div class="section-grid" id="section-grid"></div>
+      <div class="context-bar" id="context-bar"></div>
+
+      <div class="filter-bar">
+        <div class="filter-title" id="menu-heading"></div>
+        <button type="button" class="sort-chip" id="menu-sort">↓ Prezzo più basso</button>
+      </div>
+
+      <div class="sub-scroll" id="sub-scroll"></div>
+      <div class="grid" id="menu-grid"></div>
+    </section>
+
+    <!-- TAB 2: CARRELLO & CHECKOUT -->
+    <section class="view" id="view-cart">
+      <div class="block-label">Riepilogo, Dati & Pagamento • @PYREX_K1</div>
+      <div class="cart-wrap" id="cart-container"></div>
+    </section>
+
+    <!-- TAB 3: REGOLE, TOS & GARANZIE -->
+    <section class="view" id="view-rules">
+      <div class="block-label">Regolamento, TOS, Escrow e Verifica</div>
+      <div class="rules-wrap">
+        <div class="rule-card green">
+          <h3>🤝 Escrow Ufficiale Accettato</h3>
+          <p>
+            Accettiamo come escrow ufficiale <span class="hl-g">@bazarservices</span>. È inoltre possibile utilizzare <span class="hl-g">altri escrow verificati</span>, previa nostra conoscenza diretta oppure a fronte di solide testimonianze e referenze verificabili di legittimità da parte degli utenti nelle community.
+          </p>
+        </div>
+
+        <div class="rule-card gold">
+          <h3>💵 Pagamento Meet up & Delivery</h3>
+          <p>
+            Su <span class="hl">Meet up & Delivery</span> il pagamento avviene <span class="hl-g">IN CONTANTI AL MOMENTO DELLA CONSEGNA</span> (nessun pagamento anticipato in crypto richiesto sugli ordini standard).<br><br>
+            • Per ordini in quantità (<span class="hl">1000g+</span>), sin dal primo ordine è richiesto il deposito di almeno il <span class="hl">50% IN ESCROW</span>.<br>
+            • In caso di dubbi sulla legittimità del cliente, potrà essere richiesto il <span class="hl-r">100% IN ANTICIPO ALL'ESCROW</span>.
+          </p>
+        </div>
+
+        <div class="rule-card green">
+          <h3>🛡️ Spedizioni Italia & Germania — Assicurate 100%</h3>
+          <p>
+            Tutti gli ordini spediti da <span class="hl-g">ITALIA</span> e <span class="hl-g">GERMANIA</span> sono <span class="hl-g">ASSICURATI AL 100%</span>. Massima tutela e sicurezza garantita su ogni spedizione europea.
+          </p>
+        </div>
+
+        <div class="rule-card red">
+          <h3>📹 TOS Obbligatori — Contestazioni & Rimborsi (Spedizioni Assicurate)</h3>
+          <p>
+            Per aprire qualsiasi contestazione o richiesta di rimborso sulle spedizioni assicurate, il cliente deve obbligatoriamente registrare un <span class="hl-r">VIDEO CONTINUO E ININTERROTTO</span> dal <span class="hl-r">MOMENTO ESATTO DEL RITIRO DEL PACCO</span> fino alla sua apertura completa e verifica del contenuto.<br><br>
+            • Il pacco deve rimanere <span class="hl-r">SEMPRE FISSO NELL'INQUADRATURA</span> per tutta la durata del filmato.<br>
+            • <span class="hl-r">ZERO SPEZZONI, TAGLI O PAUSE</span>.<br>
+            • <span class="hl-r">NESSUN CAMBIO DI VISUALE</span> al di fuori del pacco.<br>
+            Video incompleti, montati o interrotti non saranno ritenuti validi ai fini assicurativi.
+          </p>
+        </div>
+
+        <div class="rule-card gold">
+          <h3>🇺🇸 Spedizioni USA → ITA — Standard Professionale</h3>
+          <p>
+            Le spedizioni dagli <span class="hl">USA</span> non sono assicurate, ma prepariamo e curiamo ogni singolo pacco come se fosse destinato a noi stessi o a un nostro familiare. Operiamo con <span class="hl">7 ANNI DI STORICO DIMOSTRABILE</span> e un <span class="hl">TASSO DI TOUCHDOWN DEL 99%</span>.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h3>⚡ Regola Quantità "TEST RUN" (USA)</h3>
+          <p>
+            I tagli con dicitura <span class="hl-r">TEST RUN</span> sono validi <span class="hl-r">ESCLUSIVAMENTE PER IL PRIMO ORDINE DA USA</span>. Dal secondo ordine in poi non saranno più disponibili.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h3>🎥 Verifica Obbligatoria (Tutti gli Ordini)</h3>
+          <p>
+            Per poter ordinare è necessaria una verifica preliminare in chat: invia un breve video pronunciando chiaramente <span class="hl">giorno e orario correnti</span>, mostrando il tuo materiale e fumandolo in diretta.
+          </p>
+        </div>
+
+        <div class="rule-card">
+          <h3>🪪 Requisiti Aggiuntivi — Meet up & Delivery</h3>
+          <p>
+            Per <span class="hl">Meet up & Delivery</span>, oltre alla verifica standard, è obbligatorio inviare le <span class="hl-r">foto fronte e retro di un documento d'identità valido</span> insieme a un breve <span class="hl-r">video selfie</span> di conferma.
+          </p>
+        </div>
+
+        <button type="button" class="primary-btn" data-contact="1">Contatta @PYREX_K1 in chat</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: FAQ & SICUREZZA -->
+    <section class="view" id="view-faq">
+      <div class="block-label">Domande Frequenti & Protocolli di Sicurezza</div>
+      <div class="faq-wrap">
+        <div class="faq-hero">
+          <h2>🛡️ Zero Paranoie, Massima Professionalità</h2>
+          <p>
+            Sappiamo quanto la discrezione e la sicurezza siano fondamentali. Lavoriamo da <strong>7 anni</strong> con protocolli collaudati per proteggere sia te sia la nostra operatività in ogni singolo passaggio.
+          </p>
+        </div>
+
+        <div class="faq-item open">
+          <button type="button" class="faq-q">
+            <span>🔒 Che fine fanno i miei dati di spedizione e i video di verifica?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            La nostra regola è <span class="hl-g">ZERO ARCHIVIAZIONE</span>. I video di verifica e gli eventuali documenti servono esclusivamente a tutelare la sicurezza reciproca ed evitare perditempo o rischi operativi: <span class="hl">non vengono salvati, condivisi o conservati su alcun database</span>. Una volta confermata la consegna o il meet up, ogni dato sensibile viene eliminato definitivamente. Inoltre questa Mini App non registra né salva nulla su server esterni: tutto resta solo nella tua chat privata.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>📦 Come vengono preparati e spediti i pacchi? Si sente odore?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Ogni spedizione segue standard <span class="hl-g">STEALTH MULTISTRATO</span>: sigillatura sottovuoto multipla, barriere anti-odore, igienizzazione esterna delle buste e confezionamento in pacchi completamente anonimi, indistinguibili da una normale spedizione e-commerce. Nessun riferimento al contenuto, nessun odore percepibile e cura maniacale nei dettagli.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🤝 Ho paura di pagare in anticipo: come posso tutelarmi al 100%?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Semplice: puoi usare liberamente l'<span class="hl-g">Escrow ufficiale @bazarservices</span> (oppure altri escrow verificati di comune accordo). I tuoi fondi restano al sicuro presso una terza parte neutrale finché tutto non procede come concordato. Inoltre, su <span class="hl">Meet up & Delivery</span> standard paghi direttamente <span class="hl-g">in contanti alla consegna</span> senza anticipare nulla.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🇺🇸 Le spedizioni da USA sono sicure anche senza assicurazione?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Sì. Non offriamo assicurazione sulle tratte intercontinentali per ovvi motivi doganali, ma è proprio per questo che mettiamo un livello di attenzione estremo su ogni pacco — <span class="hl">come se fosse destinato a noi stessi o a un nostro familiare</span>. I risultati parlano chiaro: <span class="hl">7 anni di storico dimostrabile</span> con un <span class="hl-g">tasso di touchdown del 99%</span>. E sul primo ordine USA puoi testare il servizio con i tagli <strong>TEST RUN</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🇮🇹 Come funziona l'assicurazione al 100% su Italia e Germania?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Su tutte le spedizioni <span class="hl-g">ITA → ITA</span> e <span class="hl-g">GER → ITA</span> sei coperto al 100%. L'unica accortezza per la tua tutela è rispettare i TOS: registra un <span class="hl">video continuo e senza stacchi</span> dal momento esatto del ritiro fino all'apertura completa, tenendo sempre il pacco nell'inquadratura. Con il video conforme, in caso di qualsiasi problema sei tutelato senza discussioni.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>🚗 Come si svolge il Meet up & Delivery? È discreto e puntuale?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Massima discrezione, puntualità e rispetto degli accordi. Concordiamo insieme zona e orario comodi, lo scambio è rapido, pulito e senza attese inutili. La verifica preventiva serve proprio a garantire che dall'altra parte ci siano solo persone serie, rendendo l'incontro <span class="hl-g">tranquillo e sicuro per entrambi</span>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>💎 Perché accettate pagamenti in Crypto (BTC, ETH, SOL)?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            Le criptovalute garantiscono <span class="hl">rapidità, privacy e zero intermediari bancari</span> per entrambi. Puoi copiare l'indirizzo con un tocco dal carrello, inviare la transazione e inoltrare subito conferma o TXID in chat a <strong>@PYREX_K1</strong> per una gestione immediata del tuo ordine.
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" data-contact="1">Hai altre domande? Scrivi a @PYREX_K1</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODALE PRODOTTO -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="sheet" id="product-sheet"></div>
+  </div>
+
+  <!-- MODALE RECENSIONI (SOLO DAL PULSANTE IN ALTO A DESTRA) -->
+  <div class="modal-backdrop" id="reviews-modal">
+    <div class="sheet" id="reviews-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-sec">Feedback Verificati • 7 Anni di Storico</div>
+          <h2>⭐ Recensioni</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-reviews="1">✕</button>
+      </div>
+      <div id="reviews-body"></div>
+    </div>
+  </div>
+
+  <!-- DOCK INFERIORE -->
+  <nav class="dock">
+    <div class="dock-inner">
+      <button type="button" class="dock-btn active" data-nav="menu">
+        <span class="ico">🌴</span><span class="lbl">Menù</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="cart">
+        <span class="ico">🛍️</span><span class="lbl">Carrello</span>
+        <span class="dock-badge" id="cart-badge">0</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="rules">
+        <span class="ico">📜</span><span class="lbl">Regole</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="faq">
+        <span class="ico">🛡️</span><span class="lbl">FAQ</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CONFIG = {
+        shopName: "K1 MENÙ",
+        telegramUsername: "PYREX_K1",
+        escrowUsername: "bazarservices",
+        currency: "€",
+        wallets: {
+          BTC: { name: "Bitcoin (BTC — SegWit)", address: "bc1qy0p567rfd8yztnd37cwsfq998efzq9pjymus7j" },
+          ETH: { name: "Ethereum (ETH — ERC20)", address: "0x16b3A90f65e4F6b928b68aA55064B11A1b39f9a1" },
+          SOL: { name: "Solana (SOL)", address: "FiDh9JodUyUBza9p8ecUYHGP8Jx5Qn8vsR3oFHFaPUFp" }
+        },
+        reviewsApiUrl: "",
+        reviews: [],
+        reviewMethods: [
+          "Meet up & Delivery",
+          "🇮🇹 Ship ITA → ITA",
+          "🇺🇸 Ship USA → ITA",
+          "🇩🇪 Ship GER → ITA",
+          "⚡ Fuori Menù"
+        ],
+        sections: [
+          {
+            id: "meetup",
+            title: "Meet up & Delivery",
+            short: "Contanti alla consegna",
+            tag: "Cash / Escrow",
+            tagStyle: "gold",
+            info: "🤝 <strong>Meet up & Delivery:</strong> pagamento in <strong>contanti alla consegna</strong> (per <strong>1000g+</strong> deposito min. 50% in escrow; fino al 100% su richiesta di verifica legittimità). Richiesta verifica video + doc fronte/retro e video selfie.",
+            subcategories: ["Hash", "Flowers", "Ice Baby"]
+          },
+          {
+            id: "ship-ita",
+            title: "🇮🇹 Ship ITA → ITA",
+            short: "Assicurata 100%",
+            tag: "100% Safe",
+            tagStyle: "green",
+            info: "🇮🇹 <strong>Ship ITA → ITA:</strong> spedizione nazionale <strong>assicurata al 100%</strong> (vedi TOS video unboxing continuo). Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
+            subcategories: ["Hash", "Flowers", "Vape Live Resin", "Ice Baby"]
+          },
+          {
+            id: "ship-usa",
+            title: "🇺🇸 Ship USA → ITA",
+            short: "99% Touchdown",
+            tag: "Cali Import",
+            tagStyle: "gold",
+            info: "🇺🇸 <strong>Ship USA → ITA:</strong> 7 anni di storico • 99% Touchdown. I tagli <strong>TEST RUN</strong> valgono solo sul 1° ordine. Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
+            subcategories: [
+              "Hash", "Flowers", "Wax", "Moonrocks", "Snowball",
+              "Vape live resin", "Syrup", "Edibles", "PreRolls", "Magic Bars", "Funghi"
+            ]
+          },
+          {
+            id: "ship-ger",
+            title: "🇩🇪 Ship GER → ITA",
+            short: "Assicurata 100%",
+            tag: "Sold Out",
+            tagStyle: "red",
+            soldOut: true,
+            info: "🇩🇪 <strong>Ship GER → ITA:</strong> momentaneamente SOLD OUT. Nuovi prezzi in arrivo.",
+            subcategories: ["Hash", "Flowers", "Vape Live Resin"]
+          },
+          {
+            id: "fuori-menu",
+            title: "⚡ FUORI MENÙ",
+            short: "Autodifesa • Dyson -60% • Carding • Conti • Banconote",
+            tag: "Extra",
+            tagStyle: "gold",
+            wide: true,
+            info: "⚡ <strong>FUORI MENÙ:</strong> seleziona gli articoli disponibili oppure richiedi listino in privato. Pagamento Crypto o Escrow <strong>@bazarservices</strong>.",
+            subcategories: ["Autodifesa", "Dyson al 60%", "Carding", "Conti Presta", "Banconote"]
+          }
+        ],
+        catIcons: {
+          "Hash": "🍫", "Flowers": "🌿", "Ice Baby": "❄️", "Wax": "🍯",
+          "Moonrocks": "🌙", "Snowball": "☄️", "Vape live resin": "💨",
+          "Vape Live Resin": "💨", "Syrup": "🥤", "Edibles": "🍬",
+          "PreRolls": "🔥", "Magic Bars": "🍫", "Funghi": "🍄", "Autodifesa": "🛡️",
+          "Dyson al 60%": "✨", "Carding": "💳", "Conti Presta": "🏦", "Banconote": "💶"
+        },
+        products: [
+          {
+            id: 101, media: "1", photoSlots: 2, sectionId: "meetup", subcategory: "Hash",
+            name: "Dry Premium", badge: "Top", meta: "Tagli da 10g a 1000g",
+            desc: "Estrazione a secco selezionata di fascia alta, dalla consistenza sabbiosa e oleosa al punto giusto. Profilo terpenico intenso, pulito e persistente, con lavorazione curata per garantire la massima resa sia su piccoli tagli sia su grandi volumi.",
+            variants: [
+              { label: "10g", price: 80, grams: 10 }, { label: "20g", price: 150, grams: 20 },
+              { label: "50g", price: 250, grams: 50 }, { label: "100g", price: 400, grams: 100 },
+              { label: "1000g", price: 3300, grams: 1000 }
+            ]
+          },
+          {
+            id: 102, media: "2", photoSlots: 2, sectionId: "meetup", subcategory: "Hash",
+            name: "Frozen", badge: "Frozen", meta: "Tagli da 10g a 1000g",
+            desc: "Frozen Sift di altissima fascia ottenuto da materia fresca congelata all'origine per preservare integralmente i terpeni. Pasta chiara, ultra-resinosa e aromatica, pensata per chi cerca un prodotto superiore con effetto pieno e gusto cristallino.",
+            variants: [
+              { label: "10g", price: 130, grams: 10 }, { label: "20g", price: 220, grams: 20 },
+              { label: "50g", price: 350, grams: 50 }, { label: "100g", price: 600, grams: 100 },
+              { label: "1000g", price: 5000, grams: 1000 }
+            ]
+          },
+          {
+            id: 103, media: "3", sectionId: "meetup", subcategory: "Flowers",
+            name: "Outdoor", badge: "Outdoor", meta: "Tagli da 10g a 1000g",
+            desc: "Infiorescenze cresciute al sole con concia equilibrata e trimming curato. Ottimo rapporto qualità-prezzo, aroma naturale ricco e cime ben asciugate, ideali per chi cerca continuità e convenienza senza rinunciare alla qualità.",
+            variants: [
+              { label: "10g", price: 85, grams: 10 }, { label: "20g", price: 160, grams: 20 },
+              { label: "50g", price: 230, grams: 50 }, { label: "100g", price: 450, grams: 100 },
+              { label: "1000g", price: 2700, grams: 1000 }
+            ]
+          },
+          {
+            id: 104, media: "4", sectionId: "meetup", subcategory: "Flowers",
+            name: "Cali Indoor", badge: "Cali", meta: "Tagli da 10g a 1000g",
+            desc: "Coltivazione indoor stile California con cime compatte, ricoperte di tricomi brillanti e trimming manuale di precisione. Profumo esplosivo all'apertura e combustione pulita con cenere chiara.",
+            variants: [
+              { label: "10g", price: 120, grams: 10 }, { label: "20g", price: 200, grams: 20 },
+              { label: "50g", price: 350, grams: 50 }, { label: "100g", price: 600, grams: 100 },
+              { label: "1000g", price: 4500, grams: 1000 }
+            ]
+          },
+          {
+            id: 105, media: "5", sectionId: "meetup", subcategory: "Ice Baby",
+            name: "Ice Baby", badge: "Top", meta: "Tagli da 1g a 1000g",
+            desc: "Selezione esclusiva Ice Baby di purezza elevatissima, lavorata con standard rigorosi per offrire la massima qualità sul mercato. Disponibile dal grammo singolo fino ai grandi quantitativi wholesale.",
+            variants: [
+              { label: "1g", price: 100, grams: 1 }, { label: "2g", price: 180, grams: 2 },
+              { label: "5g", price: 350, grams: 5 }, { label: "10g", price: 600, grams: 10 },
+              { label: "100g", price: 4000, grams: 100 }, { label: "1000g", price: 30000, grams: 1000 }
+            ]
+          },
+          {
+            id: 201, media: "6", sectionId: "ship-usa", subcategory: "Hash",
+            name: "Mousse Premium (HashMès CA)", badge: "USA", meta: "500g Test Run • 1000g",
+            callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
+            desc: "Mousse Premium firmata HashMès direttamente dalla California. Panette soffici, chiare e facili da lavorare, dall'aroma dolce e rotondo, ideali per volumi importanti ad altissima rotazione.",
+            variants: [{ label: "500g (TEST RUN)", price: 750 }, { label: "1000g", price: 1400 }]
+          },
+          {
+            id: 202, media: "7", sectionId: "ship-usa", subcategory: "Hash",
+            name: "Dry Sift 90u", badge: "90u", meta: "500g Test Run • 1000g",
+            callout: "Il taglio 500g (TEST RUN) è valido solo per il 1° ordine da USA.",
+            desc: "Filtrazione selezionata 90 micron direttamente dalla West Coast. Massima concentrazione di teste di tricomi mature, texture burrosa al calore della mano e profilo aromatico da vera top shelf californiana.",
+            variants: [{ label: "500g (TEST RUN)", price: 2000 }, { label: "1000g", price: 3900 }]
+          },
+          {
+            id: 203, media: "8", sectionId: "ship-usa", subcategory: "Flowers",
+            name: "Cali Outdoor", badge: "5 Genetiche", meta: "Tocca per scegliere genetica",
+            callout: "Il taglio 450g (TEST RUN) è valido solo per il 1° ordine da USA.",
+            desc: "Lotti californiani sun-grown confezionati sottovuoto a doppia barriera per mantenere freschezza e fragranza. Tocca una genetica in alto per visualizzarne foto e video dedicati.",
+            strains: [
+              { name: "Zombie Kush", media: "8-1" },
+              { name: "Girl Scout Cookies", media: "8-2" },
+              { name: "Tiramisu Gold Line", media: "8-3" },
+              { name: "Gorilla Zkittlez", media: "8-4" },
+              { name: "Mimosa Evo", media: "8-5" }
+            ],
+            variants: [{ label: "450g (TEST RUN)", price: 900 }, { label: "900g", price: 1800 }]
+          },
+          {
+            id: 204, media: "9", sectionId: "ship-usa", subcategory: "Flowers",
+            name: "Cali Indoor & Smalls", badge: "5 Genetiche", meta: "Tocca per scegliere genetica",
+            callout: "STESSE GENETICHE TOP, 2 FORMATI DI CIMA:\n• SMALLS (cime più piccole, prezzo ridotto): 450g 1100€ • 900g 2000€\n• CALI INDOOR (cime grandi): 450g 1300€ • 900g 2400€",
+            desc: "Top Indoor California con densità estrema, resina cristallina e terpeni fruttati/gassy. Tocca una genetica in alto per visualizzarne foto e video dedicati e scegli sotto tra Smalls o Cime Grandi.",
+            strains: [
+              { name: "Cherry Cola", media: "9-1" },
+              { name: "Tropicana Cherry", media: "9-2" },
+              { name: "Lemon Cherry Gelato", media: "9-3" },
+              { name: "Dos Si Dos 33", media: "9-4" },
+              { name: "Papaya Frosting", media: "9-5" }
+            ],
+            variants: [
+              { label: "Smalls 450g (Cime piccole)", price: 1100 },
+              { label: "Smalls 900g (Cime piccole)", price: 2000 },
+              { label: "Cali Indoor 450g (Cime grandi)", price: 1300 },
+              { label: "Cali Indoor 900g (Cime grandi)", price: 2400 }
+            ]
+          },
+          {
+            id: 205, media: "10", sectionId: "ship-usa", subcategory: "Flowers",
+            name: "Cali Exotics for Bags", badge: "3 Genetiche", meta: "GDP, White Fire OG, Zoap",
+            desc: "La fascia più esclusiva del catalogo USA: cime scultoree, colori vivaci e profumi complessi progettati per il confezionamento in mylar bags da vetrina. Tocca una genetica in alto per vederne foto e video.",
+            strains: [
+              { name: "Granddaddy Purple", media: "10-1" },
+              { name: "White Fire OG", media: "10-2" },
+              { name: "Zoap", media: "10-3" }
+            ],
+            variants: [{ label: "450g", price: 1800 }, { label: "900g", price: 3400 }]
+          },
+          {
+            id: 206, media: "11", sectionId: "ship-usa", subcategory: "Wax",
+            name: "Wax California", badge: "4 Tipi", meta: "Crumble, Sugar, Badder, Diamonds",
+            desc: "Concentrati di laboratorio californiani ad altissima purezza e potenza, disponibili in 4 consistenze diverse. Seleziona la consistenza in alto per vederne foto e video dedicati.",
+            strains: [
+              { name: "Crumble", media: "11-1" },
+              { name: "Sugar", media: "11-2" },
+              { name: "Badder", media: "11-3" },
+              { name: "Micro Diamonds", media: "11-4" }
+            ],
+            variants: [{ label: "450g", price: 1350 }, { label: "900g", price: 2350 }]
+          },
+          {
+            id: 207, media: "12", sectionId: "ship-usa", subcategory: "Wax",
+            name: "Delta9 Cat3", badge: "1 Litro", meta: "Distillato puro per Vape • 1 Litro",
+            desc: "Distillato Delta9 Cat3 certificato di laboratorio californiano (Category 3), pronto per il caricamento di cartucce e dispositivi vape disposable. Purezza elevatissima, colore dorato limpido e viscosità calibrata.",
+            variants: [{ label: "1 Litro", price: 2250 }]
+          },
+          {
+            id: 219, media: "40", sectionId: "ship-usa", subcategory: "Wax",
+            name: "Diamonds THCA - CAT3", badge: "CAT3", meta: "Cristalli puri CAT3 • Info PVT",
+            desc: "Cristalli puri Diamonds THCA certificati Category 3 di laboratorio californiano. Massima trasparenza, purezza e potenza estrema. Scrivici in privato per tagli disponibili e listino.",
+            variants: []
+          },
+          {
+            id: 208, media: "13", sectionId: "ship-usa", subcategory: "Moonrocks",
+            name: "Moonrocks", badge: "USA", meta: "450g • 900g",
+            desc: "Cime indoor selezionate infuse in concentrato puro e rivestite con uno strato generoso di kief dorato. Potenza estrema e combustione lenta per veri intenditori.",
+            variants: [{ label: "450g", price: 1400 }, { label: "900g", price: 2600 }]
+          },
+          {
+            id: 209, media: "14", sectionId: "ship-usa", subcategory: "Snowball",
+            name: "Snowball", badge: "USA", meta: "450g • 900g",
+            desc: "Fiori Cali premium interamente ricoperti di isolato cristallino bianco neve (THCA diamonds dust). Aspetto scenografico d'impatto immediato e potenza fuori scala.",
+            variants: [{ label: "450g", price: 1700 }, { label: "900g", price: 3200 }]
+          },
+          {
+            id: 210, media: "15", sectionId: "ship-usa", subcategory: "Vape live resin",
+            name: "Authentic CA Vape (2g)", badge: "3 Brand", meta: "Muha Meds, Whole Melt, Splitz",
+            desc: "Dispositivi disposable da 2 grammi originali California, sigillati con codice di verifica e hardware ricaricabile anti-intasamento. Seleziona il brand in alto per vederne foto e video.",
+            strains: [
+              { name: "Muha Meds (2g)", media: "15-1" },
+              { name: "Whole Melt (2g)", media: "15-2" },
+              { name: "Splitz (2g)", media: "15-3" }
+            ],
+            variants: [{ label: "50 pz", price: 1000 }, { label: "100 pz", price: 1800 }]
+          },
+          {
+            id: 211, media: "16", sectionId: "ship-usa", subcategory: "Vape live resin",
+            name: "Versus (4g)", badge: "PROMO", meta: "Live Resin 4g in promo",
+            desc: "PROMO attiva su dispositivi Versus da ben 4 grammi di Live Resin. Doppia durata rispetto allo standard, tiro fluido e sapori californiani intensi a prezzo promozionale.",
+            variants: [{ label: "50 pz (PROMO)", price: 1700 }, { label: "100 pz (PROMO)", price: 3000 }]
+          },
+          {
+            id: 212, media: "17", sectionId: "ship-usa", subcategory: "Vape live resin",
+            name: "Triple Threat Pack", badge: "PROMO", meta: "Vape 2g + PreRoll + Gummies",
+            desc: "PROMO Combo Box 3-in-1 ad altissimo appeal commerciale: ogni pack include 1 Vape da 2g + 1 PreRoll + 1 confezione di Gummies. Perfetto per chi cerca un prodotto completo e facile da vendere.",
+            variants: [{ label: "50 pz (PROMO)", price: 1700 }, { label: "100 pz (PROMO)", price: 3000 }]
+          },
+          {
+            id: 213, media: "18", sectionId: "ship-usa", subcategory: "Syrup",
+            name: "Syrup", badge: "USA", meta: "50 pz • 100 pz",
+            desc: "Sciroppi infusi importati direttamente dagli USA, facili da dosare e miscelare in qualsiasi bevanda. Gusti fruttati intensi e flaconi sigillati con dosatore.",
+            variants: [{ label: "50 pz", price: 1150 }, { label: "100 pz", price: 2100 }]
+          },
+          {
+            id: 214, media: "19", sectionId: "ship-usa", subcategory: "Edibles",
+            name: "Edibles", badge: "USA", meta: "50 pz • 100 pz",
+            desc: "Caramelle gommose e snack infusi importati dalla California, in bustine sigillate multicolor ad alta conservazione. Gusti assortiti ed effetto prolungato.",
+            variants: [{ label: "50 pz", price: 750 }, { label: "100 pz", price: 1300 }]
+          },
+          {
+            id: 215, media: "20", sectionId: "ship-usa", subcategory: "PreRolls",
+            name: "PreRolls Classic CA", badge: "5 Brand", meta: "Jeeter, Devour, Puff LA, Stiizy",
+            desc: "Pre-roll infusi californiani in vasetti/tubi ermetici di design, ricoperti di kief e oli essenziali. Tocca il brand in alto per vederne foto e video.",
+            strains: [
+              { name: "Baby Jeeter", media: "20-1" },
+              { name: "Devour 2-IN-1", media: "20-2" },
+              { name: "Devour Icy", media: "20-3" },
+              { name: "Puff LA", media: "20-4" },
+              { name: "Stiizy", media: "20-5" }
+            ],
+            variants: [{ label: "50 pz", price: 800 }, { label: "100 pz", price: 1350 }]
+          },
+          {
+            id: 216, media: "21", sectionId: "ship-usa", subcategory: "PreRolls",
+            name: "Packwood Blunt / Uni Sushi", badge: "2 Brand", meta: "50 pz • 100 pz",
+            desc: "Linea top di gamma per pre-roll di lusso: Packwood Blunt infusi e Uni Sushi Donuts con cuore centrale di concentrato (hash hole) per una fumata d'élite.",
+            strains: [
+              { name: "Packwood Blunt", media: "21-1" },
+              { name: "Uni Sushi Donuts", media: "21-2" }
+            ],
+            variants: [{ label: "50 pz", price: 2000 }, { label: "100 pz", price: 3900 }]
+          },
+          {
+            id: 217, media: "22", sectionId: "ship-usa", subcategory: "Magic Bars",
+            name: "Magic Bars", badge: "USA", meta: "Boom Bars • Polkadot (Sold Out)",
+            desc: "Tavolette di cioccolato gourmet con funghi import USA, suddivise in quadratini precisi per un dosaggio controllato. Boom Bars disponibile in tagli da 50 e 100 pz; Polkadot momentaneamente SOLD OUT.",
+            strains: [
+              { name: "Boom Bars", media: "22-1" },
+              { name: "Polkadot", media: "22-2", soldOut: true }
+            ],
+            variants: [{ label: "50 pz", price: 1250 }, { label: "100 pz", price: 2100 }]
+          },
+          {
+            id: 218, media: "39", sectionId: "ship-usa", subcategory: "Funghi",
+            name: "Funghi Magici", badge: "2 Varianti", meta: "Magic Albino • Traditional Magic",
+            desc: "Selezione dedicata di funghi importati direttamente dagli USA, essiccati e conservati sottovuoto per mantenere intatta potenza e qualità. Tocca una variante in alto per vederne foto e video e scegli il taglio desiderato.",
+            strains: [
+              { name: "Magic Albino", media: "39-1" },
+              { name: "Traditional Magic", media: "39-2" }
+            ],
+            variants: [{ label: "450g", price: 1200 }, { label: "900g", price: 2000 }]
+          },
+          {
+            id: 401, media: "23", photoSlots: 2, sectionId: "ship-ita", subcategory: "Hash",
+            name: "Dry Premium", badge: "100% Safe", meta: "Tagli da 10g a 1000g",
+            desc: "Estrazione a secco di prima scelta già stoccata in Italia per spedizioni rapide e discrete con assicurazione al 100%. Profilo terpenico ricco, pasta pulita e resa costante.",
+            variants: [
+              { label: "10g", price: 80 }, { label: "20g", price: 150 },
+              { label: "50g", price: 250 }, { label: "100g", price: 400 },
+              { label: "1000g", price: 3300 }
+            ]
+          },
+          {
+            id: 402, media: "24", photoSlots: 2, sectionId: "ship-ita", subcategory: "Hash",
+            name: "Frozen", badge: "100% Safe", meta: "Tagli da 10g a 1000g",
+            desc: "Frozen Sift di fascia superiore pronto alla partenza dall'Italia con spedizione assicurata al 100%. Estrazione a freddo ricca di oli essenziali, profumo pungente e texture morbida.",
+            variants: [
+              { label: "10g", price: 130 }, { label: "20g", price: 220 },
+              { label: "50g", price: 350 }, { label: "100g", price: 600 },
+              { label: "1000g", price: 5000 }
+            ]
+          },
+          {
+            id: 403, media: "25", sectionId: "ship-ita", subcategory: "Flowers",
+            name: "Outdoor", badge: "100% Safe", meta: "Tagli da 10g a 1000g",
+            desc: "Flowers Outdoor selezionati con concia curata e imballaggio sottovuoto anti-odore. Disponibili subito con spedizione nazionale assicurata al 100% e prezzi aggiornati altamente competitivi.",
+            variants: [
+              { label: "10g", price: 85 }, { label: "20g", price: 160 },
+              { label: "50g", price: 230 }, { label: "100g", price: 450 },
+              { label: "1000g", price: 2700 }
+            ]
+          },
+          {
+            id: 404, media: "26", sectionId: "ship-ita", subcategory: "Flowers",
+            name: "Cali Indoor", badge: "100% Safe", meta: "Tagli da 10g a 1000g",
+            desc: "Cime Cali Indoor compatte, resinose e dal bouquet esplosivo, pronte in magazzino nazionale. Spedizione rapida e anonima assicurata al 100%.",
+            variants: [
+              { label: "10g", price: 120 }, { label: "20g", price: 200 },
+              { label: "50g", price: 350 }, { label: "100g", price: 600 },
+              { label: "1000g", price: 4500 }
+            ]
+          },
+          {
+            id: 405, media: "27", sectionId: "ship-ita", subcategory: "Vape Live Resin",
+            name: "Vape Live Resin", badge: "100% Safe", meta: "Da 1 pz a 100 pz",
+            desc: "Dispositivi Vape Live Resin già disponibili in Italia senza attese doganali, ordinabili anche dal singolo pezzo fino agli stock da 100 pz. Spedizione nazionale assicurata al 100%.",
+            variants: [
+              { label: "1 pz", price: 55 }, { label: "5 pz", price: 250 },
+              { label: "10 pz", price: 450 }, { label: "50 pz", price: 1750 },
+              { label: "100 pz", price: 2750 }
+            ]
+          },
+          {
+            id: 406, media: "28", sectionId: "ship-ita", subcategory: "Ice Baby",
+            name: "Ice Baby", badge: "100% Safe", meta: "Tagli da 1g a 1000g",
+            desc: "Ice Baby top quality pronto alla spedizione nazionale assicurata al 100% con imballaggio stealth multistrato. Disponibile da 1g fino a 1000g.",
+            variants: [
+              { label: "1g", price: 100 }, { label: "2g", price: 180 },
+              { label: "5g", price: 350 }, { label: "10g", price: 600 },
+              { label: "100g", price: 4000 }, { label: "1000g", price: 30000 }
+            ]
+          },
+          {
+            id: 501, media: "29", sectionId: "fuori-menu", subcategory: "Autodifesa",
+            name: "Pistola Taser (+3 cartucce)", badge: "Autodifesa", meta: "Da 1 pz a 100 pz",
+            desc: "Pistola Taser professionale ad alto voltaggio per difesa personale a distanza, completa di 3 cartucce incluse in ogni kit. Impugnatura ergonomica, puntatore di mira integrato e scarica ad effetto immediato.\n\nPer le sole cartucce/munizioni di ricambio scrivetemi in privato.",
+            variants: [
+              { label: "1 pz", price: 300 }, { label: "5 pz", price: 1000 },
+              { label: "10 pz", price: 1500 }, { label: "50 pz", price: 5000 },
+              { label: "100 pz", price: 7500 }
+            ]
+          },
+          {
+            id: 502, media: "30", sectionId: "fuori-menu", subcategory: "Autodifesa",
+            name: "Spray Pepe High End", badge: "High End", meta: "Miscela modificata • Da 1 a 100 pz",
+            callout: "AVVERTENZA IMPORTANTE: Miscela modificata altamente potente. Non spruzzare per più di 3 secondi sull'aggressore per evitare il rischio di ustioni gravi.",
+            calloutDanger: true,
+            desc: "Spray al peperoncino di fascia High End formulato con una miscela modificata altamente potente, nettamente superiore agli spray commerciali standard. Getto balistico mirato resistente al vento, con effetto istantaneo e duraturo.\n\nNon superare i 3 secondi di erogazione continua sul bersaglio per evitare il rischio di ustioni gravi.",
+            variants: [
+              { label: "1 pz", price: 80 }, { label: "5 pz", price: 350 },
+              { label: "10 pz", price: 500 }, { label: "50 pz", price: 2000 },
+              { label: "100 pz", price: 3750 }
+            ]
+          },
+          {
+            id: 503, media: "31", sectionId: "fuori-menu", subcategory: "Autodifesa",
+            name: "Pistole Laser, Tirapugni, Manganelli", badge: "DM", meta: "Pistola Laser High End + altro",
+            desc: "Ampia disponibilità di attrezzatura per difesa personale di fascia alta:\n• Pistole Laser High End: dispositivo a forma di pistola con diodo laser ad altissima potenza ottica (classe 4, fascio concentrato ad elevata intensità energetica capace di raggiungere grandi distanze, abbagliamento istantaneo e forte capacità termica/incendiaria su materiali scuri).\n• Tirapugni in lega pesante rinforzata.\n• Manganelli telescopici in acciaio temprato ad apertura rapida.\n\nPer modelli, video dimostrativi e prezzi scrivetemi in DM.",
+            variants: []
+          },
+          {
+            id: 504, media: "32", sectionId: "fuori-menu", subcategory: "Dyson al 60%",
+            name: "Dyson Supersonic Nural", badge: "🔥 PROMO 60%", oldPrice: 350, meta: "PROMO • Da 350€ a 210€",
+            callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 350€ → Tuo a soli 210€ (risparmi 140€).",
+            desc: "Asciugacapelli Dyson Supersonic Nural nuovo e sigillato con sensori intelligenti Nural per la protezione del cuoio capelluto e accessori magnetici inclusi. Disponibile in promozione al 60% rispetto al prezzo medio di 350€.",
+            variants: [{ label: "1 pz (PROMO al 60%)", price: 210 }]
+          },
+          {
+            id: 505, media: "33", sectionId: "fuori-menu", subcategory: "Dyson al 60%",
+            name: "Dyson Airwrap", badge: "🔥 PROMO 60%", oldPrice: 380, meta: "PROMO • Da 380€ a 228€",
+            callout: "🔥 OFFERTA PROMO AL 60%: Prezzo medio di mercato 380€ → Tuo a soli 228€ (risparmi 152€).",
+            desc: "Multistyler Dyson Airwrap completo di cofanetto e set completo di coni/spazzole con tecnologia effetto Coanda. Disponibile in promozione al 60% rispetto al prezzo medio di 380€.",
+            variants: [{ label: "1 pz (PROMO al 60%)", price: 228 }]
+          },
+          {
+            id: 506, media: "34", sectionId: "fuori-menu", subcategory: "Carding",
+            name: "Fornitori Vari Carding", badge: "Carding", meta: "Contatti Carding selezionati",
+            desc: "Lista privata e verificata di fornitori specializzati nel settore Carding. Contatti diretti, affidabili e testati personalmente nel tempo — investimento che si ripaga immediatamente (ne vale davvero la pena).",
+            variants: [{ label: "Lista Fornitori Carding", price: 200 }]
+          },
+          {
+            id: 507, media: "35", sectionId: "fuori-menu", subcategory: "Carding",
+            name: "Lettore / Scrittore Carte", badge: "Hardware", meta: "Kit Hardware completo",
+            desc: "Dispositivo professionale lettore/scrittore di carte pronto all'uso, compatibile con PC e software dedicati, fornito completo di cavi e driver necessari per l'operatività immediata.",
+            variants: [{ label: "1 pz (Kit completo)", price: 300 }]
+          },
+          {
+            id: 508, media: "36", sectionId: "fuori-menu", subcategory: "Conti Presta",
+            name: "Conti Presta", badge: "PVT", meta: "Lista banche in arrivo",
+            desc: "Conti intestati pronti all'uso con diverse opzioni bancarie ed esercenti. La lista completa con tutti i tagli e le banche disponibili verrà caricata a breve; nel frattempo scrivici in privato per le disponibilità live.",
+            variants: []
+          },
+          {
+            id: 509, media: "37", sectionId: "fuori-menu", subcategory: "Banconote",
+            name: "Carta Cotone", badge: "Bianca", meta: "Carta 100% cotone bianca • PVT",
+            desc: "Fogli di autentica carta in fibra di cotone al 100%, completamente bianca e neutra senza alcuna stampa già effettuata. Grammatura, consistenza fibrosa, ruvidità e sonorità al tatto fedeli allo standard professionale.\n\nPer formati disponibili, quantitativi minimi e prezzi scrivetemi in PVT.",
+            variants: []
+          },
+          {
+            id: 510, media: "38", sectionId: "fuori-menu", subcategory: "Banconote",
+            name: "Striscia Olografica", badge: "Olografica", meta: "Finitura olografica • Info PVT",
+            desc: "Striscia olografica ad alta definizione con riflessi cangianti alla luce e finitura di precisione, progettata per offrire resa ottica pulita e affidabile.\n\nPer formati disponibili, video dimostrativi e prezzi scrivetemi in PVT.",
+            variants: []
+          }
+        ]
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getTg() {
+        return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      }
+
+      function isTelegramApp() {
+        const t = getTg();
+        return Boolean(t && t.initData);
+      }
+
+      function safeTarget(e) {
+        if (!e || !e.target) return null;
+        if (typeof e.target.closest === "function") return e.target;
+        return e.target.parentElement || null;
+      }
+
+      const REPO_CACHE_KEY = "k1_fast_index_v2";
+      const STORAGE_KEY = "k1_menu_cart_v6";
+      const REVIEWS_STORAGE_KEY = "k1_user_reviews_v1";
+      const IMG_EXT_SET = new Set(["png", "jpg", "jpeg", "webp", "gif"]);
+      const VID_EXT_SET = new Set(["mp4", "mov", "webm"]);
+      const FALLBACK_IMG_EXTS = ["png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG"];
+      const FALLBACK_VID_EXTS = ["mp4", "mov", "MP4", "MOV"];
+
+      function detectGitHubRepo() {
+        const host = (window.location.hostname || "").toLowerCase();
+        const parts = (window.location.pathname || "").split("/").filter(Boolean);
+        if (host.endsWith(".github.io")) {
+          const owner = host.slice(0, -10);
+          const repo = parts[0] || `${owner}.github.io`;
+          return { owner, repo };
+        }
+        return { owner: "NonMiPiace-112", repo: "Ciccione" };
+      }
+
+      const repoIndex = { ready: false, fallback: false, img: {}, vid: {} };
+      const preloadedUrls = new Set();
+      const mediaCache = { img: {}, vid: {} };
+
+      try {
+        const cachedRaw = localStorage.getItem(REPO_CACHE_KEY);
+        if (cachedRaw) {
+          const parsed = JSON.parse(cachedRaw);
+          if (parsed && parsed.img && Object.keys(parsed.img).length > 0) {
+            repoIndex.img = parsed.img;
+            repoIndex.vid = parsed.vid || {};
+            repoIndex.ready = true;
+          }
+        }
+      } catch (_) {}
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+        } catch (_) { return {}; }
+      }
+      function saveCart() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart)); } catch (_) {}
+      }
+
+      function loadUserReviews() {
+        try {
+          const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) { return []; }
+      }
+      function saveUserReviews(list) {
+        try { localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+      }
+
+      function getTelegramUserHandle() {
+        try {
+          const t = getTg();
+          const u = t && t.initDataUnsafe && t.initDataUnsafe.user;
+          if (u && u.username) return `@${u.username}`;
+        } catch (_) {}
+        return "";
+      }
+
+      const state = {
+        tab: "menu",
+        sectionId: CONFIG.sections[0].id,
+        subcategory: "Tutti",
+        menuSortLowest: false,
+        cart: loadCart(),
+        payMethod: "crypto",
+        cryptoCoin: "BTC",
+        sentVendor: false,
+        sentEscrow: false,
+        userReviews: loadUserReviews(),
+        cloudReviews: [],
+        reviewFormOpen: false,
+        reviewDraft: {
+          handle: "",
+          method: CONFIG.reviewMethods[0],
+          stars: 5,
+          text: ""
+        },
+        form: {
+          shipName: "",
+          shipAddress: "",
+          shipCity: "",
+          shipNotes: "",
+          meetPlace: "",
+          meetDateTime: "",
+          meetNotes: "",
+          txid: "",
+          escrowPref: "@bazarservices"
+        }
+      };
+
+      let els = {};
+      let openModalProductId = null;
+      let openModalStrainIdx = 0;
+      let toastTimer = null;
+      let tgInitialized = false;
+
+      function resolveImageFromIndex(bases) {
+        for (const b of bases) {
+          if (!b) continue;
+          const hit = repoIndex.img[String(b).toLowerCase()];
+          if (hit) return hit;
+        }
+        return null;
+      }
+
+      function buildFallbackCandidates(bases) {
+        const list = [];
+        for (const base of bases) {
+          if (!base) continue;
+          for (const ext of FALLBACK_IMG_EXTS) list.push(`${base}.${ext}`);
+          if (base === "logo") {
+            for (const ext of FALLBACK_IMG_EXTS) list.push(`Logo.${ext}`);
+          }
+        }
+        return list;
+      }
+
+      function preloadUrl(url) {
+        if (!url || preloadedUrls.has(url)) return;
+        preloadedUrls.add(url);
+        const im = new Image();
+        im.decoding = "async";
+        im.src = url;
+      }
+
+      function preloadAllImages() {
+        if (!repoIndex.ready) return;
+        const activeSec = state.sectionId;
+        const priority = [];
+        const rest = [];
+        const activeBases = new Set(["logo"]);
+
+        for (const p of CONFIG.products) {
+          if (p.sectionId === activeSec) {
+            activeBases.add(String(p.media).toLowerCase());
+            if (p.photoSlots === 2) {
+              activeBases.add(`${p.media}-1`.toLowerCase());
+              activeBases.add(`${p.media}-2`.toLowerCase());
+            }
+            if (p.strains) {
+              for (const st of p.strains) activeBases.add(String(st.media).toLowerCase());
+            }
+          }
+        }
+
+        for (const [base, fname] of Object.entries(repoIndex.img)) {
+          if (activeBases.has(base)) priority.push(fname);
+          else rest.push(fname);
+        }
+
+        for (const u of priority) preloadUrl(u);
+
+        let idx = 0;
+        function pump() {
+          const end = Math.min(idx + 6, rest.length);
+          for (; idx < end; idx++) preloadUrl(rest[idx]);
+          if (idx < rest.length) setTimeout(pump, 180);
+        }
+        if (rest.length) setTimeout(pump, 220);
+      }
+
+      function markReadyImages(root) {
+        if (!root) return;
+        const imgs = root.querySelectorAll("img.auto-photo");
+        imgs.forEach((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add("loaded");
+            if (img.dataset.cacheKey === "logo" && els.brandLogo) {
+              els.brandLogo.classList.add("has-logo");
+            }
+          }
+        });
+      }
+
+      function renderAutoImgHtml(bases, altText, isHighPriority, extraClass) {
+        const cls = extraClass ? `auto-photo ${extraClass}` : "auto-photo";
+        const prioAttr = isHighPriority ? ' fetchpriority="high"' : "";
+        const cacheKey = bases.join("|");
+        const basesAttr = bases.join(",");
+
+        if (repoIndex.ready) {
+          const exactUrl = resolveImageFromIndex(bases);
+          if (!exactUrl) return "";
+          return `<img class="${cls}" src="${esc(exactUrl)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-exact="1">`;
+        }
+
+        if (!repoIndex.fallback) return "";
+
+        const cached = mediaCache.img[cacheKey];
+        if (cached === false) return "";
+        const candidates = buildFallbackCandidates(bases);
+        if (!candidates.length) return "";
+        const src = cached || candidates[0];
+        const idx = cached ? candidates.length : 0;
+        return `<img class="${cls}" src="${esc(src)}" alt="${esc(altText)}" decoding="async"${prioAttr} data-cache-key="${esc(cacheKey)}" data-bases="${esc(basesAttr)}" data-cand-idx="${idx}">`;
+      }
+
+      function applyLogo() {
+        if (!els.brandLogo) return;
+        const existing = els.brandLogo.querySelector("img.auto-photo");
+        if (existing) existing.remove();
+        els.brandLogo.classList.remove("has-logo");
+        const html = renderAutoImgHtml(["logo"], "K1 Logo", true);
+        if (html) {
+          els.brandLogo.insertAdjacentHTML("beforeend", html);
+          markReadyImages(els.brandLogo);
+        }
+      }
+
+      async function syncRepoIndex() {
+        const { owner, repo } = detectGitHubRepo();
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/`;
+        try {
+          let fetchOpts = { headers: { "Accept": "application/vnd.github.v3+json" } };
+          let timer = null;
+          if (typeof AbortController !== "undefined") {
+            const controller = new AbortController();
+            timer = setTimeout(() => controller.abort(), 2200);
+            fetchOpts.signal = controller.signal;
+          }
+          const res = await fetch(apiUrl, fetchOpts);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error("API " + res.status);
+          const files = await res.json();
+          if (!Array.isArray(files)) throw new Error("Invalid");
+
+          const nextImg = {};
+          const nextVid = {};
+          for (const f of files) {
+            if (!f || f.type !== "file" || !f.name) continue;
+            const dot = f.name.lastIndexOf(".");
+            if (dot <= 0) continue;
+            const base = f.name.slice(0, dot).toLowerCase();
+            const ext = f.name.slice(dot + 1).toLowerCase();
+            if (IMG_EXT_SET.has(ext) && !nextImg[base]) nextImg[base] = f.name;
+            else if (VID_EXT_SET.has(ext) && !nextVid[base]) nextVid[base] = f.name;
+          }
+
+          const oldSig = JSON.stringify({ img: repoIndex.img, vid: repoIndex.vid });
+          const newSig = JSON.stringify({ img: nextImg, vid: nextVid });
+          const wasReady = repoIndex.ready;
+
+          repoIndex.img = nextImg;
+          repoIndex.vid = nextVid;
+          repoIndex.ready = true;
+          repoIndex.fallback = false;
+
+          if (Object.keys(nextImg).length > 0) {
+            try {
+              localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ img: nextImg, vid: nextVid, ts: Date.now() }));
+            } catch (_) {}
+          }
+
+          if (!wasReady || oldSig !== newSig) {
+            applyLogo();
+            renderMenu();
+            if (openModalProductId !== null) {
+              const p = CONFIG.products.find(x => x.id === openModalProductId);
+              if (p) loadModalMedia(p);
+            }
+          }
+          preloadAllImages();
+        } catch (_) {
+          if (!repoIndex.ready) {
+            repoIndex.fallback = true;
+            applyLogo();
+            renderMenu();
+          }
+        }
+      }
+
+      async function findVideoUrl(mediaId) {
+        if (!mediaId) return null;
+        if (repoIndex.ready) {
+          return repoIndex.vid[String(mediaId).toLowerCase()] || null;
+        }
+        if (Object.prototype.hasOwnProperty.call(mediaCache.vid, mediaId)) {
+          return mediaCache.vid[mediaId];
+        }
+        for (const ext of FALLBACK_VID_EXTS) {
+          const url = `${mediaId}.${ext}`;
+          try {
+            const res = await fetch(url, { method: "HEAD" });
+            if (res.ok) {
+              mediaCache.vid[mediaId] = url;
+              return url;
+            }
+          } catch (_) {}
+        }
+        mediaCache.vid[mediaId] = null;
+        return null;
+      }
+
+      function haptic(type) {
+        try {
+          const t = getTg();
+          if (!t || !t.HapticFeedback) return;
+          if (type === "select") t.HapticFeedback.selectionChanged();
+          else t.HapticFeedback.impactOccurred(type || "light");
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        if (!els.toast) return;
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`${label} copiato ✓`)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(`${label} copiato ✓`); } catch (_) { showToast("Copia manuale dall'indirizzo"); }
+        ta.remove();
+      }
+
+      function getMinPrice(p) {
+        if (!p.variants || p.variants.length === 0) return null;
+        return Math.min(...p.variants.map(v => v.price));
+      }
+
+      function getProductCartCount(productId) {
+        let n = 0;
+        for (const [k, qty] of Object.entries(state.cart)) {
+          if (Number(k.split("::")[0]) === productId) n += qty;
+        }
+        return n;
+      }
+
+      function sortProducts(list, lowestFirst) {
+        if (!lowestFirst) return list;
+        return [...list].sort((a, b) => {
+          const pa = getMinPrice(a);
+          const pb = getMinPrice(b);
+          if (pa === null && pb === null) return 0;
+          if (pa === null) return 1;
+          if (pb === null) return -1;
+          return pa - pb;
+        });
+      }
+
+      function renderCard(p, index) {
+        const minP = getMinPrice(p);
+        const inCart = getProductCartCount(p.id);
+        const icon = CONFIG.catIcons[p.subcategory] || "🌴";
+        const metaText = p.meta || p.subcategory;
+
+        let cardBases;
+        if (p.strains && p.strains.length) {
+          cardBases = [p.media, p.strains[0].media];
+        } else if (p.photoSlots === 2) {
+          cardBases = [p.media, `${p.media}-1`];
+        } else {
+          cardBases = [p.media];
+        }
+
+        const priceHtml = minP !== null
+          ? `<div class="price-box">
+               ${p.oldPrice ? '<span class="price-label">Prezzo Promo</span>' : (p.variants.length > 1 ? '<span class="price-label">A partire da</span>' : '<span class="price-label">Prezzo</span>')}
+               <div>
+                 <span class="price-val">${minP}${CONFIG.currency}</span>
+                 ${p.oldPrice ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>` : ""}
+               </div>
+             </div>
+             <div class="mini-cta">+</div>`
+          : `<div class="price-box">
+               <span class="price-label">Listino</span>
+               <span class="price-val">In PVT</span>
+             </div>
+             <div class="mini-cta pvt">Info</div>`;
+
+        return `
+          <article class="card" data-open="${p.id}">
+            <div class="card-media">
+              <div class="cover-art">
+                <span class="cover-icon">${icon}</span>
+                <span class="cover-cat">${esc(p.subcategory)}</span>
+              </div>
+              ${renderAutoImgHtml(cardBases, p.name, index < 6)}
+              ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ""}
+              ${inCart > 0 ? `<span class="card-in-cart">${inCart}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-title">${esc(p.name)}</div>
+              <div class="card-meta">${esc(metaText)}</div>
+              <div class="card-footer">${priceHtml}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderMenu() {
+        const sec = CONFIG.sections.find(s => s.id === state.sectionId) || CONFIG.sections[0];
+
+        els.sectionGrid.innerHTML = CONFIG.sections.map(s => `
+          <button type="button" class="sec-tile ${s.id === sec.id ? "active" : ""} ${s.wide ? "wide" : ""}" data-sec="${esc(s.id)}">
+            <div class="sec-tile-top">
+              <span class="sec-tile-title">${esc(s.title)}</span>
+              <span class="sec-tag ${s.tagStyle}">${esc(s.tag)}</span>
+            </div>
+            <div class="sec-tile-sub">${esc(s.short)}</div>
+          </button>
+        `).join("");
+
+        els.contextBar.innerHTML = sec.info;
+        els.menuSort.classList.toggle("active", state.menuSortLowest);
+        els.menuSort.textContent = state.menuSortLowest ? "✓ Dal più basso" : "↓ Prezzo più basso";
+
+        if (sec.soldOut) {
+          els.menuHeading.textContent = sec.title;
+          els.subScroll.innerHTML = "";
+          els.menuGrid.innerHTML = `
+            <div class="state-card">
+              <h3>SOLD OUT PER ORA</h3>
+              <p>La sezione <strong>${esc(sec.title)}</strong> è momentaneamente esaurita.<br>I nuovi prezzi verranno pubblicati a breve.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const subs = ["Tutti", ...sec.subcategories];
+        els.subScroll.innerHTML = subs.map(sub => `
+          <button type="button" class="sub-pill ${sub === state.subcategory ? "active" : ""}" data-sub="${esc(sub)}">${esc(sub)}</button>
+        `).join("");
+
+        let items = CONFIG.products.filter(p =>
+          p.sectionId === sec.id && (state.subcategory === "Tutti" || p.subcategory === state.subcategory)
+        );
+        items = sortProducts(items, state.menuSortLowest);
+
+        els.menuHeading.textContent = state.subcategory === "Tutti"
+          ? `Catalogo (${items.length})`
+          : `${state.subcategory} (${items.length})`;
+
+        els.menuGrid.innerHTML = items.length
+          ? items.map((p, idx) => renderCard(p, idx)).join("")
+          : `<div class="state-card"><p>Nessun articolo in questa categoria.</p></div>`;
+
+        markReadyImages(els.menuGrid);
+      }
+
+      function getOrderData() {
+        let total = 0, count = 0;
+        let hasMeetup = false, hasShipping = false;
+        let meetupGrams = 0;
+        let shipTotal = 0, meetupTotal = 0;
+        const rows = [];
+
+        for (const [key, qty] of Object.entries(state.cart)) {
+          const parts = key.split("::").map(Number);
+          const pId = parts[0];
+          const vIdx = parts[1];
+          const sIdx = parts.length > 2 ? parts[2] : null;
+          const p = CONFIG.products.find(x => x.id === pId);
+          if (!p || !p.variants[vIdx]) continue;
+          const v = p.variants[vIdx];
+          const strain = (sIdx !== null && p.strains && p.strains[sIdx]) ? p.strains[sIdx] : null;
+          const sec = CONFIG.sections.find(s => s.id === p.sectionId);
+          const sub = v.price * qty;
+          total += sub;
+          count += qty;
+          if (p.sectionId === "meetup") {
+            hasMeetup = true;
+            meetupTotal += sub;
+            if (v.grams) meetupGrams += v.grams * qty;
+          } else {
+            hasShipping = true;
+            shipTotal += sub;
+          }
+          rows.push({ key, qty, p, v, strain, sec, sub });
+        }
+        return { total, count, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal };
+      }
+
+      function needsEscrowDualSend(data) {
+        return (data.hasShipping && state.payMethod === "escrow") || (data.hasMeetup && data.meetupGrams >= 1000);
+      }
+
+      function updateTelegramMainButton() {
+        if (!isTelegramApp()) return;
+        try {
+          const t = getTg();
+          const data = getOrderData();
+          if (data.count === 0) {
+            t.MainButton.hide();
+            return;
+          }
+
+          let label;
+          if (state.tab !== "cart") {
+            label = `VAI AL CARRELLO (${data.count}) • ${data.total}${CONFIG.currency}`;
+          } else if (data.hasMeetup && !data.hasShipping) {
+            if (data.meetupGrams >= 1000 && state.sentVendor && !state.sentEscrow) {
+              label = `2/2 INVIA ANCHE A @${CONFIG.escrowUsername}`;
+            } else {
+              label = `CONFERMA MEET UP (CONTANTI) • ${data.total}${CONFIG.currency}`;
+            }
+          } else if (state.payMethod === "escrow") {
+            label = !state.sentVendor
+              ? `1/2 INVIA ORDINE A @${CONFIG.telegramUsername}`
+              : `2/2 INVIA ORDINE A @${CONFIG.escrowUsername}`;
+          } else {
+            label = `CONFERMA PAGAMENTO CRYPTO • ${data.total}${CONFIG.currency}`;
+          }
+
+          t.MainButton.setParams({ text: label, color: "#ff8c42", text_color: "#07070b" });
+          t.MainButton.show();
+        } catch (_) {}
+      }
+
+      function renderCart() {
+        const data = getOrderData();
+        const { total, count, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal } = data;
+
+        els.cartBadge.textContent = count;
+        els.cartBadge.classList.toggle("show", count > 0);
+        updateTelegramMainButton();
+
+        if (rows.length === 0) {
+          els.cartContainer.innerHTML = `
+            <div class="state-card">
+              <h3>Il carrello è vuoto</h3>
+              <p>Sfoglia il menù, tocca un prodotto e scegli il taglio desiderato per procedere con Meet up & Delivery o Spedizione.</p>
+            </div>
+            <button type="button" class="primary-btn" style="margin-top:14px" data-nav="menu">Vai al Menù</button>
+          `;
+          return;
+        }
+
+        const itemsHtml = rows.map(r => `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-sec">${esc(r.sec ? r.sec.title : "")}</div>
+              <div class="cart-item-name">${esc(r.p.name)}</div>
+              ${r.strain ? `<div class="cart-item-strain">🌿 ${esc(r.strain.name)}</div>` : ""}
+              <div class="cart-item-var">${esc(r.v.label)} • ${r.v.price}${CONFIG.currency} cad.</div>
+              <div class="cart-item-sub">${r.sub}${CONFIG.currency}</div>
+            </div>
+            <div class="qty-box">
+              <button type="button" class="qty-btn" data-cart-key="${r.key}" data-delta="-1">−</button>
+              <span class="qty-num">${r.qty}</span>
+              <button type="button" class="qty-btn" data-cart-key="${r.key}" data-delta="1">+</button>
+            </div>
+          </div>
+        `).join("");
+
+        const shippingFormHtml = hasShipping ? `
+          <div class="checkout-card">
+            <div class="checkout-title">📦 Dati per la Spedizione</div>
+            <div class="field-group">
+              <label class="field-label">Nome e Cognome (o nome sul campanello) *</label>
+              <input type="text" class="form-input" data-field="shipName" value="${esc(state.form.shipName)}" placeholder="Es. Mario Rossi">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Indirizzo completo e Numero Civico *</label>
+              <input type="text" class="form-input" data-field="shipAddress" value="${esc(state.form.shipAddress)}" placeholder="Es. Via Roma 14">
+            </div>
+            <div class="field-group">
+              <label class="field-label">CAP, Città e Provincia *</label>
+              <input type="text" class="form-input" data-field="shipCity" value="${esc(state.form.shipCity)}" placeholder="Es. 20121 Milano (MI)">
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label">Note spedizione / Locker / Contatto (opzionale)</label>
+              <input type="text" class="form-input" data-field="shipNotes" value="${esc(state.form.shipNotes)}" placeholder="Es. Scala B, citofono, punto ritiro...">
+            </div>
+          </div>
+        ` : "";
+
+        const meetupFormHtml = hasMeetup ? `
+          <div class="checkout-card">
+            <div class="checkout-title">🤝 Dati Meet up & Delivery</div>
+            <div class="field-group">
+              <label class="field-label">Luogo / Zona di consegna o incontro *</label>
+              <input type="text" class="form-input" data-field="meetPlace" value="${esc(state.form.meetPlace)}" placeholder="Es. Milano zona Navigli / Fermata metro...">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Giorno e Orario preferito *</label>
+              <input type="text" class="form-input" data-field="meetDateTime" value="${esc(state.form.meetDateTime)}" placeholder="Es. Oggi ore 19:30">
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label">Note aggiuntive (opzionale)</label>
+              <input type="text" class="form-input" data-field="meetNotes" value="${esc(state.form.meetNotes)}" placeholder="Eventuali dettagli utili...">
+            </div>
+          </div>
+        ` : "";
+
+        let paymentCardHtml = "";
+
+        if (hasMeetup && !hasShipping) {
+          const bulkNotice = meetupGrams >= 1000
+            ? `<div class="escrow-box">
+                 ⚠️ <strong>Ordine quantità 1000g+ rilevato (${meetupGrams}g):</strong> sin dal primo ordine è richiesto il deposito di almeno il <strong>50% in escrow</strong> (circa ${Math.round(meetupTotal * 0.5)}${CONFIG.currency}) su <strong>@${CONFIG.escrowUsername}</strong>. Invia l'ordine sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}.
+               </div>`
+            : "";
+
+          const escrowBtnHtml = meetupGrams >= 1000
+            ? `<button type="button" class="escrow-action-btn ${state.sentEscrow ? "btn-done" : ""}" id="send-escrow-btn">
+                 ${state.sentEscrow ? "✓ Inviato a @" + CONFIG.escrowUsername : "2. Invia Ordine anche a @" + CONFIG.escrowUsername + " (Escrow)"}
+               </button>`
+            : "";
+
+          paymentCardHtml = `
+            <div class="checkout-card">
+              <div class="checkout-title">💵 Pagamento Meet up & Delivery</div>
+              <div class="cash-box">
+                <strong>Pagamento in contanti alla consegna.</strong><br>
+                Non ti vengono richiesti soldi anticipati in crypto.<br><br>
+                • Per ordini in quantità (<strong>1000g+</strong>) sin dal primo ordine verrà richiesto di depositare almeno il <strong>50% in escrow</strong>.<br>
+                • In caso di dubbi sulla legittimità del cliente potrà essere richiesto il <strong>100% in anticipo all'escrow</strong>.
+              </div>
+              ${bulkNotice}
+              <div class="summary-row">
+                <span>Totale alla consegna (${count} ${count === 1 ? "articolo" : "articoli"})</span>
+                <strong>${total}${CONFIG.currency}</strong>
+              </div>
+              <button type="button" class="primary-btn ${state.sentVendor ? "btn-done" : ""}" id="send-order-btn">
+                ${meetupGrams >= 1000
+                  ? (state.sentVendor ? "✓ Inviato a @" + CONFIG.telegramUsername : "1. Invia Ordine a @" + CONFIG.telegramUsername)
+                  : "Conferma Meet up e Invia a @" + CONFIG.telegramUsername}
+              </button>
+              ${escrowBtnHtml}
+              <div class="helper-note">
+                Ricorda: per Meet up & Delivery saranno richiesti in chat il video verifica + foto documento fronte/retro e video selfie.
+              </div>
+              <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
+            </div>
+          `;
+        } else {
+          const wallet = CONFIG.wallets[state.cryptoCoin];
+          const mixedMeetupInfo = hasMeetup
+            ? `<div class="cash-box">
+                 💵 <strong>Quota Meet up (${meetupTotal}${CONFIG.currency}):</strong> pagamento in contanti alla consegna (50% escrow su 1000g+; fino al 100% in caso di dubbi sulla legittimità).<br>
+                 📦 <strong>Quota Spedizione (${shipTotal}${CONFIG.currency}):</strong> scegli qui sotto tra Crypto o Escrow.
+               </div>`
+            : "";
+
+          const cryptoOrEscrowBody = state.payMethod === "crypto" ? `
+            <div class="coin-tabs">
+              <button type="button" class="coin-btn ${state.cryptoCoin === "BTC" ? "active" : ""}" data-coin="BTC">₿ BTC</button>
+              <button type="button" class="coin-btn ${state.cryptoCoin === "ETH" ? "active" : ""}" data-coin="ETH">Ξ ETH</button>
+              <button type="button" class="coin-btn ${state.cryptoCoin === "SOL" ? "active" : ""}" data-coin="SOL">◎ SOL</button>
+            </div>
+            <div class="wallet-box">
+              <div class="wallet-net">${esc(wallet.name)} — Invia ${hasMeetup ? shipTotal : total}${CONFIG.currency}</div>
+              <div class="wallet-addr">${esc(wallet.address)}</div>
+              <button type="button" class="copy-btn" data-copy-wallet="${state.cryptoCoin}">📋 Copia indirizzo ${state.cryptoCoin}</button>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label">TXID / Hash transazione (o scrivi "Invio screen")</label>
+              <input type="text" class="form-input" data-field="txid" value="${esc(state.form.txid)}" placeholder="Incolla qui il TXID dopo aver pagato">
+            </div>
+          ` : `
+            <div class="escrow-box">
+              🤝 <strong>Pagamento tramite Escrow @${CONFIG.escrowUsername}</strong><br>
+              Accettiamo <strong>@${CONFIG.escrowUsername}</strong> e altri escrow verificati previa conoscenza o testimonianze di legittimità nelle community.<br><br>
+              Per attivare l'escrow, <strong>invia l'ordine sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}</strong> usando i due pulsanti qui sotto.
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <label class="field-label">Escrow selezionato</label>
+              <input type="text" class="form-input" data-field="escrowPref" value="${esc(state.form.escrowPref)}" placeholder="@bazarservices">
+            </div>
+          `;
+
+          const actionButtonsHtml = state.payMethod === "crypto"
+            ? `<button type="button" class="primary-btn" id="send-order-btn">Ho pagato in ${state.cryptoCoin} • Invia Conferma a @${CONFIG.telegramUsername}</button>`
+            : `<button type="button" class="primary-btn ${state.sentVendor ? "btn-done" : ""}" id="send-order-btn">
+                 ${state.sentVendor ? "✓ 1. Inviato a @" + CONFIG.telegramUsername : "1. Invia Ordine a @" + CONFIG.telegramUsername}
+               </button>
+               <button type="button" class="escrow-action-btn ${state.sentEscrow ? "btn-done" : ""}" id="send-escrow-btn">
+                 ${state.sentEscrow ? "✓ 2. Inviato a @" + CONFIG.escrowUsername : "2. Invia Ordine a @" + CONFIG.escrowUsername + " (Escrow)"}
+               </button>`;
+
+          paymentCardHtml = `
+            <div class="checkout-card">
+              <div class="checkout-title">💳 Metodo di Pagamento (Spedizione)</div>
+              ${mixedMeetupInfo}
+              <div class="pay-switch">
+                <button type="button" class="pay-opt ${state.payMethod === "crypto" ? "active" : ""}" data-pay="crypto">💎 Diretto Crypto</button>
+                <button type="button" class="pay-opt ${state.payMethod === "escrow" ? "active" : ""}" data-pay="escrow">🤝 Escrow @bazarservices</button>
+              </div>
+              ${cryptoOrEscrowBody}
+              <div class="summary-row">
+                <span>Totale ordine (${count} ${count === 1 ? "articolo" : "articoli"})</span>
+                <strong>${total}${CONFIG.currency}</strong>
+              </div>
+              ${actionButtonsHtml}
+              <div class="helper-note">
+                ${state.payMethod === "escrow"
+                  ? `Tocca prima il pulsante 1 per inviare l'ordine a @${CONFIG.telegramUsername}, poi torna qui e tocca il pulsante 2 per inoltrarlo anche a @${CONFIG.escrowUsername}.`
+                  : `Toccando conferma si aprirà la chat con @${CONFIG.telegramUsername} con riepilogo completo, dati e conferma pagamento.`}
+              </div>
+              <button type="button" class="ghost-btn" id="clear-cart-btn">Svuota carrello</button>
+            </div>
+          `;
+        }
+
+        els.cartContainer.innerHTML = `${itemsHtml}${shippingFormHtml}${meetupFormHtml}${paymentCardHtml}`;
+      }
+
+      const STAR_LABELS = {
+        1: "1 / 5",
+        2: "2 / 5",
+        3: "3 / 5 • Buono",
+        4: "4 / 5 • Ottimo",
+        5: "5 / 5 • Eccellente"
+      };
+
+      async function fetchCloudReviews() {
+        if (!CONFIG.reviewsApiUrl) return;
+        try {
+          const res = await fetch(CONFIG.reviewsApiUrl);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data) return;
+          const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean);
+          list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          state.cloudReviews = list;
+          if (els.reviewsModal && els.reviewsModal.classList.contains("open")) renderReviewsBody();
+        } catch (_) {}
+      }
+
+      async function postCloudReview(rev) {
+        if (!CONFIG.reviewsApiUrl) return;
+        try {
+          await fetch(CONFIG.reviewsApiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(rev)
+          });
+        } catch (_) {}
+      }
+
+      function renderReviewsBody() {
+        const mergedMap = new Map();
+        const combined = [...state.userReviews, ...state.cloudReviews, ...(CONFIG.reviews || [])];
+        for (const r of combined) {
+          const dedupKey = r.id || `${r.author}|${r.method}|${r.text}|${r.date}`;
+          if (!mergedMap.has(dedupKey)) mergedMap.set(dedupKey, r);
+        }
+        const allReviews = Array.from(mergedMap.values());
+
+        const formHtml = state.reviewFormOpen ? `
+          <div class="rev-form-card">
+            <div class="field-group">
+              <label class="field-label">Il tuo @ Telegram *</label>
+              <input type="text" class="form-input" data-rev-field="handle" value="${esc(state.reviewDraft.handle)}" placeholder="@tuousername">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Metodo usato per acquistare (1 tocco)</label>
+              <div class="rev-methods">
+                ${CONFIG.reviewMethods.map(m => `
+                  <button type="button" class="rev-method-pill ${state.reviewDraft.method === m ? "active" : ""}" data-rev-method="${esc(m)}">${esc(m)}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Valutazione (1 tocco)</label>
+              <div class="rev-stars-row">
+                <div class="rev-stars-btns">
+                  ${[1, 2, 3, 4, 5].map(n => `
+                    <button type="button" class="rev-star-btn ${n <= state.reviewDraft.stars ? "on" : ""}" data-rev-star="${n}">★</button>
+                  `).join("")}
+                </div>
+                <span class="rev-star-lbl">${esc(STAR_LABELS[state.reviewDraft.stars] || "5 / 5")}</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Descrivi come ti sei trovato *</label>
+              <textarea class="form-textarea" data-rev-field="text" placeholder="Scrivi qui la tua esperienza su qualità, tempi, discrezione e servizio...">${esc(state.reviewDraft.text)}</textarea>
+            </div>
+
+            <button type="button" class="primary-btn" id="submit-review-btn">⭐ Pubblica Recensione</button>
+            <div class="helper-note">La recensione viene pubblicata subito nello spazio recensioni del sito.</div>
+          </div>
+        ` : "";
+
+        const textCardsHtml = allReviews.map(r => `
+          <div class="review-card">
+            <div class="review-top">
+              <span class="review-author">${esc(r.author || "Cliente verificato")}</span>
+              <span class="review-stars">${"★".repeat(r.stars || 5)}</span>
+            </div>
+            <div class="review-meta-row">
+              ${r.method ? `<span class="review-method-badge">${esc(r.method)}</span>` : ""}
+              ${r.date ? `<span class="review-date">${esc(r.date)}</span>` : ""}
+            </div>
+            <div class="review-text">${esc(r.text || "")}</div>
+          </div>
+        `).join("");
+
+        let imgSlotsHtml = "";
+        let foundImgCount = 0;
+        for (let i = 1; i <= 20; i++) {
+          const url = repoIndex.ready ? resolveImageFromIndex([`rec${i}`]) : null;
+          if (url) {
+            foundImgCount++;
+            imgSlotsHtml += `<div class="review-img-card"><img src="${esc(url)}" alt="Recensione ${i}" decoding="async"></div>`;
+          }
+        }
+
+        const totalReviewsCount = allReviews.length + foundImgCount;
+
+        const emptyHtml = (totalReviewsCount === 0 && !state.reviewFormOpen) ? `
+          <div class="review-empty">
+            <h3>🏆 7 Anni di Storico Verificabile</h3>
+            <p>Nessuna recensione pubblicata ancora. Se hai già ordinato, tocca "Scrivi una recensione" qui sopra per condividere la tua esperienza.</p>
+          </div>
+        ` : "";
+
+        els.reviewsBody.innerHTML = `
+          <button type="button" class="rev-toggle-btn ${state.reviewFormOpen ? "open" : ""}" id="toggle-review-form-btn">
+            ${state.reviewFormOpen ? "✕ Chiudi modulo recensione" : "✍️ Scrivi una recensione"}
+          </button>
+          ${formHtml}
+          <div class="rev-section-head">
+            <span class="rev-section-title">Recensioni per @${esc(CONFIG.telegramUsername)}</span>
+            <span class="rev-section-count">${totalReviewsCount} ${totalReviewsCount === 1 ? "recensione" : "recensioni"}</span>
+          </div>
+          ${textCardsHtml}
+          ${imgSlotsHtml}
+          ${emptyHtml}
+          <button type="button" class="ghost-btn" data-contact="1">Chiedi referenze in chat a @${CONFIG.telegramUsername}</button>
+        `;
+      }
+
+      function openReviewsModal() {
+        if (!state.reviewDraft.handle) {
+          state.reviewDraft.handle = getTelegramUserHandle();
+        }
+        renderReviewsBody();
+        els.reviewsModal.classList.add("open");
+        document.body.classList.add("modal-open");
+        haptic("light");
+        fetchCloudReviews();
+      }
+
+      function closeReviewsModal() {
+        els.reviewsModal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+      }
+
+      function submitReview() {
+        let handle = (state.reviewDraft.handle || "").trim();
+        const text = (state.reviewDraft.text || "").trim();
+        const method = state.reviewDraft.method || CONFIG.reviewMethods[0];
+        const stars = Number(state.reviewDraft.stars) || 5;
+
+        if (!handle || handle === "@") {
+          showToast("Inserisci il tuo @ di Telegram");
+          return;
+        }
+        if (!handle.startsWith("@")) handle = "@" + handle;
+
+        if (text.length < 5) {
+          showToast("Scrivi una breve descrizione della tua esperienza");
+          return;
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("it-IT");
+        const ts = Date.now();
+
+        const newRev = {
+          id: `${ts}_${Math.random().toString(36).slice(2, 6)}`,
+          ts,
+          author: handle,
+          method,
+          stars,
+          text,
+          date: dateStr
+        };
+
+        state.userReviews.unshift(newRev);
+        saveUserReviews(state.userReviews);
+        postCloudReview(newRev);
+
+        state.reviewDraft.text = "";
+        state.reviewFormOpen = false;
+        renderReviewsBody();
+        haptic("medium");
+        showToast("Recensione pubblicata ✓");
+      }
+
+      function getCurrentStrain(p) {
+        if (!p.strains || !p.strains.length) return null;
+        return p.strains[openModalStrainIdx] || p.strains[0];
+      }
+
+      function buildVariantsHtml(p) {
+        const strain = getCurrentStrain(p);
+        if (strain && strain.soldOut) {
+          return `
+            <div class="sheet-callout danger" style="margin-bottom:0;text-align:center">
+              <strong>🚫 ${esc(strain.name)} — SOLD OUT</strong><br>
+              Questa variante è momentaneamente esaurita. Seleziona un'altra opzione disponibile qui sopra.
+            </div>
+          `;
+        }
+        if (!p.variants.length) {
+          const btnTxt = strain
+            ? `Chiedi info per ${strain.name} a @${CONFIG.telegramUsername}`
+            : `Chiedi info in PVT a @${CONFIG.telegramUsername}`;
+          return `<button type="button" class="primary-btn" data-pvt-id="${p.id}">${esc(btnTxt)}</button>`;
+        }
+        const headingTxt = strain
+          ? `Scegli quantità — ${strain.name}`
+          : "Scegli quantità / variante";
+
+        return `<div class="var-heading">${esc(headingTxt)}</div>` +
+          p.variants.map((v, idx) => {
+            const key = strain ? `${p.id}::${idx}::${openModalStrainIdx}` : `${p.id}::${idx}`;
+            const qty = state.cart[key] || 0;
+            const oldPriceModal = p.oldPrice && p.variants.length === 1
+              ? `<span class="price-old">${p.oldPrice}${CONFIG.currency}</span>`
+              : "";
+            return `
+              <div class="var-row">
+                <div>
+                  <div class="var-label">${esc(v.label)}</div>
+                  <div class="var-price">${v.price}${CONFIG.currency}${oldPriceModal}</div>
+                </div>
+                <div class="qty-box">
+                  ${qty > 0 ? `<button type="button" class="qty-btn" data-modal-key="${key}" data-delta="-1">−</button><span class="qty-num">${qty}</span>` : ""}
+                  <button type="button" class="qty-btn" data-modal-key="${key}" data-delta="1">+</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      function renderModalPhotoSlot(p, slotNum) {
+        const photoBox = document.getElementById("sheet-photo-box");
+        if (!photoBox) return;
+        const icon = CONFIG.catIcons[p.subcategory] || "🌴";
+        const bases = slotNum === 2 ? [`${p.media}-2`] : [p.media, `${p.media}-1`];
+        const tagText = `📷 Foto ${slotNum} / 2`;
+        photoBox.style.display = "flex";
+        photoBox.innerHTML = `
+          <div class="cover-art">
+            <span class="cover-icon" style="font-size:44px">${icon}</span>
+            <span class="cover-cat">${esc(p.name)} • Foto ${slotNum}</span>
+          </div>
+          ${renderAutoImgHtml(bases, `${p.name} - Foto ${slotNum}`, true)}
+          <span class="sheet-strain-tag">${esc(tagText)}</span>
+        `;
+        markReadyImages(photoBox);
+      }
+
+      function loadModalMedia(p) {
+        const strain = getCurrentStrain(p);
+        const mediaId = strain ? strain.media : p.media;
+        const icon = CONFIG.catIcons[p.subcategory] || "🌴";
+        const label = strain ? strain.name : p.subcategory;
+
+        const tabs = document.getElementById("sheet-media-tabs");
+        const photoBox = document.getElementById("sheet-photo-box");
+        const videoBox = document.getElementById("sheet-video-box");
+        const oldVideo = document.getElementById("sheet-video-el");
+
+        if (oldVideo) oldVideo.pause();
+        if (videoBox) {
+          videoBox.classList.remove("active");
+          videoBox.innerHTML = "";
+        }
+
+        if (p.photoSlots === 2 && !strain) {
+          if (tabs) {
+            tabs.className = "media-tabs show";
+            tabs.innerHTML = `
+              <button type="button" class="media-tab-btn active" data-media-tab="photo1">📷 Foto 1</button>
+              <button type="button" class="media-tab-btn" data-media-tab="photo2">📷 Foto 2</button>
+              <button type="button" class="media-tab-btn" id="sheet-video-tab-btn" data-media-tab="video" style="display:none">🎬 Video</button>
+            `;
+          }
+          renderModalPhotoSlot(p, 1);
+        } else {
+          if (tabs) {
+            tabs.className = "media-tabs";
+            tabs.innerHTML = `
+              <button type="button" class="media-tab-btn active" data-media-tab="photo">📷 Foto</button>
+              <button type="button" class="media-tab-btn" data-media-tab="video">🎬 Video</button>
+            `;
+          }
+          if (photoBox) {
+            photoBox.style.display = "flex";
+            const strainBadge = strain
+              ? `<span class="sheet-strain-tag ${strain.soldOut ? "soldout" : ""}">${strain.soldOut ? "🚫 " + esc(strain.name) + " • SOLD OUT" : "🌿 " + esc(strain.name)}</span>`
+              : "";
+            photoBox.innerHTML = `
+              <div class="cover-art">
+                <span class="cover-icon" style="font-size:44px">${icon}</span>
+                <span class="cover-cat">${esc(label)}</span>
+              </div>
+              ${renderAutoImgHtml([mediaId], strain ? `${p.name} - ${strain.name}` : p.name, true)}
+              ${strainBadge}
+            `;
+            markReadyImages(photoBox);
+          }
+        }
+
+        const expectedProductId = p.id;
+        const expectedStrainIdx = openModalStrainIdx;
+
+        findVideoUrl(mediaId).then((videoUrl) => {
+          if (!videoUrl || openModalProductId !== expectedProductId || openModalStrainIdx !== expectedStrainIdx) return;
+          const tEl = document.getElementById("sheet-media-tabs");
+          const vEl = document.getElementById("sheet-video-box");
+          if (!tEl || !vEl) return;
+          if (p.photoSlots === 2 && !strain) {
+            const vBtn = document.getElementById("sheet-video-tab-btn");
+            if (vBtn) vBtn.style.display = "block";
+            tEl.classList.add("three-cols");
+          } else {
+            tEl.classList.add("show");
+          }
+          vEl.innerHTML = `<video id="sheet-video-el" src="${esc(videoUrl)}" controls playsinline webkit-playsinline preload="metadata"></video>`;
+        });
+      }
+
+      function openProductModal(productId) {
+        const p = CONFIG.products.find(x => x.id === productId);
+        if (!p) return;
+        openModalProductId = productId;
+        openModalStrainIdx = 0;
+        const sec = CONFIG.sections.find(s => s.id === p.sectionId);
+
+        const strainSelectorHtml = (p.strains && p.strains.length)
+          ? `<div class="strain-box">
+               <div class="var-heading">🌿 Scegli genetica / variante (cambia foto)</div>
+               <div class="strain-scroll" id="sheet-strains">
+                 ${p.strains.map((st, idx) => `
+                   <button type="button" class="strain-pill ${idx === 0 ? "active" : ""} ${st.soldOut ? "soldout" : ""}" data-strain-idx="${idx}">${esc(st.name)}${st.soldOut ? " • SOLD OUT" : ""}</button>
+                 `).join("")}
+               </div>
+             </div>`
+          : "";
+
+        els.productSheet.innerHTML = `
+          <div class="sheet-head">
+            <div>
+              <div class="sheet-sec">${esc(sec ? sec.title : "")} • ${esc(p.subcategory)}</div>
+              <h2>${esc(p.name)}</h2>
+            </div>
+            <button type="button" class="close-btn" data-close-modal="1">✕</button>
+          </div>
+          ${strainSelectorHtml}
+          <div class="media-tabs" id="sheet-media-tabs"></div>
+          <div class="sheet-media" id="sheet-photo-box"></div>
+          <div class="sheet-video-wrap" id="sheet-video-box"></div>
+          ${p.callout ? `<div class="sheet-callout ${p.calloutDanger ? "danger" : ""}">${esc(p.callout).replace(/\n/g, "<br>")}</div>` : ""}
+          <div class="sheet-desc">${esc(p.desc)}</div>
+          <div id="sheet-variants">${buildVariantsHtml(p)}</div>
+        `;
+
+        els.productModal.classList.add("open");
+        document.body.classList.add("modal-open");
+        loadModalMedia(p);
+      }
+
+      function selectModalStrain(idx) {
+        if (openModalProductId === null) return;
+        const p = CONFIG.products.find(x => x.id === openModalProductId);
+        if (!p || !p.strains || !p.strains[idx]) return;
+        openModalStrainIdx = idx;
+
+        document.querySelectorAll("[data-strain-idx]").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.strainIdx) === idx);
+        });
+
+        loadModalMedia(p);
+
+        const variantsEl = document.getElementById("sheet-variants");
+        if (variantsEl) variantsEl.innerHTML = buildVariantsHtml(p);
+        haptic("select");
+      }
+
+      function switchModalMedia(mode) {
+        const photoBox = document.getElementById("sheet-photo-box");
+        const videoBox = document.getElementById("sheet-video-box");
+        const videoEl = document.getElementById("sheet-video-el");
+        if (!photoBox || !videoBox) return;
+
+        document.querySelectorAll("[data-media-tab]").forEach(b => {
+          b.classList.toggle("active", b.dataset.mediaTab === mode);
+        });
+
+        if (mode === "video") {
+          photoBox.style.display = "none";
+          videoBox.classList.add("active");
+        } else {
+          if (videoEl) videoEl.pause();
+          videoBox.classList.remove("active");
+          photoBox.style.display = "flex";
+          if ((mode === "photo1" || mode === "photo2") && openModalProductId !== null) {
+            const p = CONFIG.products.find(x => x.id === openModalProductId);
+            if (p) renderModalPhotoSlot(p, mode === "photo2" ? 2 : 1);
+          }
+        }
+        haptic("select");
+      }
+
+      function closeProductModal() {
+        const videoEl = document.getElementById("sheet-video-el");
+        if (videoEl) videoEl.pause();
+        els.productModal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        openModalProductId = null;
+      }
+
+      function modifyCart(key, delta, fromModal) {
+        const next = (state.cart[key] || 0) + delta;
+        if (next <= 0) delete state.cart[key];
+        else state.cart[key] = next;
+        state.sentVendor = false;
+        state.sentEscrow = false;
+        saveCart();
+        haptic("light");
+        if (delta > 0) showToast("Aggiunto al carrello ✓");
+
+        renderCart();
+        renderMenu();
+
+        if (fromModal && openModalProductId !== null) {
+          const p = CONFIG.products.find(x => x.id === openModalProductId);
+          const variantsEl = document.getElementById("sheet-variants");
+          if (p && variantsEl) variantsEl.innerHTML = buildVariantsHtml(p);
+        }
+      }
+
+      function openChat(message, username) {
+        const user = username || CONFIG.telegramUsername;
+        const url = `https://t.me/${user}?text=${encodeURIComponent(message)}`;
+        if (isTelegramApp()) {
+          try { getTg().openTelegramLink(url); return; } catch (_) {}
+        }
+        window.open(url, "_blank");
+      }
+
+      function validateCheckout(data) {
+        if (data.hasShipping) {
+          if (!state.form.shipName.trim() || !state.form.shipAddress.trim() || !state.form.shipCity.trim()) {
+            showToast("Compila i dati di spedizione obbligatori");
+            return false;
+          }
+        }
+        if (data.hasMeetup) {
+          if (!state.form.meetPlace.trim() || !state.form.meetDateTime.trim()) {
+            showToast("Inserisci luogo, giorno e orario per il Meet up");
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function buildOrderMessage(forEscrow) {
+        const data = getOrderData();
+        const { total, rows, hasMeetup, hasShipping, meetupGrams, shipTotal, meetupTotal } = data;
+
+        const itemsText = rows.map(r => {
+          const strainTag = r.strain ? ` — ${r.strain.name}` : "";
+          return `• ${r.qty}x ${r.p.name}${strainTag} (${r.v.label}) [${r.sec ? r.sec.title : ""}] = ${r.sub}${CONFIG.currency}`;
+        }).join("\n");
+
+        const header = forEscrow
+          ? `🤝 RICHIESTA ESCROW — ${CONFIG.shopName}\n• Venditore: @${CONFIG.telegramUsername}\n• Escrow: @${CONFIG.escrowUsername}`
+          : `🔥 NUOVO ORDINE — ${CONFIG.shopName}`;
+
+        const parts = [
+          header,
+          `\nPRODOTTI:\n${itemsText}`,
+          `\nTOTALE: ${total}${CONFIG.currency}`
+        ];
+
+        if (hasShipping) {
+          parts.push(
+            `\n📦 DATI SPEDIZIONE:\n` +
+            `• Destinatario: ${state.form.shipName.trim()}\n` +
+            `• Indirizzo: ${state.form.shipAddress.trim()}\n` +
+            `• CAP / Città: ${state.form.shipCity.trim()}` +
+            (state.form.shipNotes.trim() ? `\n• Note: ${state.form.shipNotes.trim()}` : "")
+          );
+        }
+
+        if (hasMeetup) {
+          parts.push(
+            `\n🤝 DATI MEET UP & DELIVERY:\n` +
+            `• Luogo / Zona: ${state.form.meetPlace.trim()}\n` +
+            `• Giorno e Orario: ${state.form.meetDateTime.trim()}` +
+            (state.form.meetNotes.trim() ? `\n• Note: ${state.form.meetNotes.trim()}` : "")
+          );
+        }
+
+        if (hasMeetup && !hasShipping) {
+          const bulkTxt = meetupGrams >= 1000
+            ? `Ordine 1000g+ (${meetupGrams}g) — Deposito minimo 50% in escrow (@${CONFIG.escrowUsername}) richiesto`
+            : `Contanti al momento della consegna (escrow 50%/100% su richiesta per 1000g+ o verifica legittimità)`;
+          parts.push(`\n💵 PAGAMENTO MEET UP & DELIVERY:\n• ${bulkTxt}`);
+        } else if (state.payMethod === "crypto") {
+          const w = CONFIG.wallets[state.cryptoCoin];
+          parts.push(
+            `\n💎 CONFERMA PAGAMENTO CRYPTO${hasMeetup ? ` (Quota Ship: ${shipTotal}${CONFIG.currency} | Meet up in contanti: ${meetupTotal}${CONFIG.currency})` : ""}:\n` +
+            `• Rete/Valuta: ${w.name}\n` +
+            `• Wallet: ${w.address}\n` +
+            `• TXID / Conferma: ${state.form.txid.trim() || "Pagamento effettuato (invio screenshot qui)"}`
+          );
+        } else {
+          parts.push(
+            `\n🤝 PAGAMENTO TRAMITE ESCROW:\n` +
+            `• Escrow selezionato: ${state.form.escrowPref.trim() || "@" + CONFIG.escrowUsername}\n` +
+            `• Ordine indirizzato sia a @${CONFIG.telegramUsername} sia a @${CONFIG.escrowUsername}`
+          );
+        }
+
+        return parts.join("\n");
+      }
+
+      function sendOrderToVendor() {
+        const data = getOrderData();
+        if (!data.rows.length || !validateCheckout(data)) return;
+        state.sentVendor = true;
+        renderCart();
+        openChat(buildOrderMessage(false), CONFIG.telegramUsername);
+      }
+
+      function sendOrderToEscrow() {
+        const data = getOrderData();
+        if (!data.rows.length || !validateCheckout(data)) return;
+        state.sentEscrow = true;
+        renderCart();
+        openChat(buildOrderMessage(true), CONFIG.escrowUsername);
+      }
+
+      function switchTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        const target = document.getElementById(`view-${tab}`);
+        if (target) target.classList.add("active");
+        document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
+        window.scrollTo(0, 0);
+        haptic("select");
+        if (tab === "cart") renderCart();
+        updateTelegramMainButton();
+      }
+
+      function initTelegram() {
+        if (tgInitialized) return;
+        const t = getTg();
+        if (!t) return;
+        tgInitialized = true;
+        try {
+          t.ready();
+          t.expand();
+          if (t.setHeaderColor) t.setHeaderColor("#07070b");
+          if (t.setBackgroundColor) t.setBackgroundColor("#07070b");
+          if (t.initData && t.MainButton && t.MainButton.onClick) {
+            t.MainButton.onClick(() => {
+              if (state.tab !== "cart") {
+                switchTab("cart");
+                return;
+              }
+              const data = getOrderData();
+              if (needsEscrowDualSend(data) && state.sentVendor && !state.sentEscrow) {
+                sendOrderToEscrow();
+              } else {
+                sendOrderToVendor();
+              }
+            });
+          }
+          if (!state.reviewDraft.handle) {
+            state.reviewDraft.handle = getTelegramUserHandle();
+          }
+          updateTelegramMainButton();
+        } catch (_) {}
+      }
+
+      function initCanvas() {
+        try {
+          const canvas = document.getElementById("cali-3d");
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          let w, h, dpr, zOffset = 0, rafId = null;
+
+          const embers = Array.from({ length: 30 }, () => ({
+            x: Math.random(), y: Math.random() * 0.65,
+            r: Math.random() * 1.8 + 0.5,
+            vy: Math.random() * 0.00045 + 0.00018,
+            a: Math.random() * 0.55 + 0.15
+          }));
+
+          function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth; h = window.innerHeight;
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          function frame() {
+            if (document.hidden) { rafId = null; return; }
+            ctx.clearRect(0, 0, w, h);
+            const horizon = h * 0.62;
+
+            const glow = ctx.createRadialGradient(w * 0.5, horizon - 20, 8, w * 0.5, horizon - 20, Math.max(w, h) * 0.55);
+            glow.addColorStop(0, "rgba(255, 183, 3, 0.22)");
+            glow.addColorStop(0.35, "rgba(255, 78, 106, 0.14)");
+            glow.addColorStop(0.7, "rgba(62, 24, 92, 0.08)");
+            glow.addColorStop(1, "rgba(7, 7, 11, 0)");
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+
+            for (const p of embers) {
+              p.y -= p.vy;
+              if (p.y < 0) { p.y = 0.65; p.x = Math.random(); }
+              ctx.beginPath();
+              ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 200, 85, ${p.a})`;
+              ctx.fill();
+            }
+
+            ctx.strokeStyle = "rgba(255, 130, 75, 0.14)";
+            ctx.lineWidth = 1;
+            for (let i = -10; i <= 10; i++) {
+              ctx.beginPath();
+              ctx.moveTo(w * 0.5 + i * 20, horizon);
+              ctx.lineTo(w * 0.5 + i * 145, h);
+              ctx.stroke();
+            }
+
+            zOffset = (zOffset + 0.008) % 1;
+            for (let i = 0; i < 9; i++) {
+              const t = (i + zOffset) / 9;
+              const y = horizon + Math.pow(t, 2.3) * (h - horizon);
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            rafId = requestAnimationFrame(frame);
+          }
+
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && !rafId) rafId = requestAnimationFrame(frame);
+          });
+          window.addEventListener("resize", resize);
+          resize();
+          rafId = requestAnimationFrame(frame);
+        } catch (_) {}
+      }
+
+      function init() {
+        try {
+          els = {
+            brandLogo: document.getElementById("brand-logo"),
+            sectionGrid: document.getElementById("section-grid"),
+            contextBar: document.getElementById("context-bar"),
+            menuHeading: document.getElementById("menu-heading"),
+            menuSort: document.getElementById("menu-sort"),
+            subScroll: document.getElementById("sub-scroll"),
+            menuGrid: document.getElementById("menu-grid"),
+            cartContainer: document.getElementById("cart-container"),
+            cartBadge: document.getElementById("cart-badge"),
+            productModal: document.getElementById("product-modal"),
+            productSheet: document.getElementById("product-sheet"),
+            reviewsModal: document.getElementById("reviews-modal"),
+            reviewsBody: document.getElementById("reviews-body"),
+            toast: document.getElementById("toast")
+          };
+
+          document.addEventListener("load", (e) => {
+            if (e.target && e.target.matches && e.target.matches("img.auto-photo")) {
+              const key = e.target.dataset.cacheKey;
+              const src = e.target.getAttribute("src");
+              if (key) mediaCache.img[key] = src;
+              if (src) preloadedUrls.add(src);
+              if (key === "logo" && els.brandLogo) {
+                els.brandLogo.classList.add("has-logo");
+              }
+              e.target.classList.add("loaded");
+            }
+          }, true);
+
+          document.addEventListener("error", (e) => {
+            if (e.target && e.target.matches && e.target.matches("img.auto-photo")) {
+              const img = e.target;
+              const key = img.dataset.cacheKey;
+              const bases = (img.dataset.bases || "").split(",").filter(Boolean);
+              const candidates = buildFallbackCandidates(bases);
+
+              if (img.dataset.exact === "1") {
+                img.dataset.exact = "0";
+                img.dataset.candIdx = "0";
+                if (candidates.length) {
+                  img.src = candidates[0];
+                  return;
+                }
+                img.remove();
+                return;
+              }
+
+              const nextIdx = Number(img.dataset.candIdx || 0) + 1;
+              if (nextIdx < candidates.length) {
+                img.dataset.candIdx = String(nextIdx);
+                img.src = candidates[nextIdx];
+              } else {
+                if (key) mediaCache.img[key] = false;
+                img.remove();
+              }
+            }
+          }, true);
+
+          document.addEventListener("input", (e) => {
+            const target = safeTarget(e);
+            if (!target || !target.dataset) return;
+            const field = target.dataset.field;
+            if (field && Object.prototype.hasOwnProperty.call(state.form, field)) {
+              state.form[field] = target.value;
+              return;
+            }
+            const revField = target.dataset.revField;
+            if (revField && Object.prototype.hasOwnProperty.call(state.reviewDraft, revField)) {
+              state.reviewDraft[revField] = target.value;
+            }
+          });
+
+          document.addEventListener("click", (e) => {
+            const target = safeTarget(e);
+            if (!target) return;
+
+            if (target.closest("#open-reviews-btn")) { openReviewsModal(); return; }
+            if (target === els.reviewsModal || target.closest("[data-close-reviews]")) {
+              closeReviewsModal();
+              return;
+            }
+            if (target.closest("#toggle-review-form-btn")) {
+              state.reviewFormOpen = !state.reviewFormOpen;
+              haptic("select");
+              renderReviewsBody();
+              return;
+            }
+            const revMethodBtn = target.closest("[data-rev-method]");
+            if (revMethodBtn) {
+              state.reviewDraft.method = revMethodBtn.dataset.revMethod;
+              haptic("select");
+              renderReviewsBody();
+              return;
+            }
+            const revStarBtn = target.closest("[data-rev-star]");
+            if (revStarBtn) {
+              state.reviewDraft.stars = Number(revStarBtn.dataset.revStar);
+              haptic("select");
+              renderReviewsBody();
+              return;
+            }
+            if (target.id === "submit-review-btn") {
+              submitReview();
+              return;
+            }
+
+            const navBtn = target.closest("[data-nav]");
+            if (navBtn) { switchTab(navBtn.dataset.nav); return; }
+
+            const strainBtn = target.closest("[data-strain-idx]");
+            if (strainBtn) { selectModalStrain(Number(strainBtn.dataset.strainIdx)); return; }
+
+            const mediaTab = target.closest("[data-media-tab]");
+            if (mediaTab) { switchModalMedia(mediaTab.dataset.mediaTab); return; }
+
+            const faqBtn = target.closest(".faq-q");
+            if (faqBtn) {
+              const item = faqBtn.closest(".faq-item");
+              if (item) {
+                item.classList.toggle("open");
+                haptic("select");
+              }
+              return;
+            }
+
+            const secBtn = target.closest("[data-sec]");
+            if (secBtn) {
+              state.sectionId = secBtn.dataset.sec;
+              state.subcategory = "Tutti";
+              haptic("select");
+              renderMenu();
+              preloadAllImages();
+              return;
+            }
+
+            const subBtn = target.closest("[data-sub]");
+            if (subBtn) {
+              state.subcategory = subBtn.dataset.sub;
+              haptic("select");
+              renderMenu();
+              return;
+            }
+
+            const card = target.closest("[data-open]");
+            if (card) {
+              haptic("light");
+              openProductModal(Number(card.dataset.open));
+              return;
+            }
+
+            const modalKey = target.closest("[data-modal-key]");
+            if (modalKey) {
+              modifyCart(modalKey.dataset.modalKey, Number(modalKey.dataset.delta), true);
+              return;
+            }
+
+            const cartKey = target.closest("[data-cart-key]");
+            if (cartKey) {
+              modifyCart(cartKey.dataset.cartKey, Number(cartKey.dataset.delta), false);
+              return;
+            }
+
+            const payBtn = target.closest("[data-pay]");
+            if (payBtn) {
+              state.payMethod = payBtn.dataset.pay;
+              state.sentVendor = false;
+              state.sentEscrow = false;
+              haptic("select");
+              renderCart();
+              return;
+            }
+
+            const coinBtn = target.closest("[data-coin]");
+            if (coinBtn) {
+              state.cryptoCoin = coinBtn.dataset.coin;
+              haptic("select");
+              renderCart();
+              return;
+            }
+
+            const copyBtn = target.closest("[data-copy-wallet]");
+            if (copyBtn) {
+              const c = copyBtn.dataset.copyWallet;
+              if (CONFIG.wallets[c]) {
+                haptic("light");
+                copyText(CONFIG.wallets[c].address, `Indirizzo ${c}`);
+              }
+              return;
+            }
+
+            const pvtBtn = target.closest("[data-pvt-id]");
+            if (pvtBtn) {
+              const p = CONFIG.products.find(x => x.id === Number(pvtBtn.dataset.pvtId));
+              if (p) {
+                const st = getCurrentStrain(p);
+                const label = st ? `${p.name} (${st.name})` : p.name;
+                openChat(`Ciao! Vorrei info e prezzi per: ${label}`);
+              }
+              return;
+            }
+
+            if (target === els.productModal || target.closest("[data-close-modal]")) {
+              closeProductModal();
+              return;
+            }
+
+            if (target.id === "send-order-btn") { sendOrderToVendor(); return; }
+            if (target.id === "send-escrow-btn") { sendOrderToEscrow(); return; }
+            if (target.id === "clear-cart-btn") {
+              state.cart = {};
+              state.sentVendor = false;
+              state.sentEscrow = false;
+              saveCart();
+              renderCart(); renderMenu();
+              showToast("Carrello svuotato");
+              return;
+            }
+            if (target.closest("[data-contact]")) {
+              openChat(`Ciao! Ti scrivo da ${CONFIG.shopName} per info e verifica.`);
+              return;
+            }
+          });
+
+          if (els.menuSort) {
+            els.menuSort.addEventListener("click", () => {
+              state.menuSortLowest = !state.menuSortLowest;
+              haptic("select");
+              renderMenu();
+            });
+          }
+
+          initTelegram();
+          window.addEventListener("load", initTelegram);
+
+          applyLogo();
+          renderMenu();
+          renderCart();
+          if (repoIndex.ready) preloadAllImages();
+          syncRepoIndex();
+          fetchCloudReviews();
+          initCanvas();
+        } catch (err) {
+          const grid = document.getElementById("menu-grid");
+          if (grid) {
+            grid.innerHTML = `<div class="state-card"><h3>Errore avvio</h3><p>${esc(err && err.message ? err.message : err)}</p></div>`;
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
