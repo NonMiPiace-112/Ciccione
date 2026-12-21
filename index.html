@@ -6,6 +6,7 @@
   <title>K1 MENÙ</title>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
   <link rel="preconnect" href="https://data.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cbdpewncmeilcmxdnhxh.supabase.co" crossorigin>
   <script id="tg-webapp-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
   <style>
     :root {
@@ -690,6 +691,8 @@
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(255, 110, 70, 0.35);
     }
+
+    .primary-btn:disabled { opacity: 0.65; cursor: default; }
 
     .escrow-action-btn {
       width: 100%;
@@ -1601,7 +1604,8 @@
           ETH: { name: "Ethereum (ETH — ERC20)", address: "0x16b3A90f65e4F6b928b68aA55064B11A1b39f9a1" },
           SOL: { name: "Solana (SOL)", address: "FiDh9JodUyUBza9p8ecUYHGP8Jx5Qn8vsR3oFHFaPUFp" }
         },
-        reviewsApiUrl: "",
+        supabaseUrl: "https://cbdpewncmeilcmxdnhxh.supabase.co",
+        supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiZHBld25jbWVpbGNteGRuaHhoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MTA0NTEsImV4cCI6MjExMzM4NjQ1MX0._8tbyL86sySh_rvfS1BgjQ8luF_ISR85EgVwU1jYW_s",
         reviews: [],
         reviewMethods: [
           "Meet up & Delivery",
@@ -2842,28 +2846,45 @@
       };
 
       async function fetchCloudReviews() {
-        if (!CONFIG.reviewsApiUrl) return;
+        if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) return;
         try {
-          const res = await fetch(CONFIG.reviewsApiUrl);
+          const url = `${CONFIG.supabaseUrl}/rest/v1/reviews?select=id,author,method,stars,text,created_at&approved=eq.true&order=created_at.desc`;
+          const res = await fetch(url, {
+            cache: "no-store",
+            headers: {
+              "apikey": CONFIG.supabaseAnonKey,
+              "Authorization": `Bearer ${CONFIG.supabaseAnonKey}`
+            }
+          });
           if (!res.ok) return;
           const data = await res.json();
-          if (!data) return;
-          const list = Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean);
-          list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          state.cloudReviews = list;
+          if (!Array.isArray(data)) return;
+          state.cloudReviews = data;
           if (els.reviewsModal && els.reviewsModal.classList.contains("open")) renderReviewsBody();
         } catch (_) {}
       }
 
       async function postCloudReview(rev) {
-        if (!CONFIG.reviewsApiUrl) return;
+        if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) return false;
         try {
-          await fetch(CONFIG.reviewsApiUrl, {
+          const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/reviews`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(rev)
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": CONFIG.supabaseAnonKey,
+              "Authorization": `Bearer ${CONFIG.supabaseAnonKey}`,
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+              author: rev.author,
+              method: rev.method,
+              stars: rev.stars,
+              text: rev.text,
+              approved: true
+            })
           });
-        } catch (_) {}
+          return res.ok;
+        } catch (_) { return false; }
       }
 
       function renderReviewAuthorHtml(author) {
@@ -2877,7 +2898,10 @@
 
       function renderReviewsBody() {
         const mergedMap = new Map();
-        const combined = [...state.userReviews, ...state.cloudReviews, ...(CONFIG.reviews || [])];
+        const useCloudOnly = Boolean(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
+        const combined = useCloudOnly
+          ? [...state.cloudReviews, ...(CONFIG.reviews || [])]
+          : [...state.userReviews, ...state.cloudReviews, ...(CONFIG.reviews || [])];
         for (const r of combined) {
           const dedupKey = r.id || `${r.author}|${r.method}|${r.text}`;
           if (!mergedMap.has(dedupKey)) mergedMap.set(dedupKey, r);
@@ -2984,7 +3008,7 @@
         document.body.classList.remove("modal-open");
       }
 
-      function submitReview() {
+      async function submitReview() {
         let handle = (state.reviewDraft.handle || "").replace(/\s+/g, "").trim();
         const text = (state.reviewDraft.text || "").trim();
         const method = state.reviewDraft.method || CONFIG.reviewMethods[0];
@@ -3000,6 +3024,10 @@
           showToast("Scrivi una breve descrizione della tua esperienza");
           return;
         }
+        if (text.length > 1000) {
+          showToast("Massimo 1000 caratteri per recensione");
+          return;
+        }
 
         const ts = Date.now();
         const newRev = {
@@ -3011,9 +3039,33 @@
           text
         };
 
+        if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+          const btn = document.getElementById("submit-review-btn");
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Pubblicazione...";
+          }
+          const ok = await postCloudReview(newRev);
+          if (!ok) {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = "⭐ Pubblica Recensione";
+            }
+            showToast("Errore invio recensione, riprova");
+            return;
+          }
+          state.cloudReviews.unshift(newRev);
+          state.reviewDraft.text = "";
+          state.reviewFormOpen = false;
+          renderReviewsBody();
+          haptic("medium");
+          showToast("Recensione pubblicata ✓");
+          fetchCloudReviews();
+          return;
+        }
+
         state.userReviews.unshift(newRev);
         saveUserReviews(state.userReviews);
-        postCloudReview(newRev);
 
         state.reviewDraft.text = "";
         state.reviewFormOpen = false;
